@@ -34,7 +34,7 @@
       display: flex;
       flex-direction: column;
       padding: max(8px, env(safe-area-inset-top)) 12px max(10px, env(safe-area-inset-bottom));
-      gap: 6px;
+      gap: 8px;
     }
 
     /* Привітальний екран-запрошення */
@@ -157,7 +157,7 @@
       height: 100%;
       display: none;
       flex-direction: column;
-      gap: 6px;
+      gap: 8px;
     }
 
     .game-container.active {
@@ -168,43 +168,36 @@
       display: none;
     }
 
-    /* Верхній рядок керування */
+    /* Верхня панель */
     .top-bar {
       display: flex;
       align-items: center;
       justify-content: space-between;
       background: rgba(255, 255, 255, 0.96);
-      border-radius: 16px;
-      padding: 5px 10px;
+      border-radius: 18px;
+      padding: 6px 10px;
       box-shadow: 0 3px 10px rgba(0, 0, 0, 0.08);
       flex-shrink: 0;
       gap: 8px;
     }
 
-    .top-title {
-      font-size: 14px;
-      font-weight: 900;
-      color: #0F172A;
+    .mode-switch {
+      display: flex;
+      gap: 5px;
+      overflow-x: auto;
+      scrollbar-width: none;
+      padding-bottom: 2px;
     }
 
-    /* Окремий рядок із усіма режимами гри */
-    .modes-bar {
-      display: flex;
-      flex-wrap: wrap;
-      justify-content: center;
-      gap: 5px;
-      background: rgba(255, 255, 255, 0.96);
-      border-radius: 16px;
-      padding: 6px 8px;
-      box-shadow: 0 3px 10px rgba(0, 0, 0, 0.08);
-      flex-shrink: 0;
+    .mode-switch::-webkit-scrollbar {
+      display: none;
     }
 
     .mode-btn {
       border: none;
-      border-radius: 11px;
-      padding: 6px 10px;
-      font-size: 12.5px;
+      border-radius: 12px;
+      padding: 7px 11px;
+      font-size: 13px;
       font-weight: 800;
       cursor: pointer;
       display: flex;
@@ -213,6 +206,7 @@
       background: #F1F5F9;
       color: #334155;
       white-space: nowrap;
+      flex-shrink: 0;
       transition: transform 0.12s, background 0.15s;
     }
 
@@ -253,11 +247,11 @@
     }
 
     .icon-circle-btn {
-      width: 34px;
-      height: 34px;
+      width: 36px;
+      height: 36px;
       border-radius: 50%;
       border: none;
-      font-size: 15px;
+      font-size: 16px;
       cursor: pointer;
       display: flex;
       align-items: center;
@@ -279,9 +273,9 @@
       background: #FEF9C3;
       border: 2px solid #FACC15;
       border-radius: 12px;
-      padding: 4px 10px;
+      padding: 5px 10px;
       font-weight: 800;
-      font-size: 14px;
+      font-size: 15px;
       color: #854D0E;
       display: flex;
       align-items: center;
@@ -293,9 +287,9 @@
     .prompt-banner {
       background: #FFFFFF;
       border-radius: 14px;
-      padding: 6px 12px;
+      padding: 7px 14px;
       text-align: center;
-      font-size: 16px;
+      font-size: 17px;
       font-weight: 800;
       color: #1E293B;
       box-shadow: 0 2px 6px rgba(0, 0, 0, 0.06);
@@ -304,8 +298,8 @@
 
     /* Сцена завдання */
     .stage {
-      flex: 0 0 39%;
-      min-height: 155px;
+      flex: 0 0 42%;
+      min-height: 175px;
       background: rgba(255, 255, 255, 0.97);
       border-radius: 24px;
       padding: 10px 14px;
@@ -365,13 +359,13 @@
     }
 
     .op-badge {
-      width: 42px;
-      height: 42px;
+      width: 44px;
+      height: 44px;
       border-radius: 14px;
       display: flex;
       align-items: center;
       justify-content: center;
-      font-size: 24px;
+      font-size: 26px;
       font-weight: 900;
       color: #FFFFFF;
       flex-shrink: 0;
@@ -392,35 +386,35 @@
       border-radius: 14px;
       background: #FEF3C7;
       border: 2px solid #F59E0B;
-      font-size: 16px;
+      font-size: 18px;
       font-weight: 900;
       color: #92400E;
       flex-shrink: 0;
     }
 
     .mystery-box {
-      width: 64px;
-      height: 78px;
+      width: 68px;
+      height: 82px;
       border: 3px dashed #94A3B8;
       border-radius: 16px;
       background: #F8FAFC;
       display: flex;
       align-items: center;
       justify-content: center;
-      font-size: 32px;
+      font-size: 34px;
       font-weight: 900;
       color: #64748B;
       flex-shrink: 0;
     }
 
-    /* Картки вибору відповіді */
+    /* Картки вибору відповіді (2x2 з фотографіями цифр) */
     .options-grid {
       flex: 1 1 auto;
       min-height: 0;
       display: grid;
       grid-template-columns: repeat(2, 1fr);
       grid-template-rows: repeat(2, 1fr);
-      gap: 9px;
+      gap: 10px;
     }
 
     .options-grid.two-col {
@@ -472,7 +466,7 @@
     .nav-btn {
       border: none;
       border-radius: 16px;
-      padding: 11px;
+      padding: 12px;
       font-size: 16px;
       font-weight: 800;
       cursor: pointer;
@@ -577,20 +571,18 @@
     <!-- Основна гра -->
     <main id="gameContainer" class="game-container">
       <div class="top-bar">
-        <div class="top-title">🎲 Numberblocks</div>
+        <div class="mode-switch">
+          <button class="mode-btn active" data-mode="add" onclick="setMode('add')">➕ Склади</button>
+          <button class="mode-btn" data-mode="split" onclick="setMode('split')">🧩 Розклади</button>
+          <button class="mode-btn" data-mode="hide" onclick="setMode('hide')">🙈 Хто сховався?</button>
+          <button class="mode-btn" data-mode="taller" onclick="setMode('taller')">📏 Хто вищий?</button>
+          <button class="mode-btn" data-mode="match" onclick="setMode('match')">👀 Знайди пару</button>
+        </div>
         <div class="right-controls">
           <button class="icon-circle-btn home-btn" onclick="openWelcome()" title="На екран запрошення">🏠</button>
           <button class="icon-circle-btn sound-btn" onclick="repeatSpeech()" title="Повторити озвучення">🔊</button>
           <div class="stars-badge">⭐ <span id="starCount">0</span></div>
         </div>
-      </div>
-
-      <div class="modes-bar">
-        <button class="mode-btn active" data-mode="add" onclick="setMode('add')">➕ Склади</button>
-        <button class="mode-btn" data-mode="split" onclick="setMode('split')">🧩 Розклади</button>
-        <button class="mode-btn" data-mode="hide" onclick="setMode('hide')">🙈 Хто сховався?</button>
-        <button class="mode-btn" data-mode="taller" onclick="setMode('taller')">📏 Хто вищий?</button>
-        <button class="mode-btn" data-mode="match" onclick="setMode('match')">👀 Знайди пару</button>
       </div>
 
       <div id="promptText" class="prompt-banner">Скільки буде разом?</div>
@@ -845,7 +837,7 @@
     function renderCharacter(num, containerH, optsList, isStage = true, isPop = false) {
       let targetHeight;
       if (isStage) {
-        const maxH = Math.max(120, containerH - 10);
+        const maxH = Math.max(125, containerH - 10);
         const unitStep = Math.max(11, Math.floor((maxH - 36) / 9));
         targetHeight = Math.min(maxH, 36 + num * unitStep);
       } else {
@@ -1000,4 +992,201 @@
     }
 
     function renderStageAdd(showAnswer = false) {
-      const task = ADD_TASKS
+      const task = ADD_TASKS[addIndex];
+      const stage = document.getElementById('stage');
+      const stageH = stage.clientHeight || 220;
+
+      const rightPart = showAnswer
+        ? `<div class="figure-slot">${renderCharacter(task.ans, stageH, task.opts, true, true)}</div>`
+        : `<div class="mystery-box">?</div>`;
+
+      stage.innerHTML = `
+        <div class="equation-row">
+          <div class="figure-slot">${renderCharacter(task.a, stageH, task.opts, true, false)}</div>
+          <div class="op-badge op-plus">+</div>
+          <div class="figure-slot">${renderCharacter(task.b, stageH, task.opts, true, false)}</div>
+          <div class="op-badge op-eq">=</div>
+          ${rightPart}
+        </div>
+      `;
+    }
+
+    function renderStageSplit(showAnswer = false) {
+      const task = SPLIT_TASKS[splitIndex];
+      const stage = document.getElementById('stage');
+
+      const pills = [2,3,4,5,6,7,8,9,10].map(n =>
+        `<button class="num-pill ${n === task.total ? 'active' : ''}" onclick="selectSplitNumber(${n})">${n}</button>`
+      ).join('');
+
+      stage.innerHTML = `
+        <div class="split-selector">${pills}</div>
+        <div id="splitRow" class="equation-row"></div>
+      `;
+
+      const row = document.getElementById('splitRow');
+      const rowH = row.clientHeight || 150;
+
+      const missingSlot = showAnswer
+        ? `<div class="figure-slot">${renderCharacter(task.missing, rowH, task.opts, true, true)}</div>`
+        : `<div class="mystery-box">?</div>`;
+
+      row.innerHTML = `
+        <div class="figure-slot">${renderCharacter(task.total, rowH, task.opts, true, false)}</div>
+        <div class="op-badge op-eq">=</div>
+        <div class="figure-slot">${renderCharacter(task.given, rowH, task.opts, true, false)}</div>
+        <div class="op-badge op-plus">+</div>
+        ${missingSlot}
+      `;
+    }
+
+    function renderStageHide(showAnswer = false) {
+      const task = HIDE_TASKS[hideIndex];
+      const stage = document.getElementById('stage');
+      const stageH = stage.clientHeight || 220;
+
+      const itemsHtml = task.seq.map(val => {
+        if (val === null) {
+          return showAnswer
+            ? `<div class="figure-slot">${renderCharacter(task.ans, stageH, task.opts, true, true)}</div>`
+            : `<div class="mystery-box">?</div>`;
+        }
+        return `<div class="figure-slot">${renderCharacter(val, stageH, task.opts, true, false)}</div>`;
+      }).join('');
+
+      stage.innerHTML = `<div class="equation-row">${itemsHtml}</div>`;
+    }
+
+    function renderStageTaller(showAnswer = false) {
+      const task = TALLER_TASKS[tallerIndex];
+      const stage = document.getElementById('stage');
+      const stageH = stage.clientHeight || 220;
+      const pairOpts = [task.left, task.right];
+
+      stage.innerHTML = `
+        <div class="equation-row">
+          <div class="figure-slot">${renderCharacter(task.left, stageH, pairOpts, true, showAnswer && task.ans === task.left)}</div>
+          <div class="vs-badge">ХТО ВИЩИЙ?</div>
+          <div class="figure-slot">${renderCharacter(task.right, stageH, pairOpts, true, showAnswer && task.ans === task.right)}</div>
+        </div>
+      `;
+    }
+
+    function renderStageMatch(showAnswer = false) {
+      const task = MATCH_TASKS[matchIndex];
+      const stage = document.getElementById('stage');
+      const stageH = stage.clientHeight || 220;
+
+      stage.innerHTML = `
+        <div class="equation-row">
+          <div class="figure-slot">${renderCharacter(task.target, stageH, task.opts, true, showAnswer)}</div>
+        </div>
+      `;
+    }
+
+    function render(shouldSpeakModeExplanation = false, isModeChange = false) {
+      if (isWelcome) return;
+
+      const optionsGrid = document.getElementById('optionsGrid');
+      const promptText = document.getElementById('promptText');
+
+      if (mode === 'add') {
+        optionsGrid.classList.remove('two-col');
+        const task = ADD_TASKS[addIndex];
+        promptText.textContent = `${task.a} + ${task.b} = ? Скільки буде разом?`;
+        renderStageAdd(solvedAdd);
+
+        const gridH = optionsGrid.clientHeight || 240;
+        const singleCardH = Math.max(85, Math.floor((gridH - 10) / 2));
+
+        optionsGrid.innerHTML = task.opts.map(num => `
+          <button class="option-card ${solvedAdd && num === task.ans ? 'correct' : ''}" onclick="handleOptionClick(${num}, this)">
+            ${renderCharacter(num, singleCardH, task.opts, false, false)}
+          </button>
+        `).join('');
+
+        if (shouldSpeakModeExplanation || isModeChange) playVoice('mode_add');
+      } else if (mode === 'split') {
+        optionsGrid.classList.remove('two-col');
+        const task = SPLIT_TASKS[splitIndex];
+        promptText.textContent = `Знайди пару: ${task.total} = ${task.given} + ?`;
+        renderStageSplit(solvedSplit);
+
+        const gridH = optionsGrid.clientHeight || 240;
+        const singleCardH = Math.max(85, Math.floor((gridH - 10) / 2));
+
+        optionsGrid.innerHTML = task.opts.map(num => `
+          <button class="option-card ${solvedSplit && num === task.missing ? 'correct' : ''}" onclick="handleOptionClick(${num}, this)">
+            ${renderCharacter(num, singleCardH, task.opts, false, false)}
+          </button>
+        `).join('');
+
+        if (shouldSpeakModeExplanation || isModeChange) playVoice('mode_split');
+      } else if (mode === 'hide') {
+        optionsGrid.classList.remove('two-col');
+        const task = HIDE_TASKS[hideIndex];
+        promptText.textContent = 'Хто сховався за знаком питання?';
+        renderStageHide(solvedHide);
+
+        const gridH = optionsGrid.clientHeight || 240;
+        const singleCardH = Math.max(85, Math.floor((gridH - 10) / 2));
+
+        optionsGrid.innerHTML = task.opts.map(num => `
+          <button class="option-card ${solvedHide && num === task.ans ? 'correct' : ''}" onclick="handleOptionClick(${num}, this)">
+            ${renderCharacter(num, singleCardH, task.opts, false, false)}
+          </button>
+        `).join('');
+
+        if (shouldSpeakModeExplanation || isModeChange) playVoice('mode_hide');
+      } else if (mode === 'taller') {
+        optionsGrid.classList.add('two-col');
+        const task = TALLER_TASKS[tallerIndex];
+        const pairOpts = [task.left, task.right];
+        promptText.textContent = 'Хто вищий та має більше кубиків?';
+        renderStageTaller(solvedTaller);
+
+        const gridH = optionsGrid.clientHeight || 220;
+        const singleCardH = Math.max(110, gridH - 10);
+
+        optionsGrid.innerHTML = pairOpts.map(num => `
+          <button class="option-card ${solvedTaller && num === task.ans ? 'correct' : ''}" onclick="handleOptionClick(${num}, this)">
+            ${renderCharacter(num, singleCardH, pairOpts, false, false)}
+          </button>
+        `).join('');
+
+        if (shouldSpeakModeExplanation || isModeChange) playVoice('mode_taller');
+      } else if (mode === 'match') {
+        optionsGrid.classList.remove('two-col');
+        const task = MATCH_TASKS[matchIndex];
+        promptText.textContent = 'Знайди внизу таку саму цифру';
+        renderStageMatch(solvedMatch);
+
+        const gridH = optionsGrid.clientHeight || 240;
+        const singleCardH = Math.max(85, Math.floor((gridH - 10) / 2));
+
+        optionsGrid.innerHTML = task.opts.map(num => `
+          <button class="option-card ${solvedMatch && num === task.target ? 'correct' : ''}" onclick="handleOptionClick(${num}, this)">
+            ${renderCharacter(num, singleCardH, task.opts, false, false)}
+          </button>
+        `).join('');
+
+        if (shouldSpeakModeExplanation || isModeChange) playVoice('mode_match');
+      }
+    }
+
+    window.addEventListener('resize', () => render(false, false));
+    window.addEventListener('load', () => {
+      if (!welcomeAutoTriggered) {
+        welcomeAutoTriggered = true;
+        playVoice('welcome');
+      }
+    });
+    document.addEventListener('pointerdown', () => {
+      if (isWelcome && !welcomeAutoTriggered) {
+        welcomeAutoTriggered = true;
+        playVoice('welcome');
+      }
+    }, { once: true });
+  </script>
+</body>
+</html>
