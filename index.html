@@ -1,0 +1,727 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="mobile-web-app-capable" content="yes" />
+  <meta name="theme-color" content="#38BDF8" />
+  <title>Numberblocks: Математика 1–10</title>
+  <style>
+    * {
+      box-sizing: border-box;
+      user-select: none;
+      -webkit-user-select: none;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      width: 100%;
+      height: 100dvh;
+      overflow: hidden;
+      font-family: 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+      background: linear-gradient(180deg, #7DD3FC 0%, #E0F2FE 65%, #86EFAC 65%, #4ADE80 100%);
+    }
+
+    .app {
+      width: 100%;
+      max-width: 560px;
+      height: 100dvh;
+      margin: 0 auto;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      padding: env(safe-area-inset-top, 8px) 12px env(safe-area-inset-bottom, 10px);
+      gap: 8px;
+    }
+
+    /* Верхня панель */
+    .top-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      background: rgba(255, 255, 255, 0.92);
+      border-radius: 20px;
+      padding: 6px 10px;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.08);
+      flex-shrink: 0;
+    }
+
+    .mode-switch {
+      display: flex;
+      gap: 6px;
+    }
+
+    .mode-btn {
+      border: none;
+      border-radius: 14px;
+      padding: 8px 12px;
+      font-size: 14px;
+      font-weight: 800;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      gap: 5px;
+      background: #F1F5F9;
+      color: #334155;
+      transition: transform 0.12s, background 0.15s;
+    }
+
+    .mode-btn.active {
+      background: #EF4444;
+      color: #FFFFFF;
+      box-shadow: 0 3px 0 #B91C1C;
+    }
+
+    .mode-btn.active.split-mode {
+      background: #8B5CF6;
+      box-shadow: 0 3px 0 #6D28D9;
+    }
+
+    .right-controls {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .sound-btn {
+      width: 38px;
+      height: 38px;
+      border-radius: 50%;
+      border: none;
+      background: #FACC15;
+      box-shadow: 0 3px 0 #CA8A04;
+      font-size: 18px;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .stars-badge {
+      background: #FEF9C3;
+      border: 2px solid #FACC15;
+      border-radius: 14px;
+      padding: 5px 10px;
+      font-weight: 800;
+      font-size: 15px;
+      color: #854D0E;
+      display: flex;
+      align-items: center;
+      gap: 4px;
+    }
+
+    /* Підказка завдання */
+    .prompt-banner {
+      background: #FFFFFF;
+      border-radius: 16px;
+      padding: 7px 14px;
+      text-align: center;
+      font-size: 16px;
+      font-weight: 800;
+      color: #1E293B;
+      box-shadow: 0 3px 8px rgba(0,0,0,0.06);
+      flex-shrink: 0;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    /* Центральна сцена */
+    .stage {
+      flex: 1;
+      min-height: 0;
+      background: rgba(255, 255, 255, 0.94);
+      border-radius: 26px;
+      padding: 10px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 6px 18px rgba(0,0,0,0.08);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .equation-row {
+      width: 100%;
+      height: 100%;
+      display: flex;
+      align-items: flex-end;
+      justify-content: center;
+      gap: 10px;
+      padding-bottom: 6px;
+    }
+
+    .op-badge {
+      width: 42px;
+      height: 42px;
+      border-radius: 14px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 26px;
+      font-weight: 900;
+      color: #FFFFFF;
+      margin-bottom: 24px;
+      flex-shrink: 0;
+    }
+
+    .op-plus {
+      background: #F59E0B;
+      box-shadow: 0 4px 0 #B45309;
+    }
+
+    .op-eq {
+      background: #3B82F6;
+      box-shadow: 0 4px 0 #1D4ED8;
+    }
+
+    .mystery-box {
+      width: 78px;
+      height: 96px;
+      border: 3px dashed #94A3B8;
+      border-radius: 18px;
+      background: #F8FAFC;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 34px;
+      font-weight: 900;
+      color: #94A3B8;
+      margin-bottom: 6px;
+      flex-shrink: 0;
+    }
+
+    /* Варіанти вибору (2x2) */
+    .options-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 8px;
+      height: 33dvh;
+      min-height: 150px;
+      max-height: 240px;
+      flex-shrink: 0;
+    }
+
+    .option-card {
+      background: #FFFFFF;
+      border: 3px solid #E2E8F0;
+      border-radius: 20px;
+      display: flex;
+      align-items: flex-end;
+      justify-content: center;
+      padding: 6px;
+      cursor: pointer;
+      box-shadow: 0 4px 0 #CBD5E1;
+      transition: transform 0.15s, border-color 0.15s, background 0.15s;
+      overflow: hidden;
+    }
+
+    .option-card:active {
+      transform: translateY(2px);
+    }
+
+    .option-card.correct {
+      border-color: #22C55E;
+      background: #DCFCE7;
+      box-shadow: 0 4px 0 #16A34A;
+      animation: bounce 0.5s ease;
+    }
+
+    .option-card.wrong {
+      border-color: #F87171;
+      background: #FEE2E2;
+      animation: shake 0.35s ease;
+    }
+
+    /* Режим розкладання числа */
+    .split-selector {
+      display: flex;
+      gap: 5px;
+      flex-wrap: wrap;
+      justify-content: center;
+      margin-bottom: 6px;
+      flex-shrink: 0;
+    }
+
+    .num-pill {
+      border: 2px solid #CBD5E1;
+      background: #F8FAFC;
+      border-radius: 12px;
+      padding: 4px 10px;
+      font-size: 14px;
+      font-weight: 800;
+      color: #334155;
+      cursor: pointer;
+    }
+
+    .num-pill.active {
+      background: #8B5CF6;
+      border-color: #7C3AED;
+      color: #FFFFFF;
+    }
+
+    .split-pairs {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 8px;
+      width: 100%;
+    }
+
+    .pair-btn {
+      background: #F8FAFC;
+      border: 2px solid #CBD5E1;
+      border-radius: 16px;
+      padding: 8px;
+      font-size: 18px;
+      font-weight: 900;
+      color: #1E293B;
+      cursor: pointer;
+      box-shadow: 0 3px 0 #CBD5E1;
+    }
+
+    .pair-btn.active {
+      background: #EDE9FE;
+      border-color: #8B5CF6;
+      color: #5B21B6;
+    }
+
+    /* Нижня навігація */
+    .bottom-nav {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+      flex-shrink: 0;
+    }
+
+    .nav-btn {
+      border: none;
+      border-radius: 18px;
+      padding: 12px;
+      font-size: 17px;
+      font-weight: 800;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+    }
+
+    .nav-prev {
+      background: #FFFFFF;
+      color: #334155;
+      box-shadow: 0 4px 0 #CBD5E1;
+    }
+
+    .nav-next {
+      background: #22C55E;
+      color: #FFFFFF;
+      box-shadow: 0 4px 0 #15803D;
+    }
+
+    .nav-btn:active {
+      transform: translateY(2px);
+    }
+
+    /* Персонажі (PNG або запасний SVG) */
+    .nb-figure {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: flex-end;
+      height: 100%;
+      transition: transform 0.25s cubic-bezier(0.34, 1.56, 0.64, 1);
+    }
+
+    .nb-figure.pop {
+      animation: bounce 0.55s ease;
+    }
+
+    .nb-img {
+      width: auto;
+      object-fit: contain;
+      display: block;
+      filter: drop-shadow(0 3px 5px rgba(0,0,0,0.12));
+    }
+
+    @keyframes bounce {
+      0%, 100% { transform: translateY(0) scale(1); }
+      40% { transform: translateY(-14px) scale(1.06); }
+      70% { transform: translateY(-4px) scale(0.98); }
+    }
+
+    @keyframes shake {
+      0%, 100% { transform: translateX(0); }
+      25% { transform: translateX(-6px); }
+      75% { transform: translateX(6px); }
+    }
+
+    .confetti {
+      position: absolute;
+      width: 10px;
+      height: 10px;
+      border-radius: 2px;
+      pointer-events: none;
+      animation: fall 1s ease-out forwards;
+    }
+
+    @keyframes fall {
+      0% { transform: translateY(-20px) rotate(0deg); opacity: 1; }
+      100% { transform: translateY(260px) rotate(540deg); opacity: 0; }
+    }
+  </style>
+</head>
+<body>
+  <div class="app">
+    <div class="top-bar">
+      <div class="mode-switch">
+        <button id="btnModeAdd" class="mode-btn active" onclick="setMode('add')">➕ Склади</button>
+        <button id="btnModeSplit" class="mode-btn split-mode" onclick="setMode('split')">🧩 Розклади</button>
+      </div>
+      <div class="right-controls">
+        <button class="sound-btn" onclick="repeatSpeech()" title="Повторити озвучення">🔊</button>
+        <div class="stars-badge">⭐ <span id="starCount">0</span></div>
+      </div>
+    </div>
+
+    <div id="promptText" class="prompt-banner">Скільки буде разом?</div>
+
+    <div id="stage" class="stage"></div>
+
+    <div id="optionsGrid" class="options-grid"></div>
+
+    <div class="bottom-nav">
+      <button class="nav-btn nav-prev" onclick="prevTask()">⬅️ Назад</button>
+      <button class="nav-btn nav-next" onclick="nextTask()">Далі ➡️</button>
+    </div>
+  </div>
+
+  <script>
+    const COLORS = {
+      1: '#E52521',
+      2: '#F7941D',
+      3: '#FACC15',
+      4: '#4CB848',
+      5: '#29ABE2',
+      6: '#7E3AF2',
+      7: ['#E52521','#F7941D','#FACC15','#4CB848','#29ABE2','#3B82F6','#8B5CF6'],
+      8: '#EC4899',
+      9: ['#64748B','#94A3B8','#CBD5E1'],
+      10: '#FFFFFF'
+    };
+
+    const NUMBER_WORDS = {
+      1: 'Один', 2: 'Два', 3: 'Три', 4: 'Чотири', 5: 'П’ять',
+      6: 'Шість', 7: 'Сім', 8: 'Вісім', 9: 'Дев’ять', 10: 'Десять'
+    };
+
+    const ADD_TASKS = [
+      { a: 1, b: 1, ans: 2, opts: [1, 2, 3, 4] },
+      { a: 2, b: 1, ans: 3, opts: [2, 3, 4, 5] },
+      { a: 1, b: 2, ans: 3, opts: [1, 3, 4, 2] },
+      { a: 2, b: 2, ans: 4, opts: [3, 4, 5, 2] },
+      { a: 3, b: 1, ans: 4, opts: [2, 4, 5, 6] },
+      { a: 3, b: 2, ans: 5, opts: [4, 5, 6, 3] },
+      { a: 4, b: 1, ans: 5, opts: [3, 5, 6, 4] },
+      { a: 3, b: 3, ans: 6, opts: [5, 6, 7, 4] },
+      { a: 4, b: 2, ans: 6, opts: [6, 5, 7, 8] },
+      { a: 5, b: 1, ans: 6, opts: [4, 6, 7, 5] },
+      { a: 4, b: 3, ans: 7, opts: [6, 7, 8, 5] },
+      { a: 5, b: 2, ans: 7, opts: [7, 8, 6, 9] },
+      { a: 4, b: 4, ans: 8, opts: [7, 8, 9, 6] },
+      { a: 5, b: 3, ans: 8, opts: [8, 9, 7, 10] },
+      { a: 5, b: 4, ans: 9, opts: [8, 9, 10, 7] },
+      { a: 6, b: 3, ans: 9, opts: [9, 8, 10, 7] },
+      { a: 5, b: 5, ans: 10, opts: [8, 9, 10, 7] },
+      { a: 6, b: 4, ans: 10, opts: [9, 10, 8, 7] },
+      { a: 7, b: 3, ans: 10, opts: [10, 9, 8, 6] }
+    ];
+
+    let mode = 'add';
+    let taskIndex = 0;
+    let solvedCurrent = false;
+    let stars = 0;
+    let splitTarget = 5;
+    let activeSplitPair = null;
+    let lastSpoken = '';
+
+    // Перевіряємо наявність локальних PNG 1.png..10.png
+    const availablePhotos = {};
+    for (let i = 1; i <= 10; i++) {
+      const testImg = new Image();
+      testImg.onload = () => {
+        availablePhotos[i] = `${i}.png`;
+        render();
+      };
+      testImg.src = `${i}.png`;
+    }
+
+    function speak(text) {
+      lastSpoken = text;
+      if (!('speechSynthesis' in window)) return;
+      try {
+        window.speechSynthesis.cancel();
+        const u = new SpeechSynthesisUtterance(text);
+        u.lang = 'uk-UA';
+        u.rate = 0.95;
+        u.pitch = 1.15;
+        window.speechSynthesis.speak(u);
+      } catch (e) {}
+    }
+
+    function repeatSpeech() {
+      if (lastSpoken) speak(lastSpoken);
+    }
+
+    function playTone(isGood) {
+      try {
+        const ctx = new (window.AudioContext || window.webkitAudioContext)();
+        const osc = ctx.createOscillator();
+        const gain = ctx.createGain();
+        osc.connect(gain);
+        gain.connect(ctx.destination);
+        if (isGood) {
+          osc.type = 'triangle';
+          osc.frequency.setValueAtTime(523.25, ctx.currentTime);
+          osc.frequency.setValueAtTime(659.25, ctx.currentTime + 0.1);
+          osc.frequency.setValueAtTime(783.99, ctx.currentTime + 0.2);
+          gain.gain.setValueAtTime(0.18, ctx.currentTime);
+          gain.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime + 0.45);
+          osc.start();
+          osc.stop(ctx.currentTime + 0.45);
+        } else {
+          osc.type = 'sine';
+          osc.frequency.setValueAtTime(220, ctx.currentTime);
+          osc.frequency.linearRampToValueAtTime(175, ctx.currentTime + 0.2);
+          gain.gain.setValueAtTime(0.12, ctx.currentTime);
+          gain.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime + 0.25);
+          osc.start();
+          osc.stop(ctx.currentTime + 0.25);
+        }
+      } catch (e) {}
+    }
+
+    function spawnConfetti() {
+      const stage = document.getElementById('stage');
+      const palette = ['#EF4444', '#F59E0B', '#FACC15', '#22C55E', '#3B82F6', '#A855F7'];
+      for (let i = 0; i < 24; i++) {
+        const el = document.createElement('div');
+        el.className = 'confetti';
+        el.style.left = Math.random() * 92 + '%';
+        el.style.top = '10px';
+        el.style.background = palette[i % palette.length];
+        el.style.animationDuration = (0.7 + Math.random() * 0.6) + 's';
+        stage.appendChild(el);
+        setTimeout(() => el.remove(), 1300);
+      }
+    }
+
+    function renderCharacter(num, maxContainerHeight, isPop = false) {
+      // Пропорційна висота: одиничка компактна (~32% висоти), десятка ~96%
+      const ratio = 0.28 + (num / 10) * 0.68;
+      const targetHeight = Math.round(maxContainerHeight * ratio);
+
+      if (availablePhotos[num]) {
+        return `
+          <div class="nb-figure ${isPop ? 'pop' : ''}">
+            <img class="nb-img" src="${availablePhotos[num]}" alt="${num}" style="height: ${targetHeight}px;" />
+          </div>
+        `;
+      }
+
+      // Запасний SVG, якщо PNG ще не додано в папку
+      const blockSize = Math.max(12, Math.floor((targetHeight - 24) / num));
+      const w = blockSize + 8;
+      const totalH = num * blockSize + 24;
+      let blocksSvg = '';
+
+      for (let i = 0; i < num; i++) {
+        const y = totalH - (i + 1) * blockSize;
+        let fill = COLORS[num];
+        if (num === 7) fill = COLORS[7][i % 7];
+        if (num === 9) fill = COLORS[9][Math.floor(i / 3)];
+        const stroke = num === 10 ? '#EF4444' : 'rgba(0,0,0,0.28)';
+
+        blocksSvg += `
+          <rect x="4" y="${y}" width="${blockSize}" height="${blockSize}" rx="3" fill="${fill}" stroke="${stroke}" stroke-width="1.5"/>
+          <circle cx="${4 + blockSize / 2}" cy="${y + blockSize / 2}" r="${blockSize * 0.22}" fill="rgba(0,0,0,0.12)"/>
+        `;
+      }
+
+      return `
+        <div class="nb-figure ${isPop ? 'pop' : ''}">
+          <svg width="${w}" height="${totalH}" viewBox="0 0 ${w} ${totalH}">
+            <circle cx="${w / 2}" cy="11" r="10" fill="#FFFFFF" stroke="#1E293B" stroke-width="1.5"/>
+            <text x="${w / 2}" y="15" text-anchor="middle" font-size="11" font-weight="900" fill="#0F172A">${num}</text>
+            ${blocksSvg}
+          </svg>
+        </div>
+      `;
+    }
+
+    function setMode(newMode) {
+      mode = newMode;
+      solvedCurrent = false;
+      activeSplitPair = null;
+      document.getElementById('btnModeAdd').classList.toggle('active', mode === 'add');
+      document.getElementById('btnModeSplit').classList.toggle('active', mode === 'split');
+      render(true);
+    }
+
+    function prevTask() {
+      if (mode === 'add') {
+        taskIndex = (taskIndex - 1 + ADD_TASKS.length) % ADD_TASKS.length;
+        solvedCurrent = false;
+      } else {
+        splitTarget = splitTarget <= 2 ? 10 : splitTarget - 1;
+        activeSplitPair = null;
+      }
+      render(true);
+    }
+
+    function nextTask() {
+      if (mode === 'add') {
+        taskIndex = (taskIndex + 1) % ADD_TASKS.length;
+        solvedCurrent = false;
+      } else {
+        splitTarget = splitTarget >= 10 ? 2 : splitTarget + 1;
+        activeSplitPair = null;
+      }
+      render(true);
+    }
+
+    function handleOptionClick(chosen, btnEl) {
+      const task = ADD_TASKS[taskIndex];
+      if (chosen === task.ans) {
+        if (!solvedCurrent) {
+          solvedCurrent = true;
+          stars++;
+          document.getElementById('starCount').textContent = stars;
+        }
+        btnEl.classList.add('correct');
+        playTone(true);
+        spawnConfetti();
+        renderStageAdd(true);
+        speak(`Правильно! ${NUMBER_WORDS[task.a]} плюс ${NUMBER_WORDS[task.b]} дорівнює ${NUMBER_WORDS[task.ans]}!`);
+      } else {
+        btnEl.classList.add('wrong');
+        playTone(false);
+        speak(`Спробуй ще раз! Це ${NUMBER_WORDS[chosen]}.`);
+        setTimeout(() => btnEl.classList.remove('wrong'), 450);
+      }
+    }
+
+    function renderStageAdd(showAnswer = false) {
+      const task = ADD_TASKS[taskIndex];
+      const stage = document.getElementById('stage');
+      const stageH = Math.max(180, stage.clientHeight - 24);
+
+      const rightPart = showAnswer
+        ? renderCharacter(task.ans, stageH, true)
+        : `<div class="mystery-box">?</div>`;
+
+      stage.innerHTML = `
+        <div class="equation-row">
+          ${renderCharacter(task.a, stageH, false)}
+          <div class="op-badge op-plus">+</div>
+          ${renderCharacter(task.b, stageH, false)}
+          <div class="op-badge op-eq">=</div>
+          ${rightPart}
+        </div>
+      `;
+    }
+
+    function selectSplitTarget(n) {
+      splitTarget = n;
+      activeSplitPair = null;
+      render(true);
+    }
+
+    function selectSplitPair(a, b) {
+      activeSplitPair = [a, b];
+      playTone(true);
+      spawnConfetti();
+      speak(`${NUMBER_WORDS[splitTarget]} — це ${NUMBER_WORDS[a]} і ${NUMBER_WORDS[b]}!`);
+      render(false);
+    }
+
+    function render(shouldSpeak = false) {
+      const stage = document.getElementById('stage');
+      const optionsGrid = document.getElementById('optionsGrid');
+      const promptText = document.getElementById('promptText');
+
+      if (mode === 'add') {
+        optionsGrid.style.display = 'grid';
+        const task = ADD_TASKS[taskIndex];
+        promptText.textContent = `${task.a} + ${task.b} = ? Скільки буде разом?`;
+        renderStageAdd(solvedCurrent);
+
+        const optH = Math.max(95, Math.floor((window.innerHeight * 0.33 - 26) / 2));
+        optionsGrid.innerHTML = task.opts.map(num => `
+          <button class="option-card ${solvedCurrent && num === task.ans ? 'correct' : ''}" onclick="handleOptionClick(${num}, this)">
+            ${renderCharacter(num, optH, false)}
+          </button>
+        `).join('');
+
+        if (shouldSpeak) {
+          speak(`${NUMBER_WORDS[task.a]} плюс ${NUMBER_WORDS[task.b]}. Скільки буде разом?`);
+        }
+      } else {
+        optionsGrid.style.display = 'none';
+        promptText.textContent = `Розклади число ${splitTarget} на два доданки`;
+
+        const pills = [2,3,4,5,6,7,8,9,10].map(n =>
+          `<button class="num-pill ${n === splitTarget ? 'active' : ''}" onclick="selectSplitTarget(${n})">${n}</button>`
+        ).join('');
+
+        const pairs = [];
+        for (let a = 1; a < splitTarget; a++) {
+          pairs.push([a, splitTarget - a]);
+        }
+
+        const stageH = Math.max(150, stage.clientHeight - 135);
+        let visualHtml = '';
+        if (activeSplitPair) {
+          const [a, b] = activeSplitPair;
+          visualHtml = `
+            <div class="equation-row" style="flex:1;">
+              ${renderCharacter(splitTarget, stageH, true)}
+              <div class="op-badge op-eq">=</div>
+              ${renderCharacter(a, stageH, true)}
+              <div class="op-badge op-plus">+</div>
+              ${renderCharacter(b, stageH, true)}
+            </div>
+          `;
+        } else {
+          visualHtml = `
+            <div class="equation-row" style="flex:1; cursor:pointer;" onclick="selectSplitPair(${pairs[0][0]}, ${pairs[0][1]})">
+              ${renderCharacter(splitTarget, stageH, true)}
+            </div>
+          `;
+        }
+
+        const pairsHtml = pairs.map(([a, b]) => {
+          const isAct = activeSplitPair && activeSplitPair[0] === a && activeSplitPair[1] === b;
+          return `<button class="pair-btn ${isAct ? 'active' : ''}" onclick="selectSplitPair(${a}, ${b})">${a} + ${b}</button>`;
+        }).join('');
+
+        stage.innerHTML = `
+          <div class="split-selector">${pills}</div>
+          ${visualHtml}
+          <div class="split-pairs">${pairsHtml}</div>
+        `;
+
+        if (shouldSpeak) {
+          speak(`Число ${NUMBER_WORDS[splitTarget]}. Натисни на варіант, як його можна розкласти.`);
+        }
+      }
+    }
+
+    window.addEventListener('resize', () => render(false));
+    window.addEventListener('load', () => render(true));
+  </script>
+</body>
+</html>
