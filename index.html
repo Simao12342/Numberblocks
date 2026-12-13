@@ -29,7 +29,7 @@
 
     .app {
       width: 100%;
-      max-width: 720px;
+      max-width: 760px;
       height: 100dvh;
       display: flex;
       flex-direction: column;
@@ -37,7 +37,154 @@
       gap: 8px;
     }
 
-    /* Верхня панель */
+    /* Привітальний екран-запрошення */
+    .welcome-screen {
+      width: 100%;
+      height: 100%;
+      background: rgba(255, 255, 255, 0.96);
+      border-radius: 28px;
+      padding: 14px 16px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: space-between;
+      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.12);
+      text-align: center;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .welcome-header {
+      flex-shrink: 0;
+      max-width: 600px;
+    }
+
+    .welcome-badge {
+      display: inline-block;
+      background: #FEF08A;
+      border: 2px solid #FACC15;
+      color: #854D0E;
+      font-size: 13px;
+      font-weight: 800;
+      padding: 4px 12px;
+      border-radius: 999px;
+      margin-bottom: 4px;
+    }
+
+    .welcome-title {
+      margin: 0;
+      font-size: clamp(20px, 4.2vw, 28px);
+      font-weight: 900;
+      color: #0F172A;
+      line-height: 1.15;
+    }
+
+    .welcome-subtitle {
+      margin: 4px 0 0;
+      font-size: clamp(14px, 3vw, 17px);
+      font-weight: 700;
+      color: #334155;
+      line-height: 1.25;
+    }
+
+    .welcome-scene-box {
+      flex: 1 1 auto;
+      min-height: 0;
+      width: 100%;
+      max-width: 540px;
+      margin: 8px 0;
+      border-radius: 22px;
+      overflow: hidden;
+      border: 3px solid #E2E8F0;
+      box-shadow: 0 6px 16px rgba(0, 0, 0, 0.1);
+      position: relative;
+      background: #E0F2FE;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .welcome-scene-inner {
+      width: 100%;
+      height: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      animation: liveSceneFloat 3.2s ease-in-out infinite;
+    }
+
+    .welcome-video-frame {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    @keyframes liveSceneFloat {
+      0%, 100% { transform: scale(1) translateY(0px); }
+      50% { transform: scale(1.025) translateY(-4px); }
+    }
+
+    .welcome-actions {
+      width: 100%;
+      max-width: 440px;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      flex-shrink: 0;
+    }
+
+    .play-btn {
+      width: 100%;
+      border: none;
+      border-radius: 20px;
+      padding: 13px 22px;
+      font-size: 20px;
+      font-weight: 900;
+      color: #FFFFFF;
+      background: #22C55E;
+      box-shadow: 0 5px 0 #15803D;
+      cursor: pointer;
+      transition: transform 0.12s;
+    }
+
+    .play-btn:active {
+      transform: translateY(3px);
+    }
+
+    .welcome-audio-row {
+      display: flex;
+      justify-content: center;
+    }
+
+    .mini-listen-btn {
+      border: 2px solid #FACC15;
+      background: #FEF9C3;
+      color: #854D0E;
+      border-radius: 14px;
+      padding: 6px 14px;
+      font-size: 13px;
+      font-weight: 800;
+      cursor: pointer;
+    }
+
+    .game-container {
+      width: 100%;
+      height: 100%;
+      display: none;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .game-container.active {
+      display: flex;
+    }
+
+    .welcome-screen.hidden {
+      display: none;
+    }
+
+    /* Верхня панель з прокруткою режимів без скролбару сторінки */
     .top-bar {
       display: flex;
       align-items: center;
@@ -47,57 +194,95 @@
       padding: 6px 10px;
       box-shadow: 0 3px 10px rgba(0, 0, 0, 0.08);
       flex-shrink: 0;
+      gap: 8px;
     }
 
     .mode-switch {
       display: flex;
-      gap: 6px;
+      gap: 5px;
+      overflow-x: auto;
+      scrollbar-width: none;
+      padding-bottom: 2px;
+    }
+
+    .mode-switch::-webkit-scrollbar {
+      display: none;
     }
 
     .mode-btn {
       border: none;
       border-radius: 12px;
-      padding: 8px 13px;
-      font-size: 14px;
+      padding: 7px 11px;
+      font-size: 13px;
       font-weight: 800;
       cursor: pointer;
       display: flex;
       align-items: center;
-      gap: 5px;
+      gap: 4px;
       background: #F1F5F9;
       color: #334155;
+      white-space: nowrap;
+      flex-shrink: 0;
       transition: transform 0.12s, background 0.15s;
     }
 
     .mode-btn.active {
-      background: #EF4444;
       color: #FFFFFF;
+    }
+
+    .mode-btn[data-mode="add"].active {
+      background: #EF4444;
       box-shadow: 0 3px 0 #B91C1C;
     }
 
-    .mode-btn.active.split-mode {
+    .mode-btn[data-mode="split"].active {
       background: #8B5CF6;
       box-shadow: 0 3px 0 #6D28D9;
+    }
+
+    .mode-btn[data-mode="hide"].active {
+      background: #F59E0B;
+      box-shadow: 0 3px 0 #B45309;
+    }
+
+    .mode-btn[data-mode="taller"].active {
+      background: #0EA5E9;
+      box-shadow: 0 3px 0 #0369A1;
+    }
+
+    .mode-btn[data-mode="match"].active {
+      background: #10B981;
+      box-shadow: 0 3px 0 #047857;
     }
 
     .right-controls {
       display: flex;
       align-items: center;
-      gap: 8px;
+      gap: 6px;
+      flex-shrink: 0;
     }
 
-    .sound-btn {
-      width: 38px;
-      height: 38px;
+    .icon-circle-btn {
+      width: 36px;
+      height: 36px;
       border-radius: 50%;
       border: none;
-      background: #FACC15;
-      box-shadow: 0 3px 0 #CA8A04;
-      font-size: 17px;
+      font-size: 16px;
       cursor: pointer;
       display: flex;
       align-items: center;
       justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .home-btn {
+      background: #E0F2FE;
+      box-shadow: 0 3px 0 #7DD3FC;
+    }
+
+    .sound-btn {
+      background: #FACC15;
+      box-shadow: 0 3px 0 #CA8A04;
     }
 
     .stars-badge {
@@ -111,6 +296,7 @@
       display: flex;
       align-items: center;
       gap: 4px;
+      flex-shrink: 0;
     }
 
     /* Підказка завдання */
@@ -126,7 +312,7 @@
       flex-shrink: 0;
     }
 
-    /* Сцена прикладу */
+    /* Сцена завдання */
     .stage {
       flex: 0 0 42%;
       min-height: 175px;
@@ -211,6 +397,17 @@
       box-shadow: 0 3px 0 #1D4ED8;
     }
 
+    .vs-badge {
+      padding: 6px 12px;
+      border-radius: 14px;
+      background: #FEF3C7;
+      border: 2px solid #F59E0B;
+      font-size: 18px;
+      font-weight: 900;
+      color: #92400E;
+      flex-shrink: 0;
+    }
+
     .mystery-box {
       width: 68px;
       height: 82px;
@@ -234,6 +431,10 @@
       grid-template-columns: repeat(2, 1fr);
       grid-template-rows: repeat(2, 1fr);
       gap: 10px;
+    }
+
+    .options-grid.two-col {
+      grid-template-rows: 1fr;
     }
 
     .option-card {
@@ -356,27 +557,64 @@
 </head>
 <body>
   <div class="app">
-    <div class="top-bar">
-      <div class="mode-switch">
-        <button id="btnModeAdd" class="mode-btn active" onclick="setMode('add')">➕ Склади</button>
-        <button id="btnModeSplit" class="mode-btn split-mode" onclick="setMode('split')">🧩 Розклади</button>
+    <!-- Привітальний екран-запрошення -->
+    <section id="welcomeScreen" class="welcome-screen">
+      <div class="welcome-header">
+        <div class="welcome-badge">🎲 Весела математика для малюків</div>
+        <h1 class="welcome-title">Привіт, Дем'янчик!</h1>
+        <p class="welcome-subtitle">Не бажаєш зіграти зі мною в гру з твоїми улюбленими Numberblocks, як ти пропонував?</p>
       </div>
-      <div class="right-controls">
-        <button class="sound-btn" onclick="repeatSpeech()" title="Повторити озвучення">🔊</button>
-        <div class="stars-badge">⭐ <span id="starCount">0</span></div>
+
+      <div class="welcome-scene-box">
+        <div id="welcomeSceneInner" class="welcome-scene-inner">
+          <video
+            id="welcomeVideo"
+            class="welcome-video-frame"
+            src="welcome.mp4"
+            autoplay
+            loop
+            muted
+            playsinline
+          ></video>
+        </div>
       </div>
-    </div>
 
-    <div id="promptText" class="prompt-banner">Скільки буде разом?</div>
+      <div class="welcome-actions">
+        <button class="play-btn" onclick="startGame()">▶️ Грати!</button>
+        <div class="welcome-audio-row">
+          <button class="mini-listen-btn" onclick="speakWelcome()">🔊 Прослухати запрошення</button>
+        </div>
+      </div>
+    </section>
 
-    <div id="stage" class="stage"></div>
+    <!-- Основна гра -->
+    <main id="gameContainer" class="game-container">
+      <div class="top-bar">
+        <div class="mode-switch">
+          <button class="mode-btn active" data-mode="add" onclick="setMode('add')">➕ Склади</button>
+          <button class="mode-btn" data-mode="split" onclick="setMode('split')">🧩 Розклади</button>
+          <button class="mode-btn" data-mode="hide" onclick="setMode('hide')">🙈 Хто сховався?</button>
+          <button class="mode-btn" data-mode="taller" onclick="setMode('taller')">📏 Хто вищий?</button>
+          <button class="mode-btn" data-mode="match" onclick="setMode('match')">👀 Знайди пару</button>
+        </div>
+        <div class="right-controls">
+          <button class="icon-circle-btn home-btn" onclick="openWelcome()" title="На екран запрошення">🏠</button>
+          <button class="icon-circle-btn sound-btn" onclick="repeatSpeech()" title="Повторити озвучення">🔊</button>
+          <div class="stars-badge">⭐ <span id="starCount">0</span></div>
+        </div>
+      </div>
 
-    <div id="optionsGrid" class="options-grid"></div>
+      <div id="promptText" class="prompt-banner">Скільки буде разом?</div>
 
-    <div class="bottom-nav">
-      <button class="nav-btn nav-prev" onclick="prevTask()">⬅️ Назад</button>
-      <button class="nav-btn nav-next" onclick="nextTask()">Далі ➡️</button>
-    </div>
+      <div id="stage" class="stage"></div>
+
+      <div id="optionsGrid" class="options-grid"></div>
+
+      <div class="bottom-nav">
+        <button class="nav-btn nav-prev" onclick="prevTask()">⬅️ Назад</button>
+        <button class="nav-btn nav-next" onclick="nextTask()">Далі ➡️</button>
+      </div>
+    </main>
   </div>
 
   <script>
@@ -393,9 +631,12 @@
       10: '#FFFFFF'
     };
 
-    const NUMBER_WORDS = {
-      1: 'Один', 2: 'Два', 3: 'Три', 4: 'Чотири', 5: 'П’ять',
-      6: 'Шість', 7: 'Сім', 8: 'Вісім', 9: 'Дев’ять', 10: 'Десять'
+    const MODE_EXPLANATIONS = {
+      add: 'У цій вправі ми додаємо цифри. Подивись на приклад і натисни на картку, скільки буде разом.',
+      split: 'У цій вправі ми шукаємо пару. Подивись, яке число розкладаємо, і вибери цифру, якої не вистачає.',
+      hide: 'У цій вправі хтось із цифр сховався за знаком питання. Подивись по порядку і знайди, хто це.',
+      taller: 'У цій вправі ми порівнюємо зріст. Натисни на цифру, яка вища і має більше кубиків.',
+      match: 'У цій вправі треба знайти таку саму цифру. Подивись на героя вгорі і вибери його фото внизу.'
     };
 
     const ADD_TASKS = [
@@ -420,7 +661,6 @@
       { a: 7, b: 3, ans: 10, opts: [10, 9, 8, 6] }
     ];
 
-    // Завдання «Знайди пару» для розкладання чисел 2..10
     const SPLIT_TASKS = [
       { total: 2, given: 1, missing: 1, opts: [1, 2, 3, 4] },
       { total: 3, given: 1, missing: 2, opts: [1, 2, 3, 4] },
@@ -442,11 +682,55 @@
       { total: 10, given: 3, missing: 7, opts: [6, 7, 8, 9] }
     ];
 
+    const HIDE_TASKS = [
+      { seq: [1, 2, null, 4], ans: 3, opts: [2, 3, 4, 5] },
+      { seq: [2, null, 4, 5], ans: 3, opts: [1, 3, 4, 6] },
+      { seq: [null, 2, 3, 4], ans: 1, opts: [1, 2, 3, 5] },
+      { seq: [3, 4, 5, null], ans: 6, opts: [4, 5, 6, 7] },
+      { seq: [4, 5, null, 7], ans: 6, opts: [5, 6, 7, 8] },
+      { seq: [6, null, 8, 9], ans: 7, opts: [6, 7, 8, 9] },
+      { seq: [7, 8, null, 10], ans: 9, opts: [7, 8, 9, 10] },
+      { seq: [2, 4, null, 8], ans: 6, opts: [5, 6, 7, 9] }
+    ];
+
+    const TALLER_TASKS = [
+      { left: 1, right: 3, ans: 3 },
+      { left: 5, right: 2, ans: 5 },
+      { left: 4, right: 6, ans: 6 },
+      { left: 7, right: 4, ans: 7 },
+      { left: 3, right: 8, ans: 8 },
+      { left: 9, right: 6, ans: 9 },
+      { left: 6, right: 10, ans: 10 },
+      { left: 8, right: 5, ans: 8 }
+    ];
+
+    const MATCH_TASKS = [
+      { target: 1, opts: [1, 2, 4, 7] },
+      { target: 2, opts: [5, 2, 3, 8] },
+      { target: 3, opts: [1, 6, 3, 9] },
+      { target: 4, opts: [4, 2, 7, 10] },
+      { target: 5, opts: [3, 8, 5, 1] },
+      { target: 6, opts: [2, 6, 4, 9] },
+      { target: 7, opts: [5, 10, 7, 3] },
+      { target: 8, opts: [8, 4, 6, 2] },
+      { target: 9, opts: [7, 3, 9, 5] },
+      { target: 10, opts: [6, 1, 8, 10] }
+    ];
+
+    let isWelcome = true;
     let mode = 'add';
     let addIndex = 0;
     let splitIndex = 0;
+    let hideIndex = 0;
+    let tallerIndex = 0;
+    let matchIndex = 0;
+
     let solvedAdd = false;
     let solvedSplit = false;
+    let solvedHide = false;
+    let solvedTaller = false;
+    let solvedMatch = false;
+
     let stars = 0;
     let lastSpoken = '';
 
@@ -455,7 +739,7 @@
       const testImg = new Image();
       testImg.onload = () => {
         availablePhotos[i] = `${i}.png`;
-        render(false);
+        if (!isWelcome) render(false);
       };
       testImg.src = `${i}.png`;
     }
@@ -475,6 +759,26 @@
 
     function repeatSpeech() {
       if (lastSpoken) speak(lastSpoken);
+    }
+
+    function speakWelcome() {
+      speak('Привіт, Дем’янчик! Не бажаєш зіграти зі мною в гру з твоїми улюбленими Numberblocks, як ти пропонував?');
+    }
+
+    function startGame() {
+      isWelcome = false;
+      document.getElementById('welcomeScreen').classList.add('hidden');
+      document.getElementById('gameContainer').classList.add('active');
+      playTone(true);
+      render(true);
+      requestAnimationFrame(() => render(false));
+    }
+
+    function openWelcome() {
+      isWelcome = true;
+      document.getElementById('gameContainer').classList.remove('active');
+      document.getElementById('welcomeScreen').classList.remove('hidden');
+      speakWelcome();
     }
 
     function playTone(isGood) {
@@ -520,13 +824,13 @@
       }
     }
 
-    // Єдиний принцип масштабування як у «Склади»
+    // Єдина пропорційна шкала висоти за кількістю кубиків (1..10)
     function renderCharacter(num, containerH, optsList, isStage = true, isPop = false) {
       let targetHeight;
       if (isStage) {
-        const maxH = Math.max(130, containerH - 10);
-        const unitStep = Math.max(12, Math.floor((maxH - 38) / 9));
-        targetHeight = Math.min(maxH, 38 + num * unitStep);
+        const maxH = Math.max(125, containerH - 10);
+        const unitStep = Math.max(11, Math.floor((maxH - 36) / 9));
+        targetHeight = Math.min(maxH, 36 + num * unitStep);
       } else {
         const maxOpt = Math.max(...optsList);
         const maxCardH = Math.max(85, containerH - 10);
@@ -578,31 +882,50 @@
 
     function setMode(newMode) {
       mode = newMode;
-      document.getElementById('btnModeAdd').classList.toggle('active', mode === 'add');
-      document.getElementById('btnModeSplit').classList.toggle('active', mode === 'split');
-      render(true);
+      document.querySelectorAll('.mode-btn').forEach(btn => {
+        btn.classList.toggle('active', btn.dataset.mode === mode);
+      });
+      render(true, true);
     }
 
     function prevTask() {
       if (mode === 'add') {
         addIndex = (addIndex - 1 + ADD_TASKS.length) % ADD_TASKS.length;
         solvedAdd = false;
-      } else {
+      } else if (mode === 'split') {
         splitIndex = (splitIndex - 1 + SPLIT_TASKS.length) % SPLIT_TASKS.length;
         solvedSplit = false;
+      } else if (mode === 'hide') {
+        hideIndex = (hideIndex - 1 + HIDE_TASKS.length) % HIDE_TASKS.length;
+        solvedHide = false;
+      } else if (mode === 'taller') {
+        tallerIndex = (tallerIndex - 1 + TALLER_TASKS.length) % TALLER_TASKS.length;
+        solvedTaller = false;
+      } else if (mode === 'match') {
+        matchIndex = (matchIndex - 1 + MATCH_TASKS.length) % MATCH_TASKS.length;
+        solvedMatch = false;
       }
-      render(true);
+      render(false, false);
     }
 
     function nextTask() {
       if (mode === 'add') {
         addIndex = (addIndex + 1) % ADD_TASKS.length;
         solvedAdd = false;
-      } else {
+      } else if (mode === 'split') {
         splitIndex = (splitIndex + 1) % SPLIT_TASKS.length;
         solvedSplit = false;
+      } else if (mode === 'hide') {
+        hideIndex = (hideIndex + 1) % HIDE_TASKS.length;
+        solvedHide = false;
+      } else if (mode === 'taller') {
+        tallerIndex = (tallerIndex + 1) % TALLER_TASKS.length;
+        solvedTaller = false;
+      } else if (mode === 'match') {
+        matchIndex = (matchIndex + 1) % MATCH_TASKS.length;
+        solvedMatch = false;
       }
-      render(true);
+      render(false, false);
     }
 
     function selectSplitNumber(n) {
@@ -610,49 +933,52 @@
       if (foundIdx !== -1) {
         splitIndex = foundIdx;
         solvedSplit = false;
-        render(true);
+        render(false, false);
       }
     }
 
     function handleOptionClick(chosen, btnEl) {
+      let isCorrect = false;
+
       if (mode === 'add') {
         const task = ADD_TASKS[addIndex];
-        if (chosen === task.ans) {
-          if (!solvedAdd) {
-            solvedAdd = true;
-            stars++;
-            document.getElementById('starCount').textContent = stars;
-          }
-          btnEl.classList.add('correct');
-          playTone(true);
-          spawnConfetti();
-          renderStageAdd(true);
-          speak(`Правильно! ${NUMBER_WORDS[task.a]} плюс ${NUMBER_WORDS[task.b]} дорівнює ${NUMBER_WORDS[task.ans]}!`);
-        } else {
-          btnEl.classList.add('wrong');
-          playTone(false);
-          speak(`Спробуй ще раз! Це ${NUMBER_WORDS[chosen]}.`);
-          setTimeout(() => btnEl.classList.remove('wrong'), 450);
-        }
-      } else {
+        isCorrect = chosen === task.ans;
+        if (isCorrect && !solvedAdd) { solvedAdd = true; stars++; }
+        if (isCorrect) renderStageAdd(true);
+      } else if (mode === 'split') {
         const task = SPLIT_TASKS[splitIndex];
-        if (chosen === task.missing) {
-          if (!solvedSplit) {
-            solvedSplit = true;
-            stars++;
-            document.getElementById('starCount').textContent = stars;
-          }
-          btnEl.classList.add('correct');
-          playTone(true);
-          spawnConfetti();
-          renderStageSplit(true);
-          speak(`Правильно! ${NUMBER_WORDS[task.total]} — це ${NUMBER_WORDS[task.given]} і ${NUMBER_WORDS[task.missing]}!`);
-        } else {
-          btnEl.classList.add('wrong');
-          playTone(false);
-          speak(`Спробуй ще раз! Це ${NUMBER_WORDS[chosen]}.`);
-          setTimeout(() => btnEl.classList.remove('wrong'), 450);
-        }
+        isCorrect = chosen === task.missing;
+        if (isCorrect && !solvedSplit) { solvedSplit = true; stars++; }
+        if (isCorrect) renderStageSplit(true);
+      } else if (mode === 'hide') {
+        const task = HIDE_TASKS[hideIndex];
+        isCorrect = chosen === task.ans;
+        if (isCorrect && !solvedHide) { solvedHide = true; stars++; }
+        if (isCorrect) renderStageHide(true);
+      } else if (mode === 'taller') {
+        const task = TALLER_TASKS[tallerIndex];
+        isCorrect = chosen === task.ans;
+        if (isCorrect && !solvedTaller) { solvedTaller = true; stars++; }
+        if (isCorrect) renderStageTaller(true);
+      } else if (mode === 'match') {
+        const task = MATCH_TASKS[matchIndex];
+        isCorrect = chosen === task.target;
+        if (isCorrect && !solvedMatch) { solvedMatch = true; stars++; }
+        if (isCorrect) renderStageMatch(true);
+      }
+
+      document.getElementById('starCount').textContent = stars;
+
+      if (isCorrect) {
+        btnEl.classList.add('correct');
+        playTone(true);
+        spawnConfetti();
+        speak('Молодець!');
+      } else {
+        btnEl.classList.add('wrong');
+        playTone(false);
+        speak('Спробуй ще');
+        setTimeout(() => btnEl.classList.remove('wrong'), 450);
       }
     }
 
@@ -705,17 +1031,64 @@
       `;
     }
 
-    function render(shouldSpeak = false) {
+    function renderStageHide(showAnswer = false) {
+      const task = HIDE_TASKS[hideIndex];
+      const stage = document.getElementById('stage');
+      const stageH = stage.clientHeight || 220;
+
+      const itemsHtml = task.seq.map(val => {
+        if (val === null) {
+          return showAnswer
+            ? `<div class="figure-slot">${renderCharacter(task.ans, stageH, task.opts, true, true)}</div>`
+            : `<div class="mystery-box">?</div>`;
+        }
+        return `<div class="figure-slot">${renderCharacter(val, stageH, task.opts, true, false)}</div>`;
+      }).join('');
+
+      stage.innerHTML = `<div class="equation-row">${itemsHtml}</div>`;
+    }
+
+    function renderStageTaller(showAnswer = false) {
+      const task = TALLER_TASKS[tallerIndex];
+      const stage = document.getElementById('stage');
+      const stageH = stage.clientHeight || 220;
+      const pairOpts = [task.left, task.right];
+
+      stage.innerHTML = `
+        <div class="equation-row">
+          <div class="figure-slot">${renderCharacter(task.left, stageH, pairOpts, true, showAnswer && task.ans === task.left)}</div>
+          <div class="vs-badge">ХТО ВИЩИЙ?</div>
+          <div class="figure-slot">${renderCharacter(task.right, stageH, pairOpts, true, showAnswer && task.ans === task.right)}</div>
+        </div>
+      `;
+    }
+
+    function renderStageMatch(showAnswer = false) {
+      const task = MATCH_TASKS[matchIndex];
+      const stage = document.getElementById('stage');
+      const stageH = stage.clientHeight || 220;
+
+      stage.innerHTML = `
+        <div class="equation-row">
+          <div class="figure-slot">${renderCharacter(task.target, stageH, task.opts, true, showAnswer)}</div>
+        </div>
+      `;
+    }
+
+    function render(shouldSpeakModeExplanation = false, isModeChange = false) {
+      if (isWelcome) return;
+
       const optionsGrid = document.getElementById('optionsGrid');
       const promptText = document.getElementById('promptText');
 
-      const gridH = optionsGrid.clientHeight || 240;
-      const singleCardH = Math.max(85, Math.floor((gridH - 10) / 2));
-
       if (mode === 'add') {
+        optionsGrid.classList.remove('two-col');
         const task = ADD_TASKS[addIndex];
         promptText.textContent = `${task.a} + ${task.b} = ? Скільки буде разом?`;
         renderStageAdd(solvedAdd);
+
+        const gridH = optionsGrid.clientHeight || 240;
+        const singleCardH = Math.max(85, Math.floor((gridH - 10) / 2));
 
         optionsGrid.innerHTML = task.opts.map(num => `
           <button class="option-card ${solvedAdd && num === task.ans ? 'correct' : ''}" onclick="handleOptionClick(${num}, this)">
@@ -723,13 +1096,15 @@
           </button>
         `).join('');
 
-        if (shouldSpeak) {
-          speak(`${NUMBER_WORDS[task.a]} плюс ${NUMBER_WORDS[task.b]}. Скільки буде разом?`);
-        }
-      } else {
+        if (shouldSpeakModeExplanation || isModeChange) speak(MODE_EXPLANATIONS.add);
+      } else if (mode === 'split') {
+        optionsGrid.classList.remove('two-col');
         const task = SPLIT_TASKS[splitIndex];
         promptText.textContent = `Знайди пару: ${task.total} = ${task.given} + ?`;
         renderStageSplit(solvedSplit);
+
+        const gridH = optionsGrid.clientHeight || 240;
+        const singleCardH = Math.max(85, Math.floor((gridH - 10) / 2));
 
         optionsGrid.innerHTML = task.opts.map(num => `
           <button class="option-card ${solvedSplit && num === task.missing ? 'correct' : ''}" onclick="handleOptionClick(${num}, this)">
@@ -737,17 +1112,60 @@
           </button>
         `).join('');
 
-        if (shouldSpeak) {
-          speak(`Знайди пару для числа ${NUMBER_WORDS[task.total]}. ${NUMBER_WORDS[task.given]} і скільки ще?`);
-        }
+        if (shouldSpeakModeExplanation || isModeChange) speak(MODE_EXPLANATIONS.split);
+      } else if (mode === 'hide') {
+        optionsGrid.classList.remove('two-col');
+        const task = HIDE_TASKS[hideIndex];
+        promptText.textContent = 'Хто сховався за знаком питання?';
+        renderStageHide(solvedHide);
+
+        const gridH = optionsGrid.clientHeight || 240;
+        const singleCardH = Math.max(85, Math.floor((gridH - 10) / 2));
+
+        optionsGrid.innerHTML = task.opts.map(num => `
+          <button class="option-card ${solvedHide && num === task.ans ? 'correct' : ''}" onclick="handleOptionClick(${num}, this)">
+            ${renderCharacter(num, singleCardH, task.opts, false, false)}
+          </button>
+        `).join('');
+
+        if (shouldSpeakModeExplanation || isModeChange) speak(MODE_EXPLANATIONS.hide);
+      } else if (mode === 'taller') {
+        optionsGrid.classList.add('two-col');
+        const task = TALLER_TASKS[tallerIndex];
+        const pairOpts = [task.left, task.right];
+        promptText.textContent = 'Хто вищий та має більше кубиків?';
+        renderStageTaller(solvedTaller);
+
+        const gridH = optionsGrid.clientHeight || 220;
+        const singleCardH = Math.max(110, gridH - 10);
+
+        optionsGrid.innerHTML = pairOpts.map(num => `
+          <button class="option-card ${solvedTaller && num === task.ans ? 'correct' : ''}" onclick="handleOptionClick(${num}, this)">
+            ${renderCharacter(num, singleCardH, pairOpts, false, false)}
+          </button>
+        `).join('');
+
+        if (shouldSpeakModeExplanation || isModeChange) speak(MODE_EXPLANATIONS.taller);
+      } else if (mode === 'match') {
+        optionsGrid.classList.remove('two-col');
+        const task = MATCH_TASKS[matchIndex];
+        promptText.textContent = 'Знайди внизу таку саму цифру';
+        renderStageMatch(solvedMatch);
+
+        const gridH = optionsGrid.clientHeight || 240;
+        const singleCardH = Math.max(85, Math.floor((gridH - 10) / 2));
+
+        optionsGrid.innerHTML = task.opts.map(num => `
+          <button class="option-card ${solvedMatch && num === task.target ? 'correct' : ''}" onclick="handleOptionClick(${num}, this)">
+            ${renderCharacter(num, singleCardH, task.opts, false, false)}
+          </button>
+        `).join('');
+
+        if (shouldSpeakModeExplanation || isModeChange) speak(MODE_EXPLANATIONS.match);
       }
     }
 
-    window.addEventListener('resize', () => render(false));
-    window.addEventListener('load', () => {
-      render(true);
-      requestAnimationFrame(() => render(false));
-    });
+    window.addEventListener('resize', () => render(false, false));
   </script>
 </body>
 </html>
