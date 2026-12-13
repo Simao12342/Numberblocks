@@ -126,17 +126,17 @@
       flex-shrink: 0;
     }
 
-    /* Компактна центральна сцена для прикладу */
+    /* Сцена для прикладу */
     .stage {
-      flex: 0 0 34%;
-      min-height: 135px;
+      flex: 0 0 38%;
+      min-height: 150px;
       background: rgba(255, 255, 255, 0.97);
       border-radius: 22px;
       padding: 10px 14px;
       display: flex;
       flex-direction: column;
       align-items: center;
-      justify-content: center;
+      justify-content: space-between;
       box-shadow: 0 5px 15px rgba(0, 0, 0, 0.08);
       position: relative;
       overflow: hidden;
@@ -148,30 +148,33 @@
 
     .equation-row {
       width: 100%;
-      height: 100%;
+      flex: 1 1 auto;
+      min-height: 0;
       display: flex;
-      align-items: center;
+      align-items: flex-end;
       justify-content: center;
-      gap: clamp(10px, 3vw, 22px);
+      gap: clamp(12px, 3.5vw, 26px);
+      padding-bottom: 4px;
     }
 
     .figure-slot {
-      height: 100%;
       display: flex;
-      align-items: center;
+      align-items: flex-end;
       justify-content: center;
+      flex-shrink: 0;
     }
 
     .op-badge {
-      width: 42px;
-      height: 42px;
-      border-radius: 13px;
+      width: 40px;
+      height: 40px;
+      border-radius: 12px;
       display: flex;
       align-items: center;
       justify-content: center;
-      font-size: 26px;
+      font-size: 24px;
       font-weight: 900;
       color: #FFFFFF;
+      margin-bottom: 14px;
       flex-shrink: 0;
     }
 
@@ -186,21 +189,22 @@
     }
 
     .mystery-box {
-      width: 68px;
-      height: 82px;
+      width: 64px;
+      height: 78px;
       border: 3px dashed #94A3B8;
       border-radius: 16px;
       background: #F8FAFC;
       display: flex;
       align-items: center;
       justify-content: center;
-      font-size: 34px;
+      font-size: 32px;
       font-weight: 900;
       color: #64748B;
+      margin-bottom: 4px;
       flex-shrink: 0;
     }
 
-    /* Збільшений блок варіантів вибору (2x2), займає весь вільний простір */
+    /* Блок варіантів вибору (2x2) для режиму Склади */
     .options-grid {
       flex: 1 1 auto;
       min-height: 0;
@@ -218,7 +222,7 @@
       border: 3px solid #E2E8F0;
       border-radius: 20px;
       display: flex;
-      align-items: center;
+      align-items: flex-end;
       justify-content: center;
       padding: 6px;
       cursor: pointer;
@@ -244,22 +248,22 @@
       animation: shake 0.35s ease;
     }
 
-    /* Режим розкладання числа */
+    /* Режим розкладання числа: компактні кнопки зверху і знизу */
     .split-selector {
       display: flex;
-      gap: 6px;
+      gap: 5px;
       flex-wrap: wrap;
       justify-content: center;
-      margin-bottom: 6px;
       flex-shrink: 0;
+      width: 100%;
     }
 
     .num-pill {
       border: 2px solid #CBD5E1;
       background: #F8FAFC;
-      border-radius: 11px;
-      padding: 5px 11px;
-      font-size: 15px;
+      border-radius: 10px;
+      padding: 4px 10px;
+      font-size: 14px;
       font-weight: 800;
       color: #334155;
       cursor: pointer;
@@ -269,32 +273,43 @@
       background: #8B5CF6;
       border-color: #7C3AED;
       color: #FFFFFF;
+      box-shadow: 0 2px 0 #5B21B6;
     }
 
     .split-pairs {
-      display: grid;
-      grid-template-columns: repeat(2, 1fr);
-      gap: 8px;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 7px;
       width: 100%;
       flex-shrink: 0;
+      padding-top: 6px;
+      border-top: 1px dashed #E2E8F0;
     }
 
     .pair-btn {
       background: #F8FAFC;
       border: 2px solid #CBD5E1;
-      border-radius: 14px;
-      padding: 9px;
-      font-size: 18px;
+      border-radius: 12px;
+      padding: 6px 14px;
+      min-width: 78px;
+      font-size: 16px;
       font-weight: 900;
       color: #1E293B;
       cursor: pointer;
       box-shadow: 0 3px 0 #CBD5E1;
+      transition: transform 0.1s, background 0.15s;
+    }
+
+    .pair-btn:active {
+      transform: translateY(2px);
     }
 
     .pair-btn.active {
-      background: #EDE9FE;
-      border-color: #8B5CF6;
-      color: #5B21B6;
+      background: #8B5CF6;
+      border-color: #7C3AED;
+      color: #FFFFFF;
+      box-shadow: 0 3px 0 #5B21B6;
     }
 
     /* Нижня навігація */
@@ -336,12 +351,10 @@
 
     /* Персонажі */
     .nb-figure {
-      width: 100%;
-      height: 100%;
       display: flex;
-      align-items: center;
+      align-items: flex-end;
       justify-content: center;
-      transition: transform 0.25s cubic-bezier(0.34, 1.56, 0.64, 1);
+      flex-shrink: 0;
     }
 
     .nb-figure.pop {
@@ -350,8 +363,6 @@
 
     .nb-img {
       width: auto;
-      max-width: 100%;
-      max-height: 100%;
       object-fit: contain;
       display: block;
       filter: drop-shadow(0 3px 5px rgba(0, 0, 0, 0.14));
@@ -528,11 +539,11 @@
       }
     }
 
-    function renderCharacter(num, maxAvailableHeight, isPop = false) {
-      // Масштабуємо пропорційно числу (від 46% висоти слота для 1 до 96% для 10),
-      // щоб навіть 10-ка гарантовано вміщалася всередину комірки без обрізання
-      const ratio = 0.44 + (num / 10) * 0.52;
-      const targetHeight = Math.max(44, Math.floor(maxAvailableHeight * ratio));
+    // У PNG-картинках зверху є кружечок з цифрою (~1.2 кубика заввишки),
+    // тому точна висота фігури = (num + 1.2) / 11.2 від максимальної висоти (Десятки).
+    // Це дає ідеальну пропорцію зросту без розтягування 1, 2, 3, 4!
+    function renderCharacter(num, maxTenHeight, isPop = false) {
+      const targetHeight = Math.round(maxTenHeight * ((num + 1.2) / 11.2));
 
       if (availablePhotos[num]) {
         return `
@@ -542,9 +553,9 @@
         `;
       }
 
-      const blockSize = Math.max(10, Math.floor((targetHeight - 22) / num));
+      const blockSize = Math.max(7, Math.floor((targetHeight - 16) / num));
       const w = blockSize + 8;
-      const totalH = num * blockSize + 22;
+      const totalH = num * blockSize + 16;
       let blocksSvg = '';
 
       for (let i = 0; i < num; i++) {
@@ -563,8 +574,8 @@
       return `
         <div class="nb-figure ${isPop ? 'pop' : ''}">
           <svg width="${w}" height="${totalH}" viewBox="0 0 ${w} ${totalH}">
-            <circle cx="${w / 2}" cy="10" r="9" fill="#FFFFFF" stroke="#1E293B" stroke-width="1.5"/>
-            <text x="${w / 2}" y="14" text-anchor="middle" font-size="10" font-weight="900" fill="#0F172A">${num}</text>
+            <circle cx="${w / 2}" cy="8" r="7.5" fill="#FFFFFF" stroke="#1E293B" stroke-width="1.5"/>
+            <text x="${w / 2}" y="11" text-anchor="middle" font-size="9" font-weight="900" fill="#0F172A">${num}</text>
             ${blocksSvg}
           </svg>
         </div>
@@ -626,17 +637,17 @@
     function renderStageAdd(showAnswer = false) {
       const task = ADD_TASKS[taskIndex];
       const stage = document.getElementById('stage');
-      const stageInnerH = Math.max(115, stage.clientHeight - 20);
+      const maxTenH = Math.max(115, stage.clientHeight - 24);
 
       const rightPart = showAnswer
-        ? `<div class="figure-slot">${renderCharacter(task.ans, stageInnerH, true)}</div>`
+        ? `<div class="figure-slot">${renderCharacter(task.ans, maxTenH, true)}</div>`
         : `<div class="mystery-box">?</div>`;
 
       stage.innerHTML = `
         <div class="equation-row">
-          <div class="figure-slot">${renderCharacter(task.a, stageInnerH, false)}</div>
+          <div class="figure-slot">${renderCharacter(task.a, maxTenH, false)}</div>
           <div class="op-badge op-plus">+</div>
-          <div class="figure-slot">${renderCharacter(task.b, stageInnerH, false)}</div>
+          <div class="figure-slot">${renderCharacter(task.b, maxTenH, false)}</div>
           <div class="op-badge op-eq">=</div>
           ${rightPart}
         </div>
@@ -670,11 +681,11 @@
         renderStageAdd(solvedCurrent);
 
         const gridH = optionsGrid.clientHeight || 220;
-        const singleCardInnerH = Math.max(80, Math.floor((gridH - 10) / 2) - 14);
+        const singleCardMaxH = Math.max(85, Math.floor((gridH - 10) / 2) - 14);
 
         optionsGrid.innerHTML = task.opts.map(num => `
           <button class="option-card ${solvedCurrent && num === task.ans ? 'correct' : ''}" onclick="handleOptionClick(${num}, this)">
-            ${renderCharacter(num, singleCardInnerH, false)}
+            ${renderCharacter(num, singleCardMaxH, false)}
           </button>
         `).join('');
 
@@ -695,37 +706,37 @@
           pairs.push([a, splitTarget - a]);
         }
 
-        const stageInnerH = Math.max(120, stage.clientHeight - 135);
-        let visualHtml = '';
-        if (activeSplitPair) {
-          const [a, b] = activeSplitPair;
-          visualHtml = `
-            <div class="equation-row" style="flex:1; min-height:0;">
-              <div class="figure-slot">${renderCharacter(splitTarget, stageInnerH, true)}</div>
-              <div class="op-badge op-eq">=</div>
-              <div class="figure-slot">${renderCharacter(a, stageInnerH, true)}</div>
-              <div class="op-badge op-plus">+</div>
-              <div class="figure-slot">${renderCharacter(b, stageInnerH, true)}</div>
-            </div>
-          `;
-        } else {
-          visualHtml = `
-            <div class="equation-row" style="flex:1; min-height:0; cursor:pointer;" onclick="selectSplitPair(${pairs[0][0]}, ${pairs[0][1]})">
-              <div class="figure-slot">${renderCharacter(splitTarget, stageInnerH, true)}</div>
-            </div>
-          `;
-        }
-
         const pairsHtml = pairs.map(([a, b]) => {
           const isAct = activeSplitPair && activeSplitPair[0] === a && activeSplitPair[1] === b;
           return `<button class="pair-btn ${isAct ? 'active' : ''}" onclick="selectSplitPair(${a}, ${b})">${a} + ${b}</button>`;
         }).join('');
 
+        // Спочатку вставляємо верхні та нижні кнопки, щоб точно виміряти вільну висоту для фігурок
         stage.innerHTML = `
           <div class="split-selector">${pills}</div>
-          ${visualHtml}
+          <div id="splitVisualArea" class="equation-row"></div>
           <div class="split-pairs">${pairsHtml}</div>
         `;
+
+        const visualArea = document.getElementById('splitVisualArea');
+        const maxTenH = Math.max(120, visualArea.clientHeight - 10);
+
+        if (activeSplitPair) {
+          const [a, b] = activeSplitPair;
+          visualArea.innerHTML = `
+            <div class="figure-slot">${renderCharacter(splitTarget, maxTenH, true)}</div>
+            <div class="op-badge op-eq">=</div>
+            <div class="figure-slot">${renderCharacter(a, maxTenH, true)}</div>
+            <div class="op-badge op-plus">+</div>
+            <div class="figure-slot">${renderCharacter(b, maxTenH, true)}</div>
+          `;
+        } else {
+          visualArea.style.cursor = 'pointer';
+          visualArea.onclick = () => selectSplitPair(pairs[0][0], pairs[0][1]);
+          visualArea.innerHTML = `
+            <div class="figure-slot">${renderCharacter(splitTarget, maxTenH, true)}</div>
+          `;
+        }
 
         if (shouldSpeak) {
           speak(`Число ${NUMBER_WORDS[splitTarget]}. Натисни на варіант, як його можна розкласти.`);
