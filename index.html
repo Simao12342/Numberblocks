@@ -22,20 +22,19 @@
       height: 100dvh;
       overflow: hidden;
       font-family: 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
-      background: linear-gradient(180deg, #7DD3FC 0%, #E0F2FE 62%, #86EFAC 62%, #4ADE80 100%);
+      background: linear-gradient(180deg, #7DD3FC 0%, #E0F2FE 55%, #86EFAC 55%, #4ADE80 100%);
       display: flex;
       justify-content: center;
     }
 
     .app {
       width: 100%;
-      max-width: 640px;
+      max-width: 680px;
       height: 100dvh;
       display: flex;
       flex-direction: column;
-      justify-content: space-between;
-      padding: max(10px, env(safe-area-inset-top)) 14px max(12px, env(safe-area-inset-bottom));
-      gap: 10px;
+      padding: max(8px, env(safe-area-inset-top)) 12px max(10px, env(safe-area-inset-bottom));
+      gap: 8px;
     }
 
     /* Верхня панель */
@@ -43,28 +42,28 @@
       display: flex;
       align-items: center;
       justify-content: space-between;
-      background: rgba(255, 255, 255, 0.95);
-      border-radius: 20px;
-      padding: 8px 12px;
-      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+      background: rgba(255, 255, 255, 0.96);
+      border-radius: 18px;
+      padding: 6px 10px;
+      box-shadow: 0 3px 10px rgba(0, 0, 0, 0.08);
       flex-shrink: 0;
     }
 
     .mode-switch {
       display: flex;
-      gap: 8px;
+      gap: 6px;
     }
 
     .mode-btn {
       border: none;
-      border-radius: 14px;
-      padding: 9px 14px;
-      font-size: 15px;
+      border-radius: 12px;
+      padding: 8px 13px;
+      font-size: 14px;
       font-weight: 800;
       cursor: pointer;
       display: flex;
       align-items: center;
-      gap: 6px;
+      gap: 5px;
       background: #F1F5F9;
       color: #334155;
       transition: transform 0.12s, background 0.15s;
@@ -84,17 +83,17 @@
     .right-controls {
       display: flex;
       align-items: center;
-      gap: 10px;
+      gap: 8px;
     }
 
     .sound-btn {
-      width: 40px;
-      height: 40px;
+      width: 38px;
+      height: 38px;
       border-radius: 50%;
       border: none;
       background: #FACC15;
       box-shadow: 0 3px 0 #CA8A04;
-      font-size: 18px;
+      font-size: 17px;
       cursor: pointer;
       display: flex;
       align-items: center;
@@ -104,43 +103,47 @@
     .stars-badge {
       background: #FEF9C3;
       border: 2px solid #FACC15;
-      border-radius: 14px;
-      padding: 6px 12px;
+      border-radius: 12px;
+      padding: 5px 10px;
       font-weight: 800;
-      font-size: 16px;
+      font-size: 15px;
       color: #854D0E;
       display: flex;
       align-items: center;
-      gap: 5px;
+      gap: 4px;
     }
 
     /* Підказка завдання */
     .prompt-banner {
       background: #FFFFFF;
-      border-radius: 16px;
-      padding: 9px 16px;
+      border-radius: 14px;
+      padding: 7px 14px;
       text-align: center;
-      font-size: 18px;
+      font-size: 16px;
       font-weight: 800;
       color: #1E293B;
-      box-shadow: 0 3px 8px rgba(0, 0, 0, 0.06);
+      box-shadow: 0 2px 6px rgba(0, 0, 0, 0.06);
       flex-shrink: 0;
     }
 
-    /* Центральна сцена */
+    /* Компактна центральна сцена для прикладу */
     .stage {
-      flex: 1 1 auto;
-      min-height: 0;
-      background: rgba(255, 255, 255, 0.96);
-      border-radius: 26px;
-      padding: 14px;
+      flex: 0 0 34%;
+      min-height: 135px;
+      background: rgba(255, 255, 255, 0.97);
+      border-radius: 22px;
+      padding: 10px 14px;
       display: flex;
       flex-direction: column;
       align-items: center;
       justify-content: center;
-      box-shadow: 0 6px 18px rgba(0, 0, 0, 0.08);
+      box-shadow: 0 5px 15px rgba(0, 0, 0, 0.08);
       position: relative;
       overflow: hidden;
+    }
+
+    .stage.split-expanded {
+      flex: 1 1 auto;
     }
 
     .equation-row {
@@ -149,25 +152,24 @@
       display: flex;
       align-items: center;
       justify-content: center;
-      gap: clamp(8px, 2.5vw, 18px);
+      gap: clamp(10px, 3vw, 22px);
     }
 
     .figure-slot {
       height: 100%;
       display: flex;
-      align-items: flex-end;
+      align-items: center;
       justify-content: center;
-      padding-bottom: 6px;
     }
 
     .op-badge {
-      width: 44px;
-      height: 44px;
-      border-radius: 14px;
+      width: 42px;
+      height: 42px;
+      border-radius: 13px;
       display: flex;
       align-items: center;
       justify-content: center;
-      font-size: 28px;
+      font-size: 26px;
       font-weight: 900;
       color: #FFFFFF;
       flex-shrink: 0;
@@ -175,39 +177,37 @@
 
     .op-plus {
       background: #F59E0B;
-      box-shadow: 0 4px 0 #B45309;
+      box-shadow: 0 3px 0 #B45309;
     }
 
     .op-eq {
       background: #3B82F6;
-      box-shadow: 0 4px 0 #1D4ED8;
+      box-shadow: 0 3px 0 #1D4ED8;
     }
 
     .mystery-box {
-      width: 76px;
-      height: 92px;
+      width: 68px;
+      height: 82px;
       border: 3px dashed #94A3B8;
-      border-radius: 18px;
+      border-radius: 16px;
       background: #F8FAFC;
       display: flex;
       align-items: center;
       justify-content: center;
-      font-size: 36px;
+      font-size: 34px;
       font-weight: 900;
       color: #64748B;
       flex-shrink: 0;
     }
 
-    /* Варіанти вибору (2x2) */
+    /* Збільшений блок варіантів вибору (2x2), займає весь вільний простір */
     .options-grid {
+      flex: 1 1 auto;
+      min-height: 0;
       display: grid;
       grid-template-columns: repeat(2, 1fr);
       grid-template-rows: repeat(2, 1fr);
       gap: 10px;
-      height: 36dvh;
-      min-height: 180px;
-      max-height: 280px;
-      flex-shrink: 0;
     }
 
     .option-card {
@@ -250,14 +250,14 @@
       gap: 6px;
       flex-wrap: wrap;
       justify-content: center;
-      margin-bottom: 8px;
+      margin-bottom: 6px;
       flex-shrink: 0;
     }
 
     .num-pill {
       border: 2px solid #CBD5E1;
       background: #F8FAFC;
-      border-radius: 12px;
+      border-radius: 11px;
       padding: 5px 11px;
       font-size: 15px;
       font-weight: 800;
@@ -282,7 +282,7 @@
     .pair-btn {
       background: #F8FAFC;
       border: 2px solid #CBD5E1;
-      border-radius: 16px;
+      border-radius: 14px;
       padding: 9px;
       font-size: 18px;
       font-weight: 900;
@@ -301,15 +301,15 @@
     .bottom-nav {
       display: grid;
       grid-template-columns: 1fr 1fr;
-      gap: 12px;
+      gap: 10px;
       flex-shrink: 0;
     }
 
     .nav-btn {
       border: none;
-      border-radius: 18px;
-      padding: 13px;
-      font-size: 17px;
+      border-radius: 16px;
+      padding: 12px;
+      font-size: 16px;
       font-weight: 800;
       cursor: pointer;
       display: flex;
@@ -336,6 +336,8 @@
 
     /* Персонажі */
     .nb-figure {
+      width: 100%;
+      height: 100%;
       display: flex;
       align-items: center;
       justify-content: center;
@@ -349,15 +351,16 @@
     .nb-img {
       width: auto;
       max-width: 100%;
+      max-height: 100%;
       object-fit: contain;
       display: block;
-      filter: drop-shadow(0 3px 6px rgba(0, 0, 0, 0.14));
+      filter: drop-shadow(0 3px 5px rgba(0, 0, 0, 0.14));
     }
 
     @keyframes bounce {
       0%, 100% { transform: translateY(0) scale(1); }
-      40% { transform: translateY(-12px) scale(1.06); }
-      70% { transform: translateY(-4px) scale(0.98); }
+      40% { transform: translateY(-10px) scale(1.06); }
+      70% { transform: translateY(-3px) scale(0.98); }
     }
 
     @keyframes shake {
@@ -525,13 +528,11 @@
       }
     }
 
-    function renderCharacter(num, containerHeight, isPop = false, isCard = false) {
-      // Для карток вибору робимо фігури більшими (від 55% до 94% висоти картки),
-      // для центральної сцени — пропорційними від 38% (для 1) до 94% (для 10)
-      const ratio = isCard
-        ? (0.55 + (num / 10) * 0.39)
-        : (0.38 + (num / 10) * 0.56);
-      const targetHeight = Math.max(46, Math.round(containerHeight * ratio));
+    function renderCharacter(num, maxAvailableHeight, isPop = false) {
+      // Масштабуємо пропорційно числу (від 46% висоти слота для 1 до 96% для 10),
+      // щоб навіть 10-ка гарантовано вміщалася всередину комірки без обрізання
+      const ratio = 0.44 + (num / 10) * 0.52;
+      const targetHeight = Math.max(44, Math.floor(maxAvailableHeight * ratio));
 
       if (availablePhotos[num]) {
         return `
@@ -541,9 +542,9 @@
         `;
       }
 
-      const blockSize = Math.max(12, Math.floor((targetHeight - 24) / num));
+      const blockSize = Math.max(10, Math.floor((targetHeight - 22) / num));
       const w = blockSize + 8;
-      const totalH = num * blockSize + 24;
+      const totalH = num * blockSize + 22;
       let blocksSvg = '';
 
       for (let i = 0; i < num; i++) {
@@ -562,8 +563,8 @@
       return `
         <div class="nb-figure ${isPop ? 'pop' : ''}">
           <svg width="${w}" height="${totalH}" viewBox="0 0 ${w} ${totalH}">
-            <circle cx="${w / 2}" cy="11" r="10" fill="#FFFFFF" stroke="#1E293B" stroke-width="1.5"/>
-            <text x="${w / 2}" y="15" text-anchor="middle" font-size="11" font-weight="900" fill="#0F172A">${num}</text>
+            <circle cx="${w / 2}" cy="10" r="9" fill="#FFFFFF" stroke="#1E293B" stroke-width="1.5"/>
+            <text x="${w / 2}" y="14" text-anchor="middle" font-size="10" font-weight="900" fill="#0F172A">${num}</text>
             ${blocksSvg}
           </svg>
         </div>
@@ -625,17 +626,17 @@
     function renderStageAdd(showAnswer = false) {
       const task = ADD_TASKS[taskIndex];
       const stage = document.getElementById('stage');
-      const stageH = Math.max(150, stage.clientHeight - 28);
+      const stageInnerH = Math.max(115, stage.clientHeight - 20);
 
       const rightPart = showAnswer
-        ? `<div class="figure-slot">${renderCharacter(task.ans, stageH, true, false)}</div>`
+        ? `<div class="figure-slot">${renderCharacter(task.ans, stageInnerH, true)}</div>`
         : `<div class="mystery-box">?</div>`;
 
       stage.innerHTML = `
         <div class="equation-row">
-          <div class="figure-slot">${renderCharacter(task.a, stageH, false, false)}</div>
+          <div class="figure-slot">${renderCharacter(task.a, stageInnerH, false)}</div>
           <div class="op-badge op-plus">+</div>
-          <div class="figure-slot">${renderCharacter(task.b, stageH, false, false)}</div>
+          <div class="figure-slot">${renderCharacter(task.b, stageInnerH, false)}</div>
           <div class="op-badge op-eq">=</div>
           ${rightPart}
         </div>
@@ -662,17 +663,18 @@
       const promptText = document.getElementById('promptText');
 
       if (mode === 'add') {
+        stage.classList.remove('split-expanded');
         optionsGrid.style.display = 'grid';
         const task = ADD_TASKS[taskIndex];
         promptText.textContent = `${task.a} + ${task.b} = ? Скільки буде разом?`;
         renderStageAdd(solvedCurrent);
 
-        const gridH = optionsGrid.clientHeight || (window.innerHeight * 0.36);
-        const cardInnerH = Math.max(72, Math.floor((gridH - 10) / 2) - 16);
+        const gridH = optionsGrid.clientHeight || 220;
+        const singleCardInnerH = Math.max(80, Math.floor((gridH - 10) / 2) - 14);
 
         optionsGrid.innerHTML = task.opts.map(num => `
           <button class="option-card ${solvedCurrent && num === task.ans ? 'correct' : ''}" onclick="handleOptionClick(${num}, this)">
-            ${renderCharacter(num, cardInnerH, false, true)}
+            ${renderCharacter(num, singleCardInnerH, false)}
           </button>
         `).join('');
 
@@ -680,6 +682,7 @@
           speak(`${NUMBER_WORDS[task.a]} плюс ${NUMBER_WORDS[task.b]}. Скільки буде разом?`);
         }
       } else {
+        stage.classList.add('split-expanded');
         optionsGrid.style.display = 'none';
         promptText.textContent = `Розклади число ${splitTarget} на два доданки`;
 
@@ -692,23 +695,23 @@
           pairs.push([a, splitTarget - a]);
         }
 
-        const stageH = Math.max(130, stage.clientHeight - 135);
+        const stageInnerH = Math.max(120, stage.clientHeight - 135);
         let visualHtml = '';
         if (activeSplitPair) {
           const [a, b] = activeSplitPair;
           visualHtml = `
-            <div class="equation-row" style="flex:1;">
-              <div class="figure-slot">${renderCharacter(splitTarget, stageH, true, false)}</div>
+            <div class="equation-row" style="flex:1; min-height:0;">
+              <div class="figure-slot">${renderCharacter(splitTarget, stageInnerH, true)}</div>
               <div class="op-badge op-eq">=</div>
-              <div class="figure-slot">${renderCharacter(a, stageH, true, false)}</div>
+              <div class="figure-slot">${renderCharacter(a, stageInnerH, true)}</div>
               <div class="op-badge op-plus">+</div>
-              <div class="figure-slot">${renderCharacter(b, stageH, true, false)}</div>
+              <div class="figure-slot">${renderCharacter(b, stageInnerH, true)}</div>
             </div>
           `;
         } else {
           visualHtml = `
-            <div class="equation-row" style="flex:1; cursor:pointer;" onclick="selectSplitPair(${pairs[0][0]}, ${pairs[0][1]})">
-              <div class="figure-slot">${renderCharacter(splitTarget, stageH, true, false)}</div>
+            <div class="equation-row" style="flex:1; min-height:0; cursor:pointer;" onclick="selectSplitPair(${pairs[0][0]}, ${pairs[0][1]})">
+              <div class="figure-slot">${renderCharacter(splitTarget, stageInnerH, true)}</div>
             </div>
           `;
         }
