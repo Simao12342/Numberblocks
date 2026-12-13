@@ -554,7 +554,7 @@
           <video
             id="welcomeVideo"
             class="welcome-video-frame"
-            src="welcome.mp4?v=20261213_3"
+            src="welcome.mp4?v=20261213"
             autoplay
             loop
             muted
@@ -599,7 +599,7 @@
   </div>
 
   <script>
-    const CACHE_BUSTER = '20261213_3';
+    const CACHE_BUSTER = '20261213_2';
 
     const COLORS = {
       1: '#E52521',
@@ -624,16 +624,6 @@
       correct: 'correct.mp3',
       wrong: 'wrong.mp3'
     };
-
-    const players = {};
-    for (const [key, fileName] of Object.entries(AUDIO_FILES)) {
-      const el = new Audio(`${fileName}?v=${CACHE_BUSTER}`);
-      el.preload = 'auto';
-      el.addEventListener('error', () => {
-        console.warn(`[Audio missing/error] ${key} -> ${fileName}`);
-      });
-      players[key] = el;
-    }
 
     const ADD_TASKS = [
       { a: 1, b: 1, ans: 2, opts: [1, 2, 3, 4] },
@@ -730,6 +720,7 @@
 
     let stars = 0;
     let lastAudioKey = 'welcome';
+    let currentPlayer = null;
 
     const availablePhotos = {};
     for (let i = 1; i <= 10; i++) {
@@ -741,28 +732,22 @@
       testImg.src = `${i}.png?v=${CACHE_BUSTER}`;
     }
 
-    function stopAllAudio() {
-      for (const el of Object.values(players)) {
-        try {
-          el.pause();
-          el.currentTime = 0;
-        } catch (e) {}
-      }
-    }
-
     function playVoice(key) {
-      const el = players[key];
-      if (!el) return;
+      const fileName = AUDIO_FILES[key];
+      if (!fileName) return;
       lastAudioKey = key;
 
-      stopAllAudio();
-      el.currentTime = 0;
-      const promise = el.play();
-      if (promise && typeof promise.catch === 'function') {
-        promise.catch(err => {
-          console.warn(`[Audio play failed] ${key}:`, err);
-        });
+      if (currentPlayer) {
+        try {
+          currentPlayer.pause();
+          currentPlayer.currentTime = 0;
+        } catch (e) {}
       }
+
+      const audio = new Audio(`${fileName}?v=${CACHE_BUSTER}`);
+      audio.preload = 'none';
+      currentPlayer = audio;
+      audio.play().catch(() => {});
     }
 
     function repeatSpeech() {
@@ -774,7 +759,9 @@
     }
 
     function startGame() {
-      stopAllAudio();
+      if (currentPlayer) {
+        try { currentPlayer.pause(); } catch (e) {}
+      }
       isWelcome = false;
       document.getElementById('welcomeScreen').classList.add('hidden');
       document.getElementById('gameContainer').classList.add('active');
