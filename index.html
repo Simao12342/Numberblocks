@@ -612,12 +612,39 @@
       10: '#FFFFFF'
     };
 
-    const MODE_EXPLANATIONS = {
-      add: 'У цій вправі ми додаємо цифри. Подивись на приклад і натисни на картку, скільки буде разом.',
-      split: 'У цій вправі ми шукаємо пару. Подивись, яке число розкладаємо, і вибери цифру, якої не вистачає.',
-      hide: 'У цій вправі хтось із цифр сховався за знаком питання. Подивись по порядку і знайди, хто це.',
-      taller: 'У цій вправі ми порівнюємо зріст. Натисни на цифру, яка вища і має більше кубиків.',
-      match: 'У цій вправі треба знайти таку саму цифру. Подивись на героя вгорі і вибери його фото внизу.'
+    const AUDIO_MAP = {
+      welcome: {
+        file: 'welcome.mp3',
+        text: 'Привіт, Дем’янчик! Не бажаєш зіграти зі мною в гру з твоїми улюбленими Numberblocks, як ти пропонував?'
+      },
+      mode_add: {
+        file: 'mode_add.mp3',
+        text: 'Давай додавати! Подивись на кубики й натисни, скільки буде разом.'
+      },
+      mode_split: {
+        file: 'mode_split.mp3',
+        text: 'Знайди друзів для числа! Вибери цифру, якої не вистачає.'
+      },
+      mode_hide: {
+        file: 'mode_hide.mp3',
+        text: 'Хтось сховався за знаком питання! Подивись по порядку і знайди його.'
+      },
+      mode_taller: {
+        file: 'mode_taller.mp3',
+        text: 'Хто вищий та має більше кубиків? Натисни на нього!'
+      },
+      mode_match: {
+        file: 'mode_match.mp3',
+        text: 'Знайди таку саму цифру! Подивись на героя і вибери його картку.'
+      },
+      correct: {
+        file: 'correct.mp3',
+        text: 'Молодець!'
+      },
+      wrong: {
+        file: 'wrong.mp3',
+        text: 'Спробуй ще'
+      }
     };
 
     const ADD_TASKS = [
@@ -699,7 +726,7 @@
     ];
 
     let isWelcome = true;
-    let welcomeAudioPlayed = false;
+    let welcomeAutoTriggered = false;
     let mode = 'add';
     let addIndex = 0;
     let splitIndex = 0;
@@ -714,23 +741,20 @@
     let solvedMatch = false;
 
     let stars = 0;
-    let lastSpoken = '';
-
-    const welcomeAudio = new Audio('welcome.mp3');
-    welcomeAudio.preload = 'auto';
+    let lastAudioKey = 'welcome';
+    let currentPlayer = null;
 
     const availablePhotos = {};
     for (let i = 1; i <= 10; i++) {
       const testImg = new Image();
       testImg.onload = () => {
         availablePhotos[i] = `${i}.png`;
-        if (!isWelcome) render(false);
+        if (!isWelcome) render(false, false);
       };
       testImg.src = `${i}.png`;
     }
 
-    function speak(text) {
-      lastSpoken = text;
+    function fallbackSpeak(text) {
       if (!('speechSynthesis' in window)) return;
       try {
         window.speechSynthesis.cancel();
@@ -742,30 +766,39 @@
       } catch (e) {}
     }
 
-    function repeatSpeech() {
-      if (isWelcome) {
-        playWelcomeGreeting(true);
-        return;
-      }
-      if (lastSpoken) speak(lastSpoken);
-    }
+    function playVoice(key, allowFallback = false) {
+      const cfg = AUDIO_MAP[key];
+      if (!cfg) return;
+      lastAudioKey = key;
 
-    function playWelcomeGreeting(force = false) {
-      if (!force && welcomeAudioPlayed) return;
-      lastSpoken = 'Привіт, Дем’янчик! Не бажаєш зіграти зі мною в гру з твоїми улюбленими Numberblocks, як ти пропонував?';
-      welcomeAudio.currentTime = 0;
-      welcomeAudio.play().then(() => {
-        welcomeAudioPlayed = true;
-      }).catch(() => {
-        // Якщо welcome.mp3 ще не завантажено або автозапуск заблоковано браузером до дотику
-        if (force) {
-          speak(lastSpoken);
+      if (currentPlayer) {
+        try {
+          currentPlayer.pause();
+          currentPlayer.currentTime = 0;
+        } catch (e) {}
+      }
+
+      const audio = new Audio(cfg.file);
+      currentPlayer = audio;
+      audio.play().catch(() => {
+        if (allowFallback) {
+          fallbackSpeak(cfg.text);
         }
       });
     }
 
+    function repeatSpeech() {
+      if (isWelcome) {
+        playVoice('welcome', true);
+        return;
+      }
+      playVoice(lastAudioKey, true);
+    }
+
     function startGame() {
-      try { welcomeAudio.pause(); } catch (e) {}
+      if (currentPlayer) {
+        try { currentPlayer.pause(); } catch (e) {}
+      }
       isWelcome = false;
       document.getElementById('welcomeScreen').classList.add('hidden');
       document.getElementById('gameContainer').classList.add('active');
@@ -776,10 +809,10 @@
 
     function openWelcome() {
       isWelcome = true;
-      welcomeAudioPlayed = false;
+      welcomeAutoTriggered = false;
       document.getElementById('gameContainer').classList.remove('active');
       document.getElementById('welcomeScreen').classList.remove('hidden');
-      playWelcomeGreeting(true);
+      playVoice('welcome', true);
     }
 
     function playTone(isGood) {
@@ -973,11 +1006,11 @@
         btnEl.classList.add('correct');
         playTone(true);
         spawnConfetti();
-        speak('Молодець!');
+        playVoice('correct', true);
       } else {
         btnEl.classList.add('wrong');
         playTone(false);
-        speak('Спробуй ще');
+        playVoice('wrong', true);
         setTimeout(() => btnEl.classList.remove('wrong'), 450);
       }
     }
@@ -1096,7 +1129,7 @@
           </button>
         `).join('');
 
-        if (shouldSpeakModeExplanation || isModeChange) speak(MODE_EXPLANATIONS.add);
+        if (shouldSpeakModeExplanation || isModeChange) playVoice('mode_add', true);
       } else if (mode === 'split') {
         optionsGrid.classList.remove('two-col');
         const task = SPLIT_TASKS[splitIndex];
@@ -1112,7 +1145,7 @@
           </button>
         `).join('');
 
-        if (shouldSpeakModeExplanation || isModeChange) speak(MODE_EXPLANATIONS.split);
+        if (shouldSpeakModeExplanation || isModeChange) playVoice('mode_split', true);
       } else if (mode === 'hide') {
         optionsGrid.classList.remove('two-col');
         const task = HIDE_TASKS[hideIndex];
@@ -1128,7 +1161,7 @@
           </button>
         `).join('');
 
-        if (shouldSpeakModeExplanation || isModeChange) speak(MODE_EXPLANATIONS.hide);
+        if (shouldSpeakModeExplanation || isModeChange) playVoice('mode_hide', true);
       } else if (mode === 'taller') {
         optionsGrid.classList.add('two-col');
         const task = TALLER_TASKS[tallerIndex];
@@ -1145,7 +1178,7 @@
           </button>
         `).join('');
 
-        if (shouldSpeakModeExplanation || isModeChange) speak(MODE_EXPLANATIONS.taller);
+        if (shouldSpeakModeExplanation || isModeChange) playVoice('mode_taller', true);
       } else if (mode === 'match') {
         optionsGrid.classList.remove('two-col');
         const task = MATCH_TASKS[matchIndex];
@@ -1161,17 +1194,21 @@
           </button>
         `).join('');
 
-        if (shouldSpeakModeExplanation || isModeChange) speak(MODE_EXPLANATIONS.match);
+        if (shouldSpeakModeExplanation || isModeChange) playVoice('mode_match', true);
       }
     }
 
     window.addEventListener('resize', () => render(false, false));
     window.addEventListener('load', () => {
-      playWelcomeGreeting(false);
+      if (!welcomeAutoTriggered) {
+        welcomeAutoTriggered = true;
+        playVoice('welcome', false);
+      }
     });
     document.addEventListener('pointerdown', () => {
-      if (isWelcome) {
-        playWelcomeGreeting(false);
+      if (isWelcome && !welcomeAutoTriggered) {
+        welcomeAutoTriggered = true;
+        playVoice('welcome', true);
       }
     }, { once: true });
   </script>
