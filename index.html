@@ -29,7 +29,7 @@
 
     .app {
       width: 100%;
-      max-width: 680px;
+      max-width: 700px;
       height: 100dvh;
       display: flex;
       flex-direction: column;
@@ -128,7 +128,7 @@
 
     /* Сцена для прикладу */
     .stage {
-      flex: 0 0 38%;
+      flex: 0 0 36%;
       min-height: 150px;
       background: rgba(255, 255, 255, 0.97);
       border-radius: 22px;
@@ -136,7 +136,7 @@
       display: flex;
       flex-direction: column;
       align-items: center;
-      justify-content: space-between;
+      justify-content: center;
       box-shadow: 0 5px 15px rgba(0, 0, 0, 0.08);
       position: relative;
       overflow: hidden;
@@ -144,6 +144,7 @@
 
     .stage.split-expanded {
       flex: 1 1 auto;
+      justify-content: space-between;
     }
 
     .equation-row {
@@ -224,7 +225,7 @@
       display: flex;
       align-items: flex-end;
       justify-content: center;
-      padding: 6px;
+      padding: 6px 10px;
       cursor: pointer;
       box-shadow: 0 4px 0 #CBD5E1;
       transition: transform 0.15s, border-color 0.15s, background 0.15s;
@@ -248,7 +249,7 @@
       animation: shake 0.35s ease;
     }
 
-    /* Режим розкладання числа: компактні кнопки зверху і знизу */
+    /* Режим розкладання числа */
     .split-selector {
       display: flex;
       gap: 5px;
@@ -539,9 +540,7 @@
       }
     }
 
-    // У PNG-картинках зверху є кружечок з цифрою (~1.2 кубика заввишки),
-    // тому точна висота фігури = (num + 1.2) / 11.2 від максимальної висоти (Десятки).
-    // Це дає ідеальну пропорцію зросту без розтягування 1, 2, 3, 4!
+    // Пропорційна висота за кількістю кубиків ((num + 1.2) / 11.2 від висоти Десятки)
     function renderCharacter(num, maxTenHeight, isPop = false) {
       const targetHeight = Math.round(maxTenHeight * ((num + 1.2) / 11.2));
 
@@ -637,7 +636,7 @@
     function renderStageAdd(showAnswer = false) {
       const task = ADD_TASKS[taskIndex];
       const stage = document.getElementById('stage');
-      const maxTenH = Math.max(115, stage.clientHeight - 24);
+      const maxTenH = Math.max(120, stage.clientHeight - 20);
 
       const rightPart = showAnswer
         ? `<div class="figure-slot">${renderCharacter(task.ans, maxTenH, true)}</div>`
@@ -680,12 +679,15 @@
         promptText.textContent = `${task.a} + ${task.b} = ? Скільки буде разом?`;
         renderStageAdd(solvedCurrent);
 
-        const gridH = optionsGrid.clientHeight || 220;
-        const singleCardMaxH = Math.max(85, Math.floor((gridH - 10) / 2) - 14);
+        const gridH = optionsGrid.clientHeight || 240;
+        // Даємо карткам достатню еталонну висоту (близько 1.25 висоти однієї комірки),
+        // щоб фігурки були чіткими й помітними, але завжди влізали всередину картки
+        const singleRowH = Math.max(90, Math.floor((gridH - 10) / 2));
+        const cardTenH = Math.round(singleRowH * 1.25);
 
         optionsGrid.innerHTML = task.opts.map(num => `
           <button class="option-card ${solvedCurrent && num === task.ans ? 'correct' : ''}" onclick="handleOptionClick(${num}, this)">
-            ${renderCharacter(num, singleCardMaxH, false)}
+            ${renderCharacter(num, cardTenH, false)}
           </button>
         `).join('');
 
@@ -711,7 +713,6 @@
           return `<button class="pair-btn ${isAct ? 'active' : ''}" onclick="selectSplitPair(${a}, ${b})">${a} + ${b}</button>`;
         }).join('');
 
-        // Спочатку вставляємо верхні та нижні кнопки, щоб точно виміряти вільну висоту для фігурок
         stage.innerHTML = `
           <div class="split-selector">${pills}</div>
           <div id="splitVisualArea" class="equation-row"></div>
