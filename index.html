@@ -138,8 +138,8 @@
       width: 100%;
       border: none;
       border-radius: 20px;
-      padding: 13px 22px;
-      font-size: 20px;
+      padding: 14px 22px;
+      font-size: 21px;
       font-weight: 900;
       color: #FFFFFF;
       background: #22C55E;
@@ -150,22 +150,6 @@
 
     .play-btn:active {
       transform: translateY(3px);
-    }
-
-    .welcome-audio-row {
-      display: flex;
-      justify-content: center;
-    }
-
-    .mini-listen-btn {
-      border: 2px solid #FACC15;
-      background: #FEF9C3;
-      color: #854D0E;
-      border-radius: 14px;
-      padding: 6px 14px;
-      font-size: 13px;
-      font-weight: 800;
-      cursor: pointer;
     }
 
     .game-container {
@@ -184,7 +168,7 @@
       display: none;
     }
 
-    /* Верхня панель з прокруткою режимів без скролбару сторінки */
+    /* Верхня панель */
     .top-bar {
       display: flex;
       align-items: center;
@@ -581,9 +565,6 @@
 
       <div class="welcome-actions">
         <button class="play-btn" onclick="startGame()">▶️ Грати!</button>
-        <div class="welcome-audio-row">
-          <button class="mini-listen-btn" onclick="speakWelcome()">🔊 Прослухати запрошення</button>
-        </div>
       </div>
     </section>
 
@@ -718,6 +699,7 @@
     ];
 
     let isWelcome = true;
+    let welcomeAudioPlayed = false;
     let mode = 'add';
     let addIndex = 0;
     let splitIndex = 0;
@@ -733,6 +715,9 @@
 
     let stars = 0;
     let lastSpoken = '';
+
+    const welcomeAudio = new Audio('welcome.mp3');
+    welcomeAudio.preload = 'auto';
 
     const availablePhotos = {};
     for (let i = 1; i <= 10; i++) {
@@ -758,27 +743,43 @@
     }
 
     function repeatSpeech() {
+      if (isWelcome) {
+        playWelcomeGreeting(true);
+        return;
+      }
       if (lastSpoken) speak(lastSpoken);
     }
 
-    function speakWelcome() {
-      speak('Привіт, Дем’янчик! Не бажаєш зіграти зі мною в гру з твоїми улюбленими Numberblocks, як ти пропонував?');
+    function playWelcomeGreeting(force = false) {
+      if (!force && welcomeAudioPlayed) return;
+      lastSpoken = 'Привіт, Дем’янчик! Не бажаєш зіграти зі мною в гру з твоїми улюбленими Numberblocks, як ти пропонував?';
+      welcomeAudio.currentTime = 0;
+      welcomeAudio.play().then(() => {
+        welcomeAudioPlayed = true;
+      }).catch(() => {
+        // Якщо welcome.mp3 ще не завантажено або автозапуск заблоковано браузером до дотику
+        if (force) {
+          speak(lastSpoken);
+        }
+      });
     }
 
     function startGame() {
+      try { welcomeAudio.pause(); } catch (e) {}
       isWelcome = false;
       document.getElementById('welcomeScreen').classList.add('hidden');
       document.getElementById('gameContainer').classList.add('active');
       playTone(true);
-      render(true);
-      requestAnimationFrame(() => render(false));
+      render(true, true);
+      requestAnimationFrame(() => render(false, false));
     }
 
     function openWelcome() {
       isWelcome = true;
+      welcomeAudioPlayed = false;
       document.getElementById('gameContainer').classList.remove('active');
       document.getElementById('welcomeScreen').classList.remove('hidden');
-      speakWelcome();
+      playWelcomeGreeting(true);
     }
 
     function playTone(isGood) {
@@ -824,7 +825,6 @@
       }
     }
 
-    // Єдина пропорційна шкала висоти за кількістю кубиків (1..10)
     function renderCharacter(num, containerH, optsList, isStage = true, isPop = false) {
       let targetHeight;
       if (isStage) {
@@ -1166,6 +1166,14 @@
     }
 
     window.addEventListener('resize', () => render(false, false));
+    window.addEventListener('load', () => {
+      playWelcomeGreeting(false);
+    });
+    document.addEventListener('pointerdown', () => {
+      if (isWelcome) {
+        playWelcomeGreeting(false);
+      }
+    }, { once: true });
   </script>
 </body>
 </html>
