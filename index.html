@@ -554,7 +554,7 @@
           <video
             id="welcomeVideo"
             class="welcome-video-frame"
-            src="welcome.mp4"
+            src="welcome.mp4?v=20261213"
             autoplay
             loop
             muted
@@ -599,6 +599,8 @@
   </div>
 
   <script>
+    const CACHE_BUSTER = '20261213_2';
+
     const COLORS = {
       1: '#E52521',
       2: '#F7941D',
@@ -612,39 +614,15 @@
       10: '#FFFFFF'
     };
 
-    const AUDIO_MAP = {
-      welcome: {
-        file: 'welcome.mp3',
-        text: 'Привіт, Дем’янчик! Не бажаєш зіграти зі мною в гру з твоїми улюбленими Numberblocks, як ти пропонував?'
-      },
-      mode_add: {
-        file: 'mode_add.mp3',
-        text: 'Давай додавати! Подивись на кубики й натисни, скільки буде разом.'
-      },
-      mode_split: {
-        file: 'mode_split.mp3',
-        text: 'Знайди друзів для числа! Вибери цифру, якої не вистачає.'
-      },
-      mode_hide: {
-        file: 'mode_hide.mp3',
-        text: 'Хтось сховався за знаком питання! Подивись по порядку і знайди його.'
-      },
-      mode_taller: {
-        file: 'mode_taller.mp3',
-        text: 'Хто вищий та має більше кубиків? Натисни на нього!'
-      },
-      mode_match: {
-        file: 'mode_match.mp3',
-        text: 'Знайди таку саму цифру! Подивись на героя і вибери його картку.'
-      },
-      correct: {
-        file: 'correct.mp3',
-        text: 'Молодець!'
-      },
-      wrong: {
-        file: 'wrong.mp3',
-        text: 'Спробуй ще'
-      }
+    const AUDIO_FILES = {
+      welcome: 'welcome.mp3',
+      mode_add: 'mode_add.mp3',
+      mode_split: 'mode_split.mp3',
+      mode_hide: 'mode_hide.mp3',
+      mode_taller: 'mode_taller.mp3',
+      mode_match: 'mode_match.mp3',
+      correct: 'correct.mp3',
+      wrong: 'wrong.mp3'
     };
 
     const ADD_TASKS = [
@@ -751,24 +729,12 @@
         availablePhotos[i] = `${i}.png`;
         if (!isWelcome) render(false, false);
       };
-      testImg.src = `${i}.png`;
+      testImg.src = `${i}.png?v=${CACHE_BUSTER}`;
     }
 
-    function fallbackSpeak(text) {
-      if (!('speechSynthesis' in window)) return;
-      try {
-        window.speechSynthesis.cancel();
-        const u = new SpeechSynthesisUtterance(text);
-        u.lang = 'uk-UA';
-        u.rate = 0.95;
-        u.pitch = 1.15;
-        window.speechSynthesis.speak(u);
-      } catch (e) {}
-    }
-
-    function playVoice(key, allowFallback = false) {
-      const cfg = AUDIO_MAP[key];
-      if (!cfg) return;
+    function playVoice(key) {
+      const fileName = AUDIO_FILES[key];
+      if (!fileName) return;
       lastAudioKey = key;
 
       if (currentPlayer) {
@@ -778,21 +744,18 @@
         } catch (e) {}
       }
 
-      const audio = new Audio(cfg.file);
+      const audio = new Audio(`${fileName}?v=${CACHE_BUSTER}`);
+      audio.preload = 'none';
       currentPlayer = audio;
-      audio.play().catch(() => {
-        if (allowFallback) {
-          fallbackSpeak(cfg.text);
-        }
-      });
+      audio.play().catch(() => {});
     }
 
     function repeatSpeech() {
       if (isWelcome) {
-        playVoice('welcome', true);
+        playVoice('welcome');
         return;
       }
-      playVoice(lastAudioKey, true);
+      playVoice(lastAudioKey);
     }
 
     function startGame() {
@@ -812,7 +775,7 @@
       welcomeAutoTriggered = false;
       document.getElementById('gameContainer').classList.remove('active');
       document.getElementById('welcomeScreen').classList.remove('hidden');
-      playVoice('welcome', true);
+      playVoice('welcome');
     }
 
     function playTone(isGood) {
@@ -1006,11 +969,11 @@
         btnEl.classList.add('correct');
         playTone(true);
         spawnConfetti();
-        playVoice('correct', true);
+        playVoice('correct');
       } else {
         btnEl.classList.add('wrong');
         playTone(false);
-        playVoice('wrong', true);
+        playVoice('wrong');
         setTimeout(() => btnEl.classList.remove('wrong'), 450);
       }
     }
@@ -1129,7 +1092,7 @@
           </button>
         `).join('');
 
-        if (shouldSpeakModeExplanation || isModeChange) playVoice('mode_add', true);
+        if (shouldSpeakModeExplanation || isModeChange) playVoice('mode_add');
       } else if (mode === 'split') {
         optionsGrid.classList.remove('two-col');
         const task = SPLIT_TASKS[splitIndex];
@@ -1145,7 +1108,7 @@
           </button>
         `).join('');
 
-        if (shouldSpeakModeExplanation || isModeChange) playVoice('mode_split', true);
+        if (shouldSpeakModeExplanation || isModeChange) playVoice('mode_split');
       } else if (mode === 'hide') {
         optionsGrid.classList.remove('two-col');
         const task = HIDE_TASKS[hideIndex];
@@ -1161,7 +1124,7 @@
           </button>
         `).join('');
 
-        if (shouldSpeakModeExplanation || isModeChange) playVoice('mode_hide', true);
+        if (shouldSpeakModeExplanation || isModeChange) playVoice('mode_hide');
       } else if (mode === 'taller') {
         optionsGrid.classList.add('two-col');
         const task = TALLER_TASKS[tallerIndex];
@@ -1178,7 +1141,7 @@
           </button>
         `).join('');
 
-        if (shouldSpeakModeExplanation || isModeChange) playVoice('mode_taller', true);
+        if (shouldSpeakModeExplanation || isModeChange) playVoice('mode_taller');
       } else if (mode === 'match') {
         optionsGrid.classList.remove('two-col');
         const task = MATCH_TASKS[matchIndex];
@@ -1194,7 +1157,7 @@
           </button>
         `).join('');
 
-        if (shouldSpeakModeExplanation || isModeChange) playVoice('mode_match', true);
+        if (shouldSpeakModeExplanation || isModeChange) playVoice('mode_match');
       }
     }
 
@@ -1202,13 +1165,13 @@
     window.addEventListener('load', () => {
       if (!welcomeAutoTriggered) {
         welcomeAutoTriggered = true;
-        playVoice('welcome', false);
+        playVoice('welcome');
       }
     });
     document.addEventListener('pointerdown', () => {
       if (isWelcome && !welcomeAutoTriggered) {
         welcomeAutoTriggered = true;
-        playVoice('welcome', true);
+        playVoice('welcome');
       }
     }, { once: true });
   </script>
