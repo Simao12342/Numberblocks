@@ -365,7 +365,19 @@
       align-items: center;
       justify-content: center;
       flex-shrink: 0;
-      max-width: 24%;
+      max-width: 26%;
+    }
+
+    .figure-slot .nb-figure {
+      height: 100%;
+      max-width: 100%;
+    }
+
+    .figure-slot .nb-img {
+      height: 100%;
+      width: auto;
+      max-width: 100%;
+      object-fit: contain;
     }
 
     .op-badge {
@@ -700,7 +712,7 @@
           <video
             id="welcomeVideo"
             class="welcome-video-frame"
-            src="welcome.mp4?v=20261214_5"
+            src="welcome.mp4?v=20261214_6"
             autoplay
             loop
             muted
@@ -761,7 +773,7 @@
           <video
             id="milestoneVideo"
             class="milestone-video"
-            src="welcome.mp4?v=20261214_5"
+            src="welcome.mp4?v=20261214_6"
             autoplay
             loop
             muted
@@ -774,7 +786,7 @@
   </div>
 
   <script>
-    const CACHE_BUSTER = '20261214_5';
+    const CACHE_BUSTER = '20261214_6';
 
     const FALLBACK_COLORS = [
       '#E52521', '#F7941D', '#EAB308', '#4CB848', '#29ABE2',
@@ -1099,24 +1111,8 @@
     }
 
     function renderCharacter(num, containerH, refNums, isStage = true, isPop = false) {
-      let targetHeight;
-      if (isStage) {
-        const maxH = Math.max(85, containerH - 12);
-        const minH = Math.round(maxH * 0.56);
-        const validRefs = (refNums || [num]).filter(v => typeof v === 'number');
-        const maxRef = Math.max(...validRefs, num, 1);
-        const minRef = Math.min(...validRefs, num);
-
-        if (maxRef === minRef) {
-          targetHeight = Math.round(maxH * 0.9);
-        } else {
-          const ratio = (num - minRef) / (maxRef - minRef);
-          targetHeight = Math.round(minH + ratio * (maxH - minH));
-        }
-      } else {
-        // У полях відповідей масштабуємо кожну цифру по максимуму під розмір комірки
-        targetHeight = Math.max(96, containerH - 8);
-      }
+      // Масштабуємо кожну цифру по максимуму під висоту контейнера (і в завданні, і у відповідях)
+      const targetHeight = Math.max(96, containerH - 8);
 
       if (brokenPhotos[num]) {
         const bg = FALLBACK_COLORS[(num - 1) % FALLBACK_COLORS.length];
@@ -1130,14 +1126,12 @@
         `;
       }
 
-      const imgStyle = isStage ? `height: ${targetHeight}px;` : '';
       return `
         <div class="nb-figure ${isPop ? 'pop' : ''}">
           <img
             class="nb-img"
             src="${num}.png?v=${CACHE_BUSTER}"
             alt="${num}"
-            style="${imgStyle}"
             onerror="handleImgError(this, ${num}, ${targetHeight})"
           />
         </div>
