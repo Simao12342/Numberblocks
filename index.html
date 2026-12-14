@@ -925,6 +925,128 @@
       margin-bottom: 6px;
     }
 
+
+    /* Повноекранний салют */
+    .firework-overlay {
+      position: fixed;
+      inset: 0;
+      z-index: 200;
+      display: none;
+      background: radial-gradient(circle at 50% 100%, #1E1B4B 0%, #0F172A 55%, #020617 100%);
+      overflow: hidden;
+      touch-action: none;
+    }
+
+    .firework-overlay.visible {
+      display: block;
+      animation: fadeInOverlay 0.25s ease forwards;
+    }
+
+    .firework-canvas {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      display: block;
+    }
+
+    .firework-ui-top {
+      position: absolute;
+      top: max(14px, env(safe-area-inset-top));
+      left: 12px;
+      right: 12px;
+      text-align: center;
+      pointer-events: none;
+      z-index: 2;
+    }
+
+    .firework-title {
+      display: inline-block;
+      background: rgba(15, 23, 42, 0.58);
+      border: 2px solid rgba(250, 204, 21, 0.65);
+      color: #FEF08A;
+      font-size: clamp(18px, 4.5vw, 24px);
+      font-weight: 900;
+      padding: 6px 16px;
+      border-radius: 999px;
+      text-shadow: 0 2px 8px rgba(0, 0, 0, 0.5);
+    }
+
+    .firework-hint {
+      margin-top: 6px;
+      font-size: 13.5px;
+      font-weight: 700;
+      color: rgba(255, 255, 255, 0.85);
+      text-shadow: 0 1px 4px rgba(0, 0, 0, 0.6);
+    }
+
+    .firework-ui-bottom {
+      position: absolute;
+      bottom: max(14px, env(safe-area-inset-bottom));
+      left: 12px;
+      right: 12px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 10px;
+      z-index: 2;
+      pointer-events: none;
+    }
+
+    .firework-dancers {
+      display: flex;
+      align-items: flex-end;
+      justify-content: center;
+      gap: 16px;
+      height: 92px;
+      pointer-events: none;
+    }
+
+    .firework-dancers img {
+      height: 86px;
+      width: auto;
+      object-fit: contain;
+      filter: drop-shadow(0 4px 10px rgba(0, 0, 0, 0.45));
+      animation: danceBounce 0.65s ease-in-out infinite alternate;
+    }
+
+    .firework-dancers img:nth-child(2) { animation-delay: 0.2s; }
+    .firework-dancers img:nth-child(3) { animation-delay: 0.4s; }
+
+    .firework-controls {
+      width: 100%;
+      max-width: 420px;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+      pointer-events: auto;
+    }
+
+    .fw-btn {
+      border: none;
+      border-radius: 18px;
+      padding: 13px 12px;
+      font-size: 16px;
+      font-weight: 900;
+      color: #FFFFFF;
+      cursor: pointer;
+      transition: transform 0.12s;
+    }
+
+    .fw-btn:active {
+      transform: translateY(2px);
+    }
+
+    .fw-btn-volley {
+      background: linear-gradient(135deg, #F59E0B 0%, #EC4899 100%);
+      box-shadow: 0 4px 0 #BE185D;
+    }
+
+    .fw-btn-close {
+      background: #22C55E;
+      box-shadow: 0 4px 0 #15803D;
+    }
+
     @keyframes fadeInOverlay {
       from { opacity: 0; }
       to { opacity: 1; }
@@ -983,7 +1105,7 @@
           <video
             id="welcomeVideo"
             class="welcome-video-frame"
-            src="welcome.mp4?v=20261214_9"
+            src="welcome.mp4?v=20261214_10"
             autoplay
             loop
             muted
@@ -1045,7 +1167,7 @@
           <video
             id="milestoneVideo"
             class="milestone-video"
-            src="welcome.mp4?v=20261214_9"
+            src="welcome.mp4?v=20261214_10"
             autoplay
             loop
             muted
@@ -1068,10 +1190,30 @@
         <button class="reward-close-btn" onclick="closeRewardModal()">▶️ Повернутися до гри</button>
       </div>
     </div>
+
+    <!-- Повноекранний салют -->
+    <div id="fireworkOverlay" class="firework-overlay">
+      <canvas id="fireworkCanvas" class="firework-canvas"></canvas>
+      <div class="firework-ui-top">
+        <div class="firework-title">🎆 Супер-салют!</div>
+        <div class="firework-hint">Натискай на небо, щоб запускати феєрверки! ✨</div>
+      </div>
+      <div class="firework-ui-bottom">
+        <div class="firework-dancers">
+          <img src="1.png?v=20261214_10" alt="1" onerror="this.style.display='none'" />
+          <img src="5.png?v=20261214_10" alt="5" onerror="this.style.display='none'" />
+          <img src="10.png?v=20261214_10" alt="10" onerror="this.style.display='none'" />
+        </div>
+        <div class="firework-controls">
+          <button class="fw-btn fw-btn-volley" onclick="event.stopPropagation(); launchMegaVolley();">🎆 Залп!</button>
+          <button class="fw-btn fw-btn-close" onclick="event.stopPropagation(); closeFireworkShow();">▶️ До гри</button>
+        </div>
+      </div>
+    </div>
   </div>
 
   <script>
-    const CACHE_BUSTER = '20261214_9';
+    const CACHE_BUSTER = '20261214_10';
 
     const FALLBACK_COLORS = [
       '#E52521', '#F7941D', '#EAB308', '#4CB848', '#29ABE2',
@@ -1562,28 +1704,217 @@
       }
     }
 
+    let fwAnimId = null;
+    let fwAutoTimer = null;
+    let fwRockets = [];
+    let fwParticles = [];
+    let fwAudioCtx = null;
+
+    const FW_COLORS = [
+      '#FF3B30', '#FF9500', '#FFCC00', '#34C759',
+      '#00C7BE', '#38BDF8', '#A855F7', '#FF2D55', '#FFFFFF'
+    ];
+
+    function playFireworkPop() {
+      try {
+        if (!fwAudioCtx) {
+          fwAudioCtx = new (window.AudioContext || window.webkitAudioContext)();
+        }
+        if (fwAudioCtx.state === 'suspended') {
+          fwAudioCtx.resume();
+        }
+        const now = fwAudioCtx.currentTime;
+        const bufferSize = Math.floor(fwAudioCtx.sampleRate * 0.22);
+        const buffer = fwAudioCtx.createBuffer(1, bufferSize, fwAudioCtx.sampleRate);
+        const data = buffer.getChannelData(0);
+        for (let i = 0; i < bufferSize; i++) {
+          data[i] = (Math.random() * 2 - 1) * Math.pow(1 - i / bufferSize, 2.2);
+        }
+        const noise = fwAudioCtx.createBufferSource();
+        noise.buffer = buffer;
+
+        const filter = fwAudioCtx.createBiquadFilter();
+        filter.type = 'bandpass';
+        filter.frequency.setValueAtTime(650 + Math.random() * 700, now);
+
+        const gain = fwAudioCtx.createGain();
+        gain.gain.setValueAtTime(0.16, now);
+        gain.gain.exponentialRampToValueAtTime(0.001, now + 0.22);
+
+        noise.connect(filter);
+        filter.connect(gain);
+        gain.connect(fwAudioCtx.destination);
+        noise.start(now);
+      } catch (e) {}
+    }
+
+    function createFireworkBurst(x, y, big = false) {
+      const count = big ? 75 : 48;
+      const baseColor = FW_COLORS[Math.floor(Math.random() * FW_COLORS.length)];
+      const secondColor = FW_COLORS[Math.floor(Math.random() * FW_COLORS.length)];
+      const isMulti = Math.random() < 0.4;
+
+      for (let i = 0; i < count; i++) {
+        const angle = (Math.PI * 2 * i) / count + (Math.random() - 0.5) * 0.25;
+        const speed = (big ? 2.6 : 1.9) + Math.random() * (big ? 5.6 : 4.2);
+        const col = isMulti
+          ? FW_COLORS[Math.floor(Math.random() * FW_COLORS.length)]
+          : (Math.random() < 0.7 ? baseColor : secondColor);
+
+        fwParticles.push({
+          x,
+          y,
+          vx: Math.cos(angle) * speed,
+          vy: Math.sin(angle) * speed,
+          alpha: 1,
+          decay: 0.012 + Math.random() * 0.012,
+          size: (big ? 2.8 : 2.2) + Math.random() * 2.4,
+          color: col,
+          sparkle: Math.random() < 0.35
+        });
+      }
+      playFireworkPop();
+    }
+
+    function launchRocket(targetX, targetY) {
+      const canvas = document.getElementById('fireworkCanvas');
+      if (!canvas) return;
+      const w = canvas.width;
+      const h = canvas.height;
+      const startX = targetX !== undefined ? targetX + (Math.random() - 0.5) * 80 : w * (0.15 + Math.random() * 0.7);
+      const tx = targetX !== undefined ? targetX : startX + (Math.random() - 0.5) * 70;
+      const ty = targetY !== undefined ? targetY : h * (0.15 + Math.random() * 0.42);
+      const steps = 24 + Math.floor(Math.random() * 12);
+
+      fwRockets.push({
+        x: startX,
+        y: h + 10,
+        vx: (tx - startX) / steps,
+        vy: (ty - (h + 10)) / steps,
+        targetY: ty,
+        color: FW_COLORS[Math.floor(Math.random() * FW_COLORS.length)],
+        big: Math.random() < 0.35
+      });
+    }
+
+    function launchMegaVolley() {
+      const canvas = document.getElementById('fireworkCanvas');
+      if (!canvas) return;
+      playFanfare();
+      for (let i = 0; i < 5; i++) {
+        setTimeout(() => {
+          launchRocket(canvas.width * (0.15 + i * 0.175), canvas.height * (0.18 + Math.random() * 0.28));
+        }, i * 110);
+      }
+    }
+
+    function resizeFireworkCanvas() {
+      const canvas = document.getElementById('fireworkCanvas');
+      if (!canvas) return;
+      canvas.width = window.innerWidth;
+      canvas.height = window.innerHeight;
+    }
+
+    function renderFireworkLoop() {
+      const canvas = document.getElementById('fireworkCanvas');
+      if (!canvas) return;
+      const ctx = canvas.getContext('2d');
+
+      ctx.fillStyle = 'rgba(6, 10, 28, 0.22)';
+      ctx.fillRect(0, 0, canvas.width, canvas.height);
+
+      for (let i = fwRockets.length - 1; i >= 0; i--) {
+        const r = fwRockets[i];
+        r.x += r.vx;
+        r.y += r.vy;
+
+        ctx.beginPath();
+        ctx.arc(r.x, r.y, 3.2, 0, Math.PI * 2);
+        ctx.fillStyle = r.color;
+        ctx.fill();
+
+        if (r.y <= r.targetY) {
+          createFireworkBurst(r.x, r.y, r.big);
+          fwRockets.splice(i, 1);
+        }
+      }
+
+      for (let i = fwParticles.length - 1; i >= 0; i--) {
+        const p = fwParticles[i];
+        p.vx *= 0.982;
+        p.vy *= 0.982;
+        p.vy += 0.065;
+        p.x += p.vx;
+        p.y += p.vy;
+        p.alpha -= p.decay;
+
+        if (p.alpha <= 0) {
+          fwParticles.splice(i, 1);
+          continue;
+        }
+
+        ctx.save();
+        ctx.globalAlpha = p.sparkle && Math.random() < 0.35 ? p.alpha * 0.35 : p.alpha;
+        ctx.beginPath();
+        ctx.arc(p.x, p.y, p.size, 0, Math.PI * 2);
+        ctx.fillStyle = p.color;
+        ctx.fill();
+        ctx.restore();
+      }
+
+      fwAnimId = requestAnimationFrame(renderFireworkLoop);
+    }
+
+    function onFireworkTap(e) {
+      const rect = e.currentTarget.getBoundingClientRect();
+      const x = e.clientX - rect.left;
+      const y = e.clientY - rect.top;
+      createFireworkBurst(x, y, true);
+    }
+
     function startSuperFirework() {
       spendGift();
       stopRewardMedia();
-      document.getElementById('rewardTitle').textContent = '🎆 Супер-салют!';
-      document.getElementById('rewardSub').textContent = 'Ура! Ти справжній чемпіон!';
+      const rewardOverlay = document.getElementById('rewardOverlay');
+      if (rewardOverlay) rewardOverlay.classList.remove('visible');
 
-      document.getElementById('rewardBody').innerHTML = `
-        <div id="rewardStage" class="reward-stage">
-          <div class="dancers-row">
-            <img class="dancer-img" src="1.png?v=${CACHE_BUSTER}" alt="1" onerror="this.style.display='none'" />
-            <img class="dancer-img" src="5.png?v=${CACHE_BUSTER}" alt="5" onerror="this.style.display='none'" />
-            <img class="dancer-img" src="10.png?v=${CACHE_BUSTER}" alt="10" onerror="this.style.display='none'" />
-          </div>
-        </div>
-        <button class="reward-back-btn" onclick="spawnConfetti('rewardStage', 35); playFanfare();">🎆 Ще салют!</button>
-        <button class="reward-back-btn" onclick="renderRewardMenu()">⬅️ Назад до подарунків</button>
-      `;
+      const fwOverlay = document.getElementById('fireworkOverlay');
+      const canvas = document.getElementById('fireworkCanvas');
+      fwOverlay.classList.add('visible');
+      resizeFireworkCanvas();
 
-      playFanfare();
-      spawnConfetti('rewardStage', 40);
-      setTimeout(() => spawnConfetti('rewardStage', 35), 600);
-      setTimeout(() => spawnConfetti('rewardStage', 35), 1200);
+      const ctx = canvas.getContext('2d');
+      ctx.fillStyle = '#060A1C';
+      ctx.fillRect(0, 0, canvas.width, canvas.height);
+
+      fwRockets = [];
+      fwParticles = [];
+      canvas.onpointerdown = onFireworkTap;
+
+      if (fwAnimId) cancelAnimationFrame(fwAnimId);
+      fwAnimId = requestAnimationFrame(renderFireworkLoop);
+
+      launchMegaVolley();
+
+      if (fwAutoTimer) clearInterval(fwAutoTimer);
+      fwAutoTimer = setInterval(() => {
+        launchRocket();
+      }, 620);
+    }
+
+    function closeFireworkShow() {
+      const fwOverlay = document.getElementById('fireworkOverlay');
+      if (fwOverlay) fwOverlay.classList.remove('visible');
+      if (fwAnimId) {
+        cancelAnimationFrame(fwAnimId);
+        fwAnimId = null;
+      }
+      if (fwAutoTimer) {
+        clearInterval(fwAutoTimer);
+        fwAutoTimer = null;
+      }
+      fwRockets = [];
+      fwParticles = [];
     }
 
     function hideMilestone() {
@@ -1939,7 +2270,7 @@
       }
     }
 
-    window.addEventListener('resize', () => render(false, false));
+    window.addEventListener('resize', () => { render(false, false); resizeFireworkCanvas(); });
     window.addEventListener('load', () => {
       if ('serviceWorker' in navigator) {
         navigator.serviceWorker.register('./sw.js').catch(() => {});
