@@ -324,22 +324,22 @@
     .prompt-banner {
       background: #FFFFFF;
       border-radius: 14px;
-      padding: 6px 10px;
+      padding: 5px 10px;
       text-align: center;
-      font-size: 15.5px;
+      font-size: 15px;
       font-weight: 800;
       color: #1E293B;
       box-shadow: 0 2px 6px rgba(0, 0, 0, 0.06);
       flex-shrink: 0;
     }
 
-    /* Сцена завдання */
+    /* Компактніша сцена завдання, щоб віддати більше висоти відповідям */
     .stage {
-      flex: 0 0 38%;
-      min-height: 148px;
+      flex: 0 0 26%;
+      min-height: 118px;
       background: rgba(255, 255, 255, 0.97);
-      border-radius: 24px;
-      padding: 10px 12px;
+      border-radius: 22px;
+      padding: 8px 10px;
       display: flex;
       flex-direction: column;
       align-items: center;
@@ -369,13 +369,13 @@
     }
 
     .op-badge {
-      width: 36px;
-      height: 36px;
-      border-radius: 12px;
+      width: 34px;
+      height: 34px;
+      border-radius: 11px;
       display: flex;
       align-items: center;
       justify-content: center;
-      font-size: 22px;
+      font-size: 21px;
       font-weight: 900;
       color: #FFFFFF;
       flex-shrink: 0;
@@ -413,28 +413,28 @@
     }
 
     .mystery-box {
-      width: 58px;
-      height: 72px;
+      width: 54px;
+      height: 68px;
       border: 3px dashed #94A3B8;
-      border-radius: 16px;
+      border-radius: 15px;
       background: #F8FAFC;
       display: flex;
       align-items: center;
       justify-content: center;
-      font-size: 30px;
+      font-size: 28px;
       font-weight: 900;
       color: #64748B;
       flex-shrink: 0;
     }
 
-    /* Картки вибору відповіді (2x2 з фотографіями цифр) */
+    /* Вищі картки вибору відповіді (2x2) з максимальним масштабуванням */
     .options-grid {
       flex: 1 1 auto;
       min-height: 0;
       display: grid;
       grid-template-columns: repeat(2, 1fr);
       grid-template-rows: repeat(2, 1fr);
-      gap: 9px;
+      gap: 8px;
     }
 
     .options-grid.two-col {
@@ -451,7 +451,7 @@
       display: flex;
       align-items: center;
       justify-content: center;
-      padding: 6px 10px;
+      padding: 4px 6px;
       cursor: pointer;
       box-shadow: 0 4px 0 #CBD5E1;
       transition: transform 0.15s, border-color 0.15s, background 0.15s;
@@ -475,6 +475,18 @@
       animation: shake 0.35s ease;
     }
 
+    /* Максимальне заповнення комірки відповіді фігуркою */
+    .option-card .nb-figure {
+      width: 100%;
+      height: 100%;
+    }
+
+    .option-card .nb-img {
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+    }
+
     /* Нижня навігація */
     .bottom-nav {
       display: grid;
@@ -486,7 +498,7 @@
     .nav-btn {
       border: none;
       border-radius: 16px;
-      padding: 11px;
+      padding: 10px;
       font-size: 16px;
       font-weight: 800;
       cursor: pointer;
@@ -535,8 +547,8 @@
 
     /* Запасна картка, якщо PNG для числа ще не завантажено */
     .nb-fallback {
-      min-width: 54px;
-      padding: 6px 12px;
+      min-width: 60px;
+      padding: 8px 16px;
       border-radius: 16px;
       border: 3px solid rgba(15, 23, 42, 0.22);
       display: flex;
@@ -688,7 +700,7 @@
           <video
             id="welcomeVideo"
             class="welcome-video-frame"
-            src="welcome.mp4?v=20261214_4"
+            src="welcome.mp4?v=20261214_5"
             autoplay
             loop
             muted
@@ -749,7 +761,7 @@
           <video
             id="milestoneVideo"
             class="milestone-video"
-            src="welcome.mp4?v=20261214_4"
+            src="welcome.mp4?v=20261214_5"
             autoplay
             loop
             muted
@@ -762,7 +774,7 @@
   </div>
 
   <script>
-    const CACHE_BUSTER = '20261214_4';
+    const CACHE_BUSTER = '20261214_5';
 
     const FALLBACK_COLORS = [
       '#E52521', '#F7941D', '#EAB308', '#4CB848', '#29ABE2',
@@ -1076,51 +1088,56 @@
     function handleImgError(imgEl, num, heightPx) {
       brokenPhotos[num] = true;
       const bg = FALLBACK_COLORS[(num - 1) % FALLBACK_COLORS.length];
-      const fontSize = Math.max(22, Math.min(44, Math.round(heightPx * 0.42)));
+      const fontSize = Math.max(24, Math.min(48, Math.round(heightPx * 0.45)));
       const fallback = document.createElement('div');
       fallback.className = 'nb-fallback';
       fallback.style.background = bg;
-      fallback.style.minHeight = `${Math.max(54, Math.min(heightPx, 110))}px`;
+      fallback.style.minHeight = `${Math.max(58, Math.min(heightPx, 120))}px`;
       fallback.style.fontSize = `${fontSize}px`;
       fallback.textContent = num;
       imgEl.replaceWith(fallback);
     }
 
     function renderCharacter(num, containerH, refNums, isStage = true, isPop = false) {
-      const maxH = isStage ? Math.max(95, containerH - 12) : Math.max(76, containerH - 12);
-      const minH = Math.round(maxH * 0.52);
-
-      const validRefs = (refNums || [num]).filter(v => typeof v === 'number');
-      const maxRef = Math.max(...validRefs, num, 1);
-      const minRef = Math.min(...validRefs, num);
-
       let targetHeight;
-      if (maxRef === minRef) {
-        targetHeight = Math.round(maxH * 0.85);
+      if (isStage) {
+        const maxH = Math.max(85, containerH - 12);
+        const minH = Math.round(maxH * 0.56);
+        const validRefs = (refNums || [num]).filter(v => typeof v === 'number');
+        const maxRef = Math.max(...validRefs, num, 1);
+        const minRef = Math.min(...validRefs, num);
+
+        if (maxRef === minRef) {
+          targetHeight = Math.round(maxH * 0.9);
+        } else {
+          const ratio = (num - minRef) / (maxRef - minRef);
+          targetHeight = Math.round(minH + ratio * (maxH - minH));
+        }
       } else {
-        const ratio = (num - minRef) / (maxRef - minRef);
-        targetHeight = Math.round(minH + ratio * (maxH - minH));
+        // У полях відповідей масштабуємо кожну цифру по максимуму під розмір комірки
+        targetHeight = Math.max(96, containerH - 8);
       }
 
       if (brokenPhotos[num]) {
         const bg = FALLBACK_COLORS[(num - 1) % FALLBACK_COLORS.length];
-        const fontSize = Math.max(22, Math.min(44, Math.round(targetHeight * 0.42)));
+        const fontSize = Math.max(24, Math.min(48, Math.round(targetHeight * 0.45)));
         return `
           <div class="nb-figure ${isPop ? 'pop' : ''}">
-            <div class="nb-fallback" style="background: ${bg}; min-height: ${Math.max(54, Math.min(targetHeight, 110))}px; font-size: ${fontSize}px;">
+            <div class="nb-fallback" style="background: ${bg}; min-height: ${Math.max(58, Math.min(targetHeight, 120))}px; font-size: ${fontSize}px;">
               ${num}
             </div>
           </div>
         `;
       }
 
+      const imgStyle = isStage ? `height: ${targetHeight}px;` : '';
       return `
         <div class="nb-figure ${isPop ? 'pop' : ''}">
           <img
             class="nb-img"
             src="${num}.png?v=${CACHE_BUSTER}"
             alt="${num}"
-            style="height: ${targetHeight}px;"
+            style="${imgStyle}"
             onerror="handleImgError(this, ${num}, ${targetHeight})"
           />
         </div>
@@ -1203,7 +1220,7 @@
     function renderStageMath(opMode, showAnswer = false) {
       const task = getCurrentTask(opMode);
       const stage = document.getElementById('stage');
-      const stageH = stage.clientHeight || 190;
+      const stageH = stage.clientHeight || 150;
       const refs = [task.a, task.b, task.ans];
 
       let opClass = 'op-plus';
@@ -1229,7 +1246,7 @@
     function renderStageSplit(showAnswer = false) {
       const task = getCurrentTask('split');
       const stage = document.getElementById('stage');
-      const stageH = stage.clientHeight || 190;
+      const stageH = stage.clientHeight || 150;
       const refs = [task.total, task.given, task.missing];
 
       const missingSlot = showAnswer
@@ -1250,7 +1267,7 @@
     function renderStageHide(showAnswer = false) {
       const task = getCurrentTask('hide');
       const stage = document.getElementById('stage');
-      const stageH = stage.clientHeight || 190;
+      const stageH = stage.clientHeight || 150;
       const refs = task.seq.map(v => v === null ? task.ans : v);
 
       const itemsHtml = task.seq.map(val => {
@@ -1268,7 +1285,7 @@
     function renderStageTaller(showAnswer = false) {
       const task = getCurrentTask('taller');
       const stage = document.getElementById('stage');
-      const stageH = stage.clientHeight || 190;
+      const stageH = stage.clientHeight || 150;
       const refs = [task.left, task.right];
 
       stage.innerHTML = `
@@ -1292,8 +1309,8 @@
         promptText.textContent = `${task.a} + ${task.b} = ? Скільки буде разом?`;
         renderStageMath('add', solved.add);
 
-        const gridH = optionsGrid.clientHeight || 230;
-        const singleCardH = Math.max(76, Math.floor((gridH - 10) / 2));
+        const gridH = optionsGrid.clientHeight || 300;
+        const singleCardH = Math.max(100, Math.floor((gridH - 8) / 2));
 
         optionsGrid.innerHTML = task.opts.map(num => `
           <button class="option-card ${solved.add && num === task.ans ? 'correct' : ''}" onclick="handleOptionClick(${num}, this)">
@@ -1307,8 +1324,8 @@
         promptText.textContent = `${task.a} − ${task.b} = ? Скільки залишиться?`;
         renderStageMath('sub', solved.sub);
 
-        const gridH = optionsGrid.clientHeight || 230;
-        const singleCardH = Math.max(76, Math.floor((gridH - 10) / 2));
+        const gridH = optionsGrid.clientHeight || 300;
+        const singleCardH = Math.max(100, Math.floor((gridH - 8) / 2));
 
         optionsGrid.innerHTML = task.opts.map(num => `
           <button class="option-card ${solved.sub && num === task.ans ? 'correct' : ''}" onclick="handleOptionClick(${num}, this)">
@@ -1322,8 +1339,8 @@
         promptText.textContent = `${task.a} × ${task.b} = ? Помнож числа!`;
         renderStageMath('mul', solved.mul);
 
-        const gridH = optionsGrid.clientHeight || 230;
-        const singleCardH = Math.max(76, Math.floor((gridH - 10) / 2));
+        const gridH = optionsGrid.clientHeight || 300;
+        const singleCardH = Math.max(100, Math.floor((gridH - 8) / 2));
 
         optionsGrid.innerHTML = task.opts.map(num => `
           <button class="option-card ${solved.mul && num === task.ans ? 'correct' : ''}" onclick="handleOptionClick(${num}, this)">
@@ -1337,8 +1354,8 @@
         promptText.textContent = `Знайди пару: ${task.total} = ${task.given} + ?`;
         renderStageSplit(solved.split);
 
-        const gridH = optionsGrid.clientHeight || 230;
-        const singleCardH = Math.max(76, Math.floor((gridH - 10) / 2));
+        const gridH = optionsGrid.clientHeight || 300;
+        const singleCardH = Math.max(100, Math.floor((gridH - 8) / 2));
 
         optionsGrid.innerHTML = task.opts.map(num => `
           <button class="option-card ${solved.split && num === task.missing ? 'correct' : ''}" onclick="handleOptionClick(${num}, this)">
@@ -1352,8 +1369,8 @@
         promptText.textContent = 'Хто сховався за знаком питання?';
         renderStageHide(solved.hide);
 
-        const gridH = optionsGrid.clientHeight || 230;
-        const singleCardH = Math.max(76, Math.floor((gridH - 10) / 2));
+        const gridH = optionsGrid.clientHeight || 300;
+        const singleCardH = Math.max(100, Math.floor((gridH - 8) / 2));
 
         optionsGrid.innerHTML = task.opts.map(num => `
           <button class="option-card ${solved.hide && num === task.ans ? 'correct' : ''}" onclick="handleOptionClick(${num}, this)">
@@ -1367,8 +1384,8 @@
         promptText.textContent = 'Яке число більше?';
         renderStageTaller(solved.taller);
 
-        const gridH = optionsGrid.clientHeight || 210;
-        const singleCardH = Math.max(100, gridH - 10);
+        const gridH = optionsGrid.clientHeight || 280;
+        const singleCardH = Math.max(120, gridH - 8);
 
         optionsGrid.innerHTML = task.opts.map(num => `
           <button class="option-card ${solved.taller && num === task.ans ? 'correct' : ''}" onclick="handleOptionClick(${num}, this)">
