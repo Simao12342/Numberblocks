@@ -9,8 +9,8 @@
   <meta name="mobile-web-app-capable" content="yes" />
   <meta name="theme-color" content="#38BDF8" />
   <link rel="manifest" href="manifest.json" />
-  <link rel="icon" type="image/png" href="icon-192.png?v=20261214_14" />
-  <link rel="apple-touch-icon" href="icon-192.png?v=20261214_14" />
+  <link rel="icon" type="image/png" href="icon-192.png?v=20261214_15" />
+  <link rel="apple-touch-icon" href="icon-192.png?v=20261214_15" />
   <title>Numberblocks: Математика 1–100</title>
   <style>
     * {
@@ -43,106 +43,7 @@
       position: relative;
     }
 
-
-    /* Повноекранна заставка при завантаженні */
-    .splash-screen {
-      position: fixed;
-      inset: 0;
-      z-index: 9999;
-      background: #7DD3FC url('splash_screen.jpg?v=20261214_14') center center / cover no-repeat;
-      display: flex;
-      flex-direction: column;
-      justify-content: space-between;
-      align-items: center;
-      padding: max(28px, env(safe-area-inset-top)) 18px max(28px, env(safe-area-inset-bottom));
-      text-align: center;
-      transition: opacity 0.45s ease, visibility 0.45s ease;
-    }
-
-    .splash-screen::before {
-      content: '';
-      position: absolute;
-      inset: 0;
-      background: linear-gradient(
-        180deg,
-        rgba(15, 23, 42, 0.52) 0%,
-        rgba(15, 23, 42, 0.05) 28%,
-        rgba(15, 23, 42, 0.05) 68%,
-        rgba(15, 23, 42, 0.68) 100%
-      );
-      pointer-events: none;
-    }
-
-    .splash-screen.fade-out {
-      opacity: 0;
-      visibility: hidden;
-      pointer-events: none;
-    }
-
-    .splash-top, .splash-bottom {
-      position: relative;
-      z-index: 2;
-      width: 100%;
-      max-width: 440px;
-    }
-
-    .splash-logo {
-      display: inline-block;
-      background: linear-gradient(135deg, #FACC15 0%, #F59E0B 100%);
-      color: #0F172A;
-      font-size: clamp(22px, 6vw, 30px);
-      font-weight: 900;
-      padding: 8px 20px;
-      border-radius: 999px;
-      border: 3px solid #FFFFFF;
-      box-shadow: 0 6px 18px rgba(0, 0, 0, 0.28);
-      letter-spacing: 0.5px;
-      animation: splashBounce 1.4s ease-in-out infinite;
-    }
-
-    .splash-sub-badge {
-      margin-top: 8px;
-      font-size: 15px;
-      font-weight: 800;
-      color: #FFFFFF;
-      text-shadow: 0 2px 6px rgba(0, 0, 0, 0.65);
-    }
-
-    .splash-caption {
-      font-size: clamp(18px, 4.6vw, 22px);
-      font-weight: 900;
-      color: #FEF08A;
-      text-shadow: 0 2px 8px rgba(0, 0, 0, 0.75);
-      margin-bottom: 12px;
-    }
-
-    .splash-bar-wrap {
-      width: 82%;
-      max-width: 300px;
-      height: 12px;
-      margin: 0 auto;
-      background: rgba(255, 255, 255, 0.32);
-      border-radius: 999px;
-      overflow: hidden;
-      border: 2px solid rgba(255, 255, 255, 0.7);
-    }
-
-    .splash-bar-fill {
-      width: 0%;
-      height: 100%;
-      background: linear-gradient(90deg, #4ADE80 0%, #FACC15 50%, #F472B6 100%);
-      border-radius: 999px;
-      animation: splashLoad 1.7s ease-out forwards;
-    }
-
-    @keyframes splashLoad {
-      0% { width: 8%; }
-      100% { width: 100%; }
-    }
-
-    @keyframes splashBounce {
-      0%, 100% { transform: translateY(0) scale(1); }
-      50% { transform: translateY(-4px) scale(1.03); }
+50% { transform: translateY(-4px) scale(1.03); }
     }
 
     /* Привітальний екран-запрошення */
@@ -1256,19 +1157,7 @@
   </style>
 </head>
 <body>
-  <!-- Повноекранна заставка при завантаженні -->
-  <div id="splashScreen" class="splash-screen" onclick="hideSplash()">
-    <div class="splash-top">
-      <div class="splash-logo">🎲 NUMBERBLOCKS</div>
-      <div class="splash-sub-badge">Весела математика 1–100</div>
-    </div>
-    <div class="splash-bottom">
-      <div class="splash-caption">Готуємо цифри до гри, Дем'янчик! ✨</div>
-      <div class="splash-bar-wrap">
-        <div class="splash-bar-fill"></div>
-      </div>
-    </div>
-  </div>
+</div>
 
   <div class="app">
     <!-- Привітальний екран-запрошення -->
@@ -1284,8 +1173,8 @@
           <video
             id="welcomeVideo"
             class="welcome-video-frame"
-            src="welcome.mp4?v=20261214_14"
-            poster="welcome_poster.jpg?v=20261214_14"
+            src="welcome.mp4?v=20261214_15"
+            poster="welcome_poster.jpg?v=20261214_15"
             autoplay
             loop
             muted
@@ -1347,8 +1236,8 @@
           <video
             id="milestoneVideo"
             class="milestone-video"
-            src="welcome.mp4?v=20261214_14"
-            poster="welcome_poster.jpg?v=20261214_14"
+            src="welcome.mp4?v=20261214_15"
+            poster="welcome_poster.jpg?v=20261214_15"
             autoplay
             loop
             muted
@@ -1381,9 +1270,9 @@
       </div>
       <div class="firework-ui-bottom">
         <div class="firework-dancers">
-          <img src="1.png?v=20261214_14" alt="1" onerror="this.style.display='none'" />
-          <img src="5.png?v=20261214_14" alt="5" onerror="this.style.display='none'" />
-          <img src="10.png?v=20261214_14" alt="10" onerror="this.style.display='none'" />
+          <img src="1.png?v=20261214_15" alt="1" onerror="this.style.display='none'" />
+          <img src="5.png?v=20261214_15" alt="5" onerror="this.style.display='none'" />
+          <img src="10.png?v=20261214_15" alt="10" onerror="this.style.display='none'" />
         </div>
         <div class="firework-controls">
           <button class="fw-btn fw-btn-volley" onclick="event.stopPropagation(); launchMegaVolley();">🎆 Залп!</button>
@@ -1394,7 +1283,7 @@
   </div>
 
   <script>
-    const CACHE_BUSTER = '20261214_14';
+    const CACHE_BUSTER = '20261214_15';
 
     const FALLBACK_COLORS = [
       '#E52521', '#F7941D', '#EAB308', '#4CB848', '#29ABE2',
@@ -1425,6 +1314,14 @@
     let rewardAudio = null;
     let discoInterval = null;
     let milestoneTimer = null;
+    let autoNextTimer = null;
+
+    function clearAutoNext() {
+      if (autoNextTimer) {
+        clearTimeout(autoNextTimer);
+        autoNextTimer = null;
+      }
+    }
 
     // Налаштування подарунків (просто додай ці файли у корінь репозиторію GitHub)
     const REWARD_SONGS = [
@@ -1568,6 +1465,7 @@
     }
 
     function setMaxNumber(newMax) {
+      clearAutoNext();
       maxNumber = newMax;
       document.querySelectorAll('.range-btn').forEach(btn => {
         btn.classList.toggle('active', Number(btn.dataset.max) === maxNumber);
@@ -2182,6 +2080,7 @@
     }
 
     function openWelcome() {
+      clearAutoNext();
       hideMilestone();
       isWelcome = true;
       welcomeAutoTriggered = false;
@@ -2260,6 +2159,7 @@
     }
 
     function setMode(newMode) {
+      clearAutoNext();
       mode = newMode;
       document.querySelectorAll('.mode-btn').forEach(btn => {
         btn.classList.toggle('active', btn.dataset.mode === mode);
@@ -2268,6 +2168,7 @@
     }
 
     function prevTask() {
+      clearAutoNext();
       if (pos[mode] > 0) {
         pos[mode]--;
         solved[mode] = false;
@@ -2276,6 +2177,7 @@
     }
 
     function nextTask() {
+      clearAutoNext();
       if (pos[mode] < histories[mode].length - 1) {
         pos[mode]++;
       } else {
@@ -2319,10 +2221,17 @@
         btnEl.classList.add('correct');
         playTone(true);
         spawnConfetti('stage', 24);
+        clearAutoNext();
         if (earnedNewStar && stars > 0 && stars % 10 === 0) {
           showMilestone(stars);
+          autoNextTimer = setTimeout(() => {
+            nextTask();
+          }, 1600);
         } else {
           playVoice('correct');
+          autoNextTimer = setTimeout(() => {
+            nextTask();
+          }, 1600);
         }
       } else {
         btnEl.classList.add('wrong');
@@ -2513,15 +2422,6 @@
     }
 
     window.addEventListener('resize', () => { render(false, false); resizeFireworkCanvas(); });
-    function hideSplash() {
-      const sp = document.getElementById('splashScreen');
-      if (sp && !sp.classList.contains('fade-out')) {
-        sp.classList.add('fade-out');
-        setTimeout(() => { sp.style.display = 'none'; }, 500);
-      }
-    }
-    setTimeout(hideSplash, 1900);
-
     window.addEventListener('load', () => {
       if ('serviceWorker' in navigator) {
         navigator.serviceWorker.register('./sw.js').catch(() => {});
