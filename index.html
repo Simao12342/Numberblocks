@@ -654,277 +654,6 @@
       color: #64748B;
     }
 
-
-    .gift-badge {
-      background: #FCE7F3;
-      border: 2px solid #EC4899;
-      border-radius: 11px;
-      padding: 3px 7px;
-      font-weight: 800;
-      font-size: 13px;
-      color: #9D174D;
-      display: flex;
-      align-items: center;
-      gap: 3px;
-      cursor: pointer;
-      flex-shrink: 0;
-      transition: transform 0.15s;
-    }
-
-    .gift-badge.has-gifts {
-      background: #F472B6;
-      border-color: #DB2777;
-      color: #FFFFFF;
-      animation: giftPulse 1.1s ease-in-out infinite;
-    }
-
-    @keyframes giftPulse {
-      0%, 100% { transform: scale(1); }
-      50% { transform: scale(1.09); }
-    }
-
-    .milestone-actions {
-      display: flex;
-      flex-direction: column;
-      gap: 8px;
-      margin-top: 8px;
-    }
-
-    .milestone-gift-btn {
-      width: 100%;
-      border: none;
-      border-radius: 18px;
-      padding: 13px 16px;
-      font-size: 18px;
-      font-weight: 900;
-      color: #FFFFFF;
-      background: linear-gradient(135deg, #EC4899 0%, #8B5CF6 100%);
-      box-shadow: 0 4px 0 #7E22CE;
-      cursor: pointer;
-      animation: giftPulse 1.2s ease-in-out infinite;
-    }
-
-    .milestone-gift-btn:active {
-      transform: translateY(2px);
-    }
-
-    .milestone-close-btn {
-      width: 100%;
-      border: none;
-      border-radius: 14px;
-      padding: 9px;
-      font-size: 14px;
-      font-weight: 800;
-      color: #475569;
-      background: #F1F5F9;
-      cursor: pointer;
-    }
-
-    /* Скриня подарунків */
-    .reward-overlay {
-      position: fixed;
-      inset: 0;
-      background: rgba(15, 23, 42, 0.62);
-      display: none;
-      align-items: center;
-      justify-content: center;
-      padding: 14px;
-      z-index: 120;
-    }
-
-    .reward-overlay.visible {
-      display: flex;
-      animation: fadeInOverlay 0.25s ease forwards;
-    }
-
-    .reward-card {
-      width: 100%;
-      max-width: 420px;
-      max-height: 90dvh;
-      overflow-y: auto;
-      background: linear-gradient(180deg, #EFF6FF 0%, #FFFFFF 40%);
-      border: 4px solid #38BDF8;
-      border-radius: 28px;
-      padding: 16px 14px;
-      text-align: center;
-      box-shadow: 0 18px 44px rgba(0, 0, 0, 0.32);
-      position: relative;
-    }
-
-    .reward-card.disco-mode {
-      background: linear-gradient(135deg, #1E1B4B 0%, #312E81 50%, #4C1D95 100%);
-      border-color: #FACC15;
-      color: #FFFFFF;
-    }
-
-    .reward-card.disco-mode .reward-title,
-    .reward-card.disco-mode .reward-sub {
-      color: #FEF08A;
-    }
-
-    .reward-title {
-      margin: 0 0 4px;
-      font-size: 22px;
-      font-weight: 900;
-      color: #0F172A;
-    }
-
-    .reward-sub {
-      margin: 0 0 12px;
-      font-size: 14px;
-      font-weight: 700;
-      color: #475569;
-    }
-
-    .reward-grid {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 9px;
-      margin-bottom: 12px;
-    }
-
-    .reward-option {
-      border: none;
-      border-radius: 18px;
-      padding: 12px 8px;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      justify-content: center;
-      gap: 5px;
-      cursor: pointer;
-      color: #FFFFFF;
-      font-weight: 900;
-      font-size: 14px;
-      box-shadow: 0 4px 0 rgba(0, 0, 0, 0.2);
-      transition: transform 0.12s;
-    }
-
-    .reward-option:active {
-      transform: translateY(2px);
-    }
-
-    .reward-option .r-ico {
-      font-size: 32px;
-      line-height: 1;
-    }
-
-    .r-song { background: linear-gradient(135deg, #F59E0B, #EA580C); }
-    .r-disco { background: linear-gradient(135deg, #0EA5E9, #2563EB); }
-    .r-video { background: linear-gradient(135deg, #EC4899, #DB2777); }
-    .r-firework { background: linear-gradient(135deg, #22C55E, #16A34A); }
-
-    .song-picker {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 8px;
-      margin: 10px 0;
-    }
-
-    .song-num-btn {
-      border: 3px solid #FDE047;
-      background: #FEF9C3;
-      border-radius: 16px;
-      padding: 10px 6px;
-      font-size: 16px;
-      font-weight: 900;
-      color: #854D0E;
-      cursor: pointer;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      gap: 4px;
-    }
-
-    .song-num-btn img {
-      height: 54px;
-      width: auto;
-      object-fit: contain;
-    }
-
-    .reward-stage {
-      min-height: 170px;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      justify-content: center;
-      gap: 10px;
-      margin: 8px 0 12px;
-      position: relative;
-      overflow: hidden;
-      border-radius: 20px;
-      padding: 10px;
-    }
-
-    .dancers-row {
-      display: flex;
-      align-items: flex-end;
-      justify-content: center;
-      gap: 12px;
-      height: 120px;
-    }
-
-    .dancer-img {
-      height: 105px;
-      width: auto;
-      object-fit: contain;
-      animation: danceBounce 0.65s ease-in-out infinite alternate;
-    }
-
-    .dancer-img:nth-child(2) { animation-delay: 0.2s; }
-    .dancer-img:nth-child(3) { animation-delay: 0.4s; }
-
-    @keyframes danceBounce {
-      0% { transform: translateY(0) rotate(-6deg) scale(1); }
-      100% { transform: translateY(-14px) rotate(6deg) scale(1.07); }
-    }
-
-    .reward-video-player {
-      width: 100%;
-      max-height: 230px;
-      border-radius: 16px;
-      background: #000000;
-    }
-
-    .snowflake {
-      position: absolute;
-      top: -16px;
-      font-size: 18px;
-      pointer-events: none;
-      animation: snowFall 2.2s linear forwards;
-    }
-
-    @keyframes snowFall {
-      0% { transform: translateY(0) rotate(0deg); opacity: 1; }
-      100% { transform: translateY(240px) rotate(360deg); opacity: 0; }
-    }
-
-    .reward-close-btn {
-      width: 100%;
-      border: none;
-      border-radius: 16px;
-      padding: 12px;
-      font-size: 16px;
-      font-weight: 900;
-      color: #FFFFFF;
-      background: #22C55E;
-      box-shadow: 0 4px 0 #15803D;
-      cursor: pointer;
-    }
-
-    .reward-back-btn {
-      width: 100%;
-      border: none;
-      border-radius: 14px;
-      padding: 9px;
-      font-size: 14px;
-      font-weight: 800;
-      color: #334155;
-      background: #E2E8F0;
-      cursor: pointer;
-      margin-bottom: 6px;
-    }
-
     @keyframes fadeInOverlay {
       from { opacity: 0; }
       to { opacity: 1; }
@@ -983,7 +712,7 @@
           <video
             id="welcomeVideo"
             class="welcome-video-frame"
-            src="welcome.mp4?v=20261214_7"
+            src="welcome.mp4?v=20261214_6"
             autoplay
             loop
             muted
@@ -1009,7 +738,6 @@
         <div class="right-controls">
           <button class="icon-circle-btn home-btn" onclick="openWelcome()" title="На екран запрошення">🏠</button>
           <button class="icon-circle-btn sound-btn" onclick="repeatSpeech()" title="Повторити озвучення">🔊</button>
-          <button id="giftBtn" class="gift-badge" onclick="openRewardModal()" title="Скриня подарунків">🎁 <span id="giftCount">0</span></button>
           <div class="stars-badge">⭐ <span id="starCount">0</span></div>
         </div>
       </div>
@@ -1037,7 +765,7 @@
 
     <!-- Святкове привітання кожні 10 зірочок -->
     <div id="milestoneOverlay" class="milestone-overlay" onclick="hideMilestone()">
-      <div id="milestoneCard" class="milestone-card" onclick="event.stopPropagation();">
+      <div id="milestoneCard" class="milestone-card" onclick="event.stopPropagation(); hideMilestone();">
         <div class="milestone-trophy">🏆</div>
         <div><span id="milestoneBadge" class="milestone-badge">⭐ 10 зірочок!</span></div>
         <h2 id="milestoneTitle" class="milestone-title">Супер, Дем'янчик!</h2>
@@ -1045,33 +773,20 @@
           <video
             id="milestoneVideo"
             class="milestone-video"
-            src="welcome.mp4?v=20261214_7"
+            src="welcome.mp4?v=20261214_6"
             autoplay
             loop
             muted
             playsinline
           ></video>
         </div>
-        <div class="milestone-actions">
-          <button class="milestone-gift-btn" onclick="openRewardFromMilestone()">🎁 Обрати подарунок!</button>
-          <button class="milestone-close-btn" onclick="hideMilestone()">Продовжити гру</button>
-        </div>
-      </div>
-    </div>
-
-    <!-- Скриня подарунків -->
-    <div id="rewardOverlay" class="reward-overlay" onclick="closeRewardModal()">
-      <div id="rewardCard" class="reward-card" onclick="event.stopPropagation();">
-        <h2 id="rewardTitle" class="reward-title">🎁 Обирай подарунок!</h2>
-        <p id="rewardSub" class="reward-sub">Ти молодець! Що хочеш зараз?</p>
-        <div id="rewardBody"></div>
-        <button class="reward-close-btn" onclick="closeRewardModal()">▶️ Повернутися до гри</button>
+        <div class="milestone-hint">Натисни, щоб продовжити гру</div>
       </div>
     </div>
   </div>
 
   <script>
-    const CACHE_BUSTER = '20261214_7';
+    const CACHE_BUSTER = '20261214_6';
 
     const FALLBACK_COLORS = [
       '#E52521', '#F7941D', '#EAB308', '#4CB848', '#29ABE2',
@@ -1096,24 +811,9 @@
     let welcomeAutoTriggered = false;
     let mode = 'add';
     let stars = 0;
-    let gifts = 0;
     let lastAudioKey = 'welcome';
     let currentPlayer = null;
-    let rewardAudio = null;
-    let discoInterval = null;
     let milestoneTimer = null;
-
-    // Налаштування подарунків (просто додай ці файли у корінь репозиторію GitHub)
-    const REWARD_SONGS = [
-      { num: 1, title: 'Пісенька про 1', file: 'song_1.mp3' },
-      { num: 2, title: 'Пісенька про 2', file: 'song_2.mp3' },
-      { num: 3, title: 'Пісенька про 3', file: 'song_3.mp3' },
-      { num: 4, title: 'Пісенька про 4', file: 'song_4.mp3' },
-      { num: 5, title: 'Пісенька про 5', file: 'song_5.mp3' },
-      { num: 10, title: 'Пісенька про 10', file: 'song_10.mp3' }
-    ];
-    const DISCO_MUSIC_FILE = 'dance_newyear.mp3';
-    const REWARD_VIDEO_FILE = 'reward_video.mp4';
 
     // Кеш статусу зображень (1.png .. 100.png) без 100 запитів на старті
     const brokenPhotos = {};
@@ -1333,253 +1033,9 @@
         vid.play().catch(() => {});
       } catch (e) {}
 
-      gifts++;
-      updateGiftBadge();
-    }
-
-    function updateGiftBadge() {
-      const btn = document.getElementById('giftBtn');
-      const cnt = document.getElementById('giftCount');
-      if (!btn || !cnt) return;
-      cnt.textContent = gifts;
-      btn.classList.toggle('has-gifts', gifts > 0);
-    }
-
-    function stopRewardMedia() {
-      if (rewardAudio) {
-        try {
-          rewardAudio.pause();
-          rewardAudio.currentTime = 0;
-        } catch (e) {}
-        rewardAudio = null;
-      }
-      if (discoInterval) {
-        clearInterval(discoInterval);
-        discoInterval = null;
-      }
-      const card = document.getElementById('rewardCard');
-      if (card) card.classList.remove('disco-mode');
-    }
-
-    function openRewardFromMilestone() {
-      hideMilestone();
-      openRewardModal();
-    }
-
-    function openRewardModal() {
-      stopRewardMedia();
-      if (currentPlayer) {
-        try { currentPlayer.pause(); } catch (e) {}
-      }
-      const overlay = document.getElementById('rewardOverlay');
-      overlay.classList.add('visible');
-      renderRewardMenu();
-    }
-
-    function closeRewardModal() {
-      stopRewardMedia();
-      const overlay = document.getElementById('rewardOverlay');
-      overlay.classList.remove('visible');
-    }
-
-    function renderRewardMenu() {
-      stopRewardMedia();
-      document.getElementById('rewardTitle').textContent = '🎁 Скриня подарунків!';
-      const subText = gifts > 0
-        ? `У тебе є подарунків: ${gifts}. Обирай будь-який!`
-        : 'Збирай по 10 зірочок за нові подарунки (або обери зараз для проби):';
-      document.getElementById('rewardSub').textContent = subText;
-
-      document.getElementById('rewardBody').innerHTML = `
-        <div class="reward-grid">
-          <button class="reward-option r-song" onclick="openSongPicker()">
-            <span class="r-ico">🎵</span>
-            <span>Пісня про цифру</span>
-          </button>
-          <button class="reward-option r-disco" onclick="startNewYearDisco()">
-            <span class="r-ico">🎄</span>
-            <span>Новорічні танці!</span>
-          </button>
-          <button class="reward-option r-video" onclick="startRewardVideo()">
-            <span class="r-ico">🎬</span>
-            <span>Секретне відео</span>
-          </button>
-          <button class="reward-option r-firework" onclick="startSuperFirework()">
-            <span class="r-ico">🎆</span>
-            <span>Супер-салют!</span>
-          </button>
-        </div>
-      `;
-    }
-
-    function spendGift() {
-      if (gifts > 0) {
-        gifts--;
-        updateGiftBadge();
-      }
-    }
-
-    function openSongPicker() {
-      stopRewardMedia();
-      document.getElementById('rewardTitle').textContent = '🎵 Обери пісеньку!';
-      document.getElementById('rewardSub').textContent = 'Про яку цифру послухаємо?';
-
-      const items = REWARD_SONGS.map((s, idx) => `
-        <button class="song-num-btn" onclick="playNumberSong(${idx})">
-          <img src="${s.num}.png?v=${CACHE_BUSTER}" alt="${s.num}" onerror="this.style.display='none'" />
-          <span>${s.num}</span>
-        </button>
-      `).join('');
-
-      document.getElementById('rewardBody').innerHTML = `
-        <div class="song-picker">${items}</div>
-        <button class="reward-back-btn" onclick="renderRewardMenu()">⬅️ Назад до подарунків</button>
-      `;
-    }
-
-    function playNumberSong(idx) {
-      spendGift();
-      stopRewardMedia();
-      const song = REWARD_SONGS[idx];
-      document.getElementById('rewardTitle').textContent = `🎵 ${song.title}`;
-      document.getElementById('rewardSub').textContent = 'Танцюємо та підспівуємо!';
-
-      document.getElementById('rewardBody').innerHTML = `
-        <div id="rewardStage" class="reward-stage">
-          <div class="dancers-row">
-            <img class="dancer-img" src="${song.num}.png?v=${CACHE_BUSTER}" alt="${song.num}" onerror="this.style.display='none'" />
-          </div>
-          <div id="songStatus" style="font-size:13px;font-weight:700;color:#64748B;">Грає пісенька... 🎶</div>
-        </div>
-        <button class="reward-back-btn" onclick="openSongPicker()">🎵 Обрати іншу пісню</button>
-      `;
-
-      spawnConfetti('rewardStage', 24);
-      rewardAudio = new Audio(`${song.file}?v=${CACHE_BUSTER}`);
-      rewardAudio.play().catch(() => {
-        const st = document.getElementById('songStatus');
-        if (st) st.textContent = `Додай файл ${song.file} у репозиторій GitHub, щоб грала пісня!`;
-        playFanfare();
-      });
-    }
-
-    function playJingleBellsFallback() {
-      try {
-        const ctx = new (window.AudioContext || window.webkitAudioContext)();
-        const E = 659.25, G = 783.99, C = 523.25, D = 587.33, F = 698.46;
-        const melody = [
-          [E, 0.2], [E, 0.2], [E, 0.4],
-          [E, 0.2], [E, 0.2], [E, 0.4],
-          [E, 0.2], [G, 0.2], [C, 0.25], [D, 0.15], [E, 0.6],
-          [F, 0.2], [F, 0.2], [F, 0.25], [F, 0.15],
-          [F, 0.2], [E, 0.2], [E, 0.2], [E, 0.2],
-          [E, 0.2], [D, 0.2], [D, 0.2], [E, 0.2], [D, 0.35], [G, 0.4]
-        ];
-        let t = ctx.currentTime;
-        melody.forEach(([freq, dur]) => {
-          const osc = ctx.createOscillator();
-          const gain = ctx.createGain();
-          osc.type = 'triangle';
-          osc.frequency.setValueAtTime(freq, t);
-          gain.gain.setValueAtTime(0.16, t);
-          gain.gain.exponentialRampToValueAtTime(0.001, t + dur * 0.9);
-          osc.connect(gain);
-          gain.connect(ctx.destination);
-          osc.start(t);
-          osc.stop(t + dur);
-          t += dur + 0.03;
-        });
-      } catch (e) {}
-    }
-
-    function startNewYearDisco() {
-      spendGift();
-      stopRewardMedia();
-      const card = document.getElementById('rewardCard');
-      card.classList.add('disco-mode');
-      document.getElementById('rewardTitle').textContent = '🎄 Новорічна дискотека!';
-      document.getElementById('rewardSub').textContent = 'Танцюємо разом із Numberblocks! ❄️🕺';
-
-      const d1 = randInt(1, Math.min(10, maxNumber));
-      const d2 = randInt(1, Math.min(10, maxNumber));
-      const d3 = randInt(1, Math.min(10, maxNumber));
-
-      document.getElementById('rewardBody').innerHTML = `
-        <div id="rewardStage" class="reward-stage">
-          <div class="dancers-row">
-            <img class="dancer-img" src="${d1}.png?v=${CACHE_BUSTER}" alt="${d1}" onerror="this.style.display='none'" />
-            <img class="dancer-img" src="${d2}.png?v=${CACHE_BUSTER}" alt="${d2}" onerror="this.style.display='none'" />
-            <img class="dancer-img" src="${d3}.png?v=${CACHE_BUSTER}" alt="${d3}" onerror="this.style.display='none'" />
-          </div>
-        </div>
-        <button class="reward-back-btn" onclick="renderRewardMenu()">⬅️ Назад до подарунків</button>
-      `;
-
-      discoInterval = setInterval(() => {
-        const st = document.getElementById('rewardStage');
-        if (!st) return;
-        const flake = document.createElement('div');
-        flake.className = 'snowflake';
-        flake.textContent = Math.random() < 0.5 ? '❄️' : '✨';
-        flake.style.left = Math.random() * 90 + '%';
-        st.appendChild(flake);
-        setTimeout(() => flake.remove(), 2200);
-      }, 220);
-
-      rewardAudio = new Audio(`${DISCO_MUSIC_FILE}?v=${CACHE_BUSTER}`);
-      rewardAudio.loop = true;
-      rewardAudio.play().catch(() => {
-        playJingleBellsFallback();
-      });
-    }
-
-    function startRewardVideo() {
-      spendGift();
-      stopRewardMedia();
-      document.getElementById('rewardTitle').textContent = '🎬 Секретне відео!';
-      document.getElementById('rewardSub').textContent = 'Приємного перегляду, Дем'янчик!';
-
-      document.getElementById('rewardBody').innerHTML = `
-        <div id="rewardStage" class="reward-stage" style="padding:4px;">
-          <video id="secretVideoPlayer" class="reward-video-player" src="${REWARD_VIDEO_FILE}?v=${CACHE_BUSTER}" controls autoplay playsinline></video>
-          <div id="videoHint" style="font-size:12px;font-weight:700;color:#64748B;display:none;">
-            Додай файл ${REWARD_VIDEO_FILE} у репозиторій GitHub, щоб дивитись секретне відео!
-          </div>
-        </div>
-        <button class="reward-back-btn" onclick="renderRewardMenu()">⬅️ Назад до подарунків</button>
-      `;
-
-      const vid = document.getElementById('secretVideoPlayer');
-      if (vid) {
-        vid.onerror = () => {
-          const hint = document.getElementById('videoHint');
-          if (hint) hint.style.display = 'block';
-        };
-      }
-    }
-
-    function startSuperFirework() {
-      spendGift();
-      stopRewardMedia();
-      document.getElementById('rewardTitle').textContent = '🎆 Супер-салют!';
-      document.getElementById('rewardSub').textContent = 'Ура! Ти справжній чемпіон!';
-
-      document.getElementById('rewardBody').innerHTML = `
-        <div id="rewardStage" class="reward-stage">
-          <div class="dancers-row">
-            <img class="dancer-img" src="1.png?v=${CACHE_BUSTER}" alt="1" onerror="this.style.display='none'" />
-            <img class="dancer-img" src="5.png?v=${CACHE_BUSTER}" alt="5" onerror="this.style.display='none'" />
-            <img class="dancer-img" src="10.png?v=${CACHE_BUSTER}" alt="10" onerror="this.style.display='none'" />
-          </div>
-        </div>
-        <button class="reward-back-btn" onclick="spawnConfetti('rewardStage', 35); playFanfare();">🎆 Ще салют!</button>
-        <button class="reward-back-btn" onclick="renderRewardMenu()">⬅️ Назад до подарунків</button>
-      `;
-
-      playFanfare();
-      spawnConfetti('rewardStage', 40);
-      setTimeout(() => spawnConfetti('rewardStage', 35), 600);
-      setTimeout(() => spawnConfetti('rewardStage', 35), 1200);
+      milestoneTimer = setTimeout(() => {
+        hideMilestone();
+      }, 5000);
     }
 
     function hideMilestone() {
