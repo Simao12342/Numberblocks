@@ -4,8 +4,13 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+  <meta name="apple-mobile-web-app-title" content="Numberblocks" />
   <meta name="mobile-web-app-capable" content="yes" />
   <meta name="theme-color" content="#38BDF8" />
+  <link rel="manifest" href="manifest.json" />
+  <link rel="icon" type="image/png" href="1.png" />
+  <link rel="apple-touch-icon" href="1.png" />
   <title>Numberblocks: Математика 1–10</title>
   <style>
     * {
@@ -1163,6 +1168,9 @@
 
     window.addEventListener('resize', () => render(false, false));
     window.addEventListener('load', () => {
+      if ('serviceWorker' in navigator) {
+        navigator.serviceWorker.register('./sw.js').catch(() => {});
+      }
       if (!welcomeAutoTriggered) {
         welcomeAutoTriggered = true;
         playVoice('welcome');

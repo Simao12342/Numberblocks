@@ -1,0 +1,25 @@
+{
+  "name": "Numberblocks: Математика 1–10",
+  "short_name": "Numberblocks",
+  "description": "Весела математична гра Numberblocks для малюків",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#7DD3FC",
+  "theme_color": "#38BDF8",
+  "icons": [
+    {
+      "src": "1.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "1.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    }
+  ]
+}
