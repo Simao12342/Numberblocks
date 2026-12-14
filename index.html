@@ -9,8 +9,8 @@
   <meta name="mobile-web-app-capable" content="yes" />
   <meta name="theme-color" content="#38BDF8" />
   <link rel="manifest" href="manifest.json" />
-  <link rel="icon" type="image/png" href="icon-192.png?v=20261214_16" />
-  <link rel="apple-touch-icon" href="icon-192.png?v=20261214_16" />
+  <link rel="icon" type="image/png" href="icon-192.png?v=20261214_17" />
+  <link rel="apple-touch-icon" href="icon-192.png?v=20261214_17" />
   <title>Numberblocks: Математика 1–100</title>
   <style>
     * {
@@ -1111,6 +1111,182 @@
       box-shadow: 0 4px 0 #15803D;
     }
 
+
+    .trophy-btn {
+      background: #FDE68A;
+      box-shadow: 0 2px 0 #F59E0B;
+    }
+
+    .mode-btn[data-mode="rocket"] {
+      grid-column: 1 / -1;
+      padding: 6px 8px;
+    }
+
+    .mode-btn[data-mode="rocket"].active {
+      background: linear-gradient(135deg, #F97316 0%, #EF4444 100%);
+      box-shadow: 0 2px 0 #B91C1C;
+    }
+
+    /* М'яка підказка після 2 помилок */
+    .option-card.hint-glow {
+      border-color: #FACC15;
+      background: #FEFCE8;
+      box-shadow: 0 0 0 4px rgba(250, 204, 21, 0.45), 0 4px 0 #EAB308;
+      animation: hintPulse 0.9s ease-in-out infinite;
+    }
+
+    @keyframes hintPulse {
+      0%, 100% { transform: scale(1); }
+      50% { transform: scale(1.045); }
+    }
+
+    /* Сцена запуску ракети */
+    .rocket-stage-wrap {
+      width: 100%;
+      height: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 16px;
+      position: relative;
+    }
+
+    .rocket-ship {
+      font-size: 56px;
+      line-height: 1;
+      display: inline-block;
+      transition: transform 0.3s ease;
+    }
+
+    .rocket-ship.shake {
+      animation: rocketIdle 0.35s ease-in-out infinite alternate;
+    }
+
+    .rocket-ship.blastoff {
+      animation: rocketBlast 1.3s ease-in forwards;
+    }
+
+    @keyframes rocketIdle {
+      0% { transform: translateY(0) rotate(-3deg); }
+      100% { transform: translateY(-4px) rotate(3deg); }
+    }
+
+    @keyframes rocketBlast {
+      0% { transform: translateY(0) scale(1); opacity: 1; }
+      30% { transform: translateY(6px) scale(1.1); opacity: 1; }
+      100% { transform: translateY(-220px) scale(1.35); opacity: 0; }
+    }
+
+    .rocket-info {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .rocket-count-badge {
+      background: linear-gradient(135deg, #0EA5E9, #6366F1);
+      color: #FFFFFF;
+      font-size: 26px;
+      font-weight: 900;
+      padding: 6px 18px;
+      border-radius: 16px;
+      box-shadow: 0 4px 0 #3730A3;
+    }
+
+    .rocket-dots {
+      display: flex;
+      gap: 4px;
+      flex-wrap: wrap;
+      justify-content: center;
+      max-width: 180px;
+    }
+
+    .rocket-dot {
+      width: 12px;
+      height: 12px;
+      border-radius: 50%;
+      background: #E2E8F0;
+      border: 2px solid #CBD5E1;
+    }
+
+    .rocket-dot.done {
+      background: #22C55E;
+      border-color: #16A34A;
+    }
+
+    .rocket-dot.current {
+      background: #FACC15;
+      border-color: #CA8A04;
+      transform: scale(1.2);
+    }
+
+    /* Альбом колекції героїв */
+    .collection-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 8px;
+      margin: 10px 0 12px;
+      max-height: 52dvh;
+      overflow-y: auto;
+      padding: 2px;
+    }
+
+    .hero-card {
+      border: 3px solid #E2E8F0;
+      background: #F8FAFC;
+      border-radius: 16px;
+      padding: 8px 4px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 3px;
+      cursor: pointer;
+      position: relative;
+      min-height: 88px;
+      transition: transform 0.15s;
+    }
+
+    .hero-card.unlocked {
+      border-color: #FDE047;
+      background: linear-gradient(180deg, #FEFCE8 0%, #FFFFFF 100%);
+      box-shadow: 0 3px 0 #EAB308;
+    }
+
+    .hero-card.unlocked:active {
+      transform: scale(0.95);
+    }
+
+    .hero-card.locked {
+      opacity: 0.55;
+      filter: grayscale(0.85);
+      cursor: default;
+    }
+
+    .hero-card img {
+      height: 52px;
+      width: auto;
+      max-width: 100%;
+      object-fit: contain;
+    }
+
+    .hero-num {
+      font-size: 13px;
+      font-weight: 900;
+      color: #0F172A;
+    }
+
+    .hero-lock {
+      font-size: 11px;
+      font-weight: 800;
+      color: #64748B;
+    }
+
+    .stage-clickable {
+      cursor: pointer;
+    }
+
     @keyframes fadeInOverlay {
       from { opacity: 0; }
       to { opacity: 1; }
@@ -1170,8 +1346,8 @@
           <video
             id="welcomeVideo"
             class="welcome-video-frame"
-            src="welcome.mp4?v=20261214_16"
-            poster="welcome_poster.jpg?v=20261214_16"
+            src="welcome.mp4?v=20261214_17"
+            poster="welcome_poster.jpg?v=20261214_17"
             autoplay
             loop
             muted
@@ -1196,9 +1372,10 @@
         </div>
         <div class="right-controls">
           <button class="icon-circle-btn home-btn" onclick="openWelcome()" title="На екран запрошення">🏠</button>
+          <button class="icon-circle-btn trophy-btn" onclick="openCollectionModal()" title="Колекція героїв">🏆</button>
           <button class="icon-circle-btn sound-btn" onclick="repeatSpeech()" title="Повторити озвучення">🔊</button>
           <button id="giftBtn" class="gift-badge" onclick="openRewardModal()" title="Скриня подарунків">🎁 <span id="giftCount">0</span></button>
-          <div class="stars-badge">⭐ <span id="starCount">0</span></div>
+          <div id="starsBadge" class="stars-badge" title="Затисни на 2 сек, щоб скинути прогрес">⭐ <span id="starCount">0</span></div>
         </div>
       </div>
 
@@ -1209,6 +1386,7 @@
         <button class="mode-btn" data-mode="split" onclick="setMode('split')">🧩 Розклади</button>
         <button class="mode-btn" data-mode="hide" onclick="setMode('hide')">🙈 Хто сховався?</button>
         <button class="mode-btn" data-mode="taller" onclick="setMode('taller')">📏 Хто більший?</button>
+        <button class="mode-btn" data-mode="rocket" onclick="setMode('rocket')">🚀 Запуск ракети (зворотний відлік)</button>
       </div>
 
       <div id="promptText" class="prompt-banner">Скільки буде разом?</div>
@@ -1233,8 +1411,8 @@
           <video
             id="milestoneVideo"
             class="milestone-video"
-            src="welcome.mp4?v=20261214_16"
-            poster="welcome_poster.jpg?v=20261214_16"
+            src="welcome.mp4?v=20261214_17"
+            poster="welcome_poster.jpg?v=20261214_17"
             autoplay
             loop
             muted
@@ -1258,6 +1436,16 @@
       </div>
     </div>
 
+    <!-- Колекція героїв -->
+    <div id="collectionOverlay" class="reward-overlay" onclick="closeCollectionModal()">
+      <div id="collectionCard" class="reward-card" onclick="event.stopPropagation();">
+        <h2 class="reward-title">🏆 Колекція героїв</h2>
+        <p id="collectionSub" class="reward-sub">Натискай на відкриту цифру! Новий герой кожні 10 зірочок ⭐</p>
+        <div id="collectionGrid" class="collection-grid"></div>
+        <button class="reward-close-btn" onclick="closeCollectionModal()">▶️ Повернутися до гри</button>
+      </div>
+    </div>
+
     <!-- Повноекранний салют -->
     <div id="fireworkOverlay" class="firework-overlay">
       <canvas id="fireworkCanvas" class="firework-canvas"></canvas>
@@ -1267,9 +1455,9 @@
       </div>
       <div class="firework-ui-bottom">
         <div class="firework-dancers">
-          <img src="1.png?v=20261214_16" alt="1" onerror="this.style.display='none'" />
-          <img src="5.png?v=20261214_16" alt="5" onerror="this.style.display='none'" />
-          <img src="10.png?v=20261214_16" alt="10" onerror="this.style.display='none'" />
+          <img src="1.png?v=20261214_17" alt="1" onerror="this.style.display='none'" />
+          <img src="5.png?v=20261214_17" alt="5" onerror="this.style.display='none'" />
+          <img src="10.png?v=20261214_17" alt="10" onerror="this.style.display='none'" />
         </div>
         <div class="firework-controls">
           <button class="fw-btn fw-btn-volley" onclick="event.stopPropagation(); launchMegaVolley();">🎆 Залп!</button>
@@ -1280,7 +1468,7 @@
   </div>
 
   <script>
-    const CACHE_BUSTER = '20261214_16';
+    const CACHE_BUSTER = '20261214_17';
 
     const FALLBACK_COLORS = [
       '#E52521', '#F7941D', '#EAB308', '#4CB848', '#29ABE2',
@@ -1312,6 +1500,115 @@
     let discoInterval = null;
     let milestoneTimer = null;
     let autoNextTimer = null;
+    let wrongAttempts = 0;
+    let rocketMax = 10;
+    let rocketStep = 10;
+    let rocketLaunched = false;
+
+    const STORAGE_KEY = 'nb_progress_v1';
+
+    function getUnlockedHeroCount() {
+      return Math.min(100, 3 + Math.floor(stars / 10));
+    }
+
+    function saveProgress() {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify({
+          stars,
+          gifts,
+          maxNumber
+        }));
+      } catch (e) {}
+    }
+
+    function loadProgress() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (!raw) return;
+        const data = JSON.parse(raw);
+        if (typeof data.stars === 'number' && data.stars >= 0) stars = data.stars;
+        if (typeof data.gifts === 'number' && data.gifts >= 0) gifts = data.gifts;
+        if ([10, 20, 50, 100].includes(data.maxNumber)) maxNumber = data.maxNumber;
+      } catch (e) {}
+    }
+
+    function resetProgressWithConfirm() {
+      if (confirm('Скинути всі зірочки, подарунки та колекцію героїв?')) {
+        stars = 0;
+        gifts = 0;
+        saveProgress();
+        document.getElementById('starCount').textContent = stars;
+        updateGiftBadge();
+      }
+    }
+
+    function speakNumber(num) {
+      try {
+        if (!('speechSynthesis' in window)) return;
+        window.speechSynthesis.cancel();
+        const utter = new SpeechSynthesisUtterance(String(num));
+        utter.lang = 'uk-UA';
+        utter.rate = 0.95;
+        utter.pitch = 1.1;
+        window.speechSynthesis.speak(utter);
+      } catch (e) {}
+    }
+
+    function onStageFigureClick(el, num) {
+      el.classList.remove('pop');
+      void el.offsetWidth;
+      el.classList.add('pop');
+      speakNumber(num);
+    }
+
+    function openCollectionModal() {
+      stopRewardMedia();
+      const overlay = document.getElementById('collectionOverlay');
+      const grid = document.getElementById('collectionGrid');
+      const sub = document.getElementById('collectionSub');
+      const unlocked = getUnlockedHeroCount();
+      const totalToShow = Math.min(100, Math.max(20, Math.ceil((unlocked + 4) / 4) * 4));
+
+      sub.textContent = `Відкрито героїв: ${unlocked}. Натисни на героя! (Новий кожні 10 ⭐)`;
+
+      let cardsHtml = '';
+      for (let n = 1; n <= totalToShow; n++) {
+        const isUnlocked = n <= unlocked;
+        const neededStars = Math.max(0, (n - 3) * 10);
+        if (isUnlocked) {
+          cardsHtml += `
+            <button class="hero-card unlocked" onclick="tapCollectionHero(this, ${n})">
+              <img src="${n}.png?v=${CACHE_BUSTER}" alt="${n}" onerror="this.style.display='none'" />
+              <span class="hero-num">${n}</span>
+            </button>
+          `;
+        } else {
+          cardsHtml += `
+            <div class="hero-card locked">
+              <img src="${n}.png?v=${CACHE_BUSTER}" alt="${n}" onerror="this.style.display='none'" />
+              <span class="hero-lock">🔒 ${neededStars}⭐</span>
+            </div>
+          `;
+        }
+      }
+      grid.innerHTML = cardsHtml;
+      overlay.classList.add('visible');
+    }
+
+    function tapCollectionHero(btnEl, num) {
+      btnEl.classList.remove('pop');
+      void btnEl.offsetWidth;
+      btnEl.style.animation = 'bounce 0.45s ease';
+      setTimeout(() => { btnEl.style.animation = ''; }, 460);
+      playTone(true);
+      speakNumber(num);
+      spawnConfetti('collectionCard', 14);
+    }
+
+    function closeCollectionModal() {
+      const overlay = document.getElementById('collectionOverlay');
+      if (overlay) overlay.classList.remove('visible');
+    }
 
     function clearAutoNext() {
       if (autoNextTimer) {
@@ -1435,6 +1732,11 @@
         return { seq, ans, opts: makeOptions(ans, 4) };
       }
 
+      if (type === 'rocket') {
+        const start = Math.min(10, M);
+        return { start, opts: makeOptions(start, 4) };
+      }
+
       // taller
       const a = randInt(1, M);
       let b = randInt(1, M);
@@ -1443,7 +1745,7 @@
       return { left: a, right: b, ans, opts: shuffle([a, b]) };
     }
 
-    const ALL_MODES = ['add', 'sub', 'mul', 'split', 'hide', 'taller'];
+    const ALL_MODES = ['add', 'sub', 'mul', 'split', 'hide', 'taller', 'rocket'];
     const histories = {};
     const pos = {};
     const solved = {};
@@ -1455,6 +1757,7 @@
         solved[m] = false;
       }
     }
+    loadProgress();
     resetDecks();
 
     function getCurrentTask(m = mode) {
@@ -1463,7 +1766,9 @@
 
     function setMaxNumber(newMax) {
       clearAutoNext();
+      wrongAttempts = 0;
       maxNumber = newMax;
+      saveProgress();
       document.querySelectorAll('.range-btn').forEach(btn => {
         btn.classList.toggle('active', Number(btn.dataset.max) === maxNumber);
       });
@@ -1563,6 +1868,7 @@
 
       gifts++;
       updateGiftBadge();
+      saveProgress();
     }
 
     function updateGiftBadge() {
@@ -1646,6 +1952,7 @@
       if (gifts > 0) {
         gifts--;
         updateGiftBadge();
+        saveProgress();
       }
     }
 
@@ -2143,8 +2450,10 @@
         `;
       }
 
+      const clickAttr = isStage ? `onclick="onStageFigureClick(this, ${num})"` : '';
+      const clickClass = isStage ? 'stage-clickable' : '';
       return `
-        <div class="nb-figure ${isPop ? 'pop' : ''}">
+        <div class="nb-figure ${clickClass} ${isPop ? 'pop' : ''}" ${clickAttr}>
           <img
             class="nb-img"
             src="${num}.png?v=${CACHE_BUSTER}"
@@ -2157,7 +2466,9 @@
 
     function setMode(newMode) {
       clearAutoNext();
+      wrongAttempts = 0;
       mode = newMode;
+      if (mode === 'rocket') { rocketMax = Math.min(10, maxNumber); rocketStep = rocketMax; rocketLaunched = false; }
       document.querySelectorAll('.mode-btn').forEach(btn => {
         btn.classList.toggle('active', btn.dataset.mode === mode);
       });
@@ -2166,6 +2477,8 @@
 
     function prevTask() {
       clearAutoNext();
+      wrongAttempts = 0;
+      if (mode === 'rocket') { rocketMax = Math.min(10, maxNumber); rocketStep = rocketMax; rocketLaunched = false; render(false, false); return; }
       if (pos[mode] > 0) {
         pos[mode]--;
         solved[mode] = false;
@@ -2175,6 +2488,8 @@
 
     function nextTask() {
       clearAutoNext();
+      wrongAttempts = 0;
+      if (mode === 'rocket') { rocketMax = Math.min(10, maxNumber); rocketStep = rocketMax; rocketLaunched = false; render(false, false); return; }
       if (pos[mode] < histories[mode].length - 1) {
         pos[mode]++;
       } else {
@@ -2189,7 +2504,56 @@
       render(false, false);
     }
 
+    function getCorrectAnswerForCurrentTask() {
+      if (mode === 'rocket') return rocketStep;
+      const task = getCurrentTask();
+      if (mode === 'split') return task.missing;
+      return task.ans;
+    }
+
     function handleOptionClick(chosen, btnEl) {
+      if (mode === 'rocket') {
+        if (rocketLaunched) return;
+        if (chosen === rocketStep) {
+          wrongAttempts = 0;
+          btnEl.classList.add('correct');
+          speakNumber(chosen);
+          playTone(true);
+          rocketStep--;
+          if (rocketStep <= 0) {
+            rocketLaunched = true;
+            stars++;
+            saveProgress();
+            document.getElementById('starCount').textContent = stars;
+            renderStageRocket(true);
+            spawnConfetti('stage', 32);
+            playFanfare();
+            clearAutoNext();
+            if (stars > 0 && stars % 10 === 0) {
+              showMilestone(stars);
+            } else {
+              playVoice('correct');
+            }
+            autoNextTimer = setTimeout(() => {
+              nextTask();
+            }, 2200);
+          } else {
+            render(false, false);
+          }
+        } else {
+          wrongAttempts++;
+          btnEl.classList.add('wrong');
+          playTone(false);
+          playVoice('wrong');
+          setTimeout(() => btnEl.classList.remove('wrong'), 450);
+          if (wrongAttempts >= 2) {
+            const correctBtn = document.querySelector(`#optionsGrid .option-card[data-num="${rocketStep}"]`);
+            if (correctBtn) correctBtn.classList.add('hint-glow');
+          }
+        }
+        return;
+      }
+
       const task = getCurrentTask();
       let isCorrect = false;
       let earnedNewStar = false;
@@ -2212,9 +2576,11 @@
         if (isCorrect) renderStageTaller(true);
       }
 
+      if (earnedNewStar) saveProgress();
       document.getElementById('starCount').textContent = stars;
 
       if (isCorrect) {
+        wrongAttempts = 0;
         btnEl.classList.add('correct');
         playTone(true);
         spawnConfetti('stage', 24);
@@ -2231,10 +2597,16 @@
           }, 1600);
         }
       } else {
+        wrongAttempts++;
         btnEl.classList.add('wrong');
         playTone(false);
         playVoice('wrong');
         setTimeout(() => btnEl.classList.remove('wrong'), 450);
+        if (wrongAttempts >= 2) {
+          const correctAns = getCorrectAnswerForCurrentTask();
+          const correctBtn = document.querySelector(`#optionsGrid .option-card[data-num="${correctAns}"]`);
+          if (correctBtn) correctBtn.classList.add('hint-glow');
+        }
       }
     }
 
@@ -2303,6 +2675,28 @@
       stage.innerHTML = `<div class="equation-row">${itemsHtml}</div>`;
     }
 
+    function renderStageRocket(blasting = false) {
+      const stage = document.getElementById('stage');
+      let dotsHtml = '';
+      for (let n = rocketMax; n >= 1; n--) {
+        let cls = 'rocket-dot';
+        if (n > rocketStep) cls += ' done';
+        else if (n === rocketStep && !blasting) cls += ' current';
+        dotsHtml += `<span class="${cls}"></span>`;
+      }
+      const badgeText = blasting ? 'СТАРТ! 🔥' : `Знайди: ${rocketStep}`;
+      const shipClass = blasting ? 'rocket-ship blastoff' : 'rocket-ship shake';
+      stage.innerHTML = `
+        <div class="rocket-stage-wrap">
+          <div class="${shipClass}">🚀</div>
+          <div class="rocket-info">
+            <div class="rocket-count-badge">${badgeText}</div>
+            <div class="rocket-dots">${dotsHtml}</div>
+          </div>
+        </div>
+      `;
+    }
+
     function renderStageTaller(showAnswer = false) {
       const task = getCurrentTask('taller');
       const stage = document.getElementById('stage');
@@ -2334,7 +2728,7 @@
         const singleCardH = Math.max(100, Math.floor((gridH - 8) / 2));
 
         optionsGrid.innerHTML = task.opts.map(num => `
-          <button class="option-card ${solved.add && num === task.ans ? 'correct' : ''}" onclick="handleOptionClick(${num}, this)">
+          <button class="option-card ${solved.add && num === task.ans ? 'correct' : ''}" data-num="${num}" onclick="handleOptionClick(${num}, this)">
             ${renderCharacter(num, singleCardH, task.opts, false, false)}
           </button>
         `).join('');
@@ -2349,7 +2743,7 @@
         const singleCardH = Math.max(100, Math.floor((gridH - 8) / 2));
 
         optionsGrid.innerHTML = task.opts.map(num => `
-          <button class="option-card ${solved.sub && num === task.ans ? 'correct' : ''}" onclick="handleOptionClick(${num}, this)">
+          <button class="option-card ${solved.sub && num === task.ans ? 'correct' : ''}" data-num="${num}" onclick="handleOptionClick(${num}, this)">
             ${renderCharacter(num, singleCardH, task.opts, false, false)}
           </button>
         `).join('');
@@ -2364,7 +2758,7 @@
         const singleCardH = Math.max(100, Math.floor((gridH - 8) / 2));
 
         optionsGrid.innerHTML = task.opts.map(num => `
-          <button class="option-card ${solved.mul && num === task.ans ? 'correct' : ''}" onclick="handleOptionClick(${num}, this)">
+          <button class="option-card ${solved.mul && num === task.ans ? 'correct' : ''}" data-num="${num}" onclick="handleOptionClick(${num}, this)">
             ${renderCharacter(num, singleCardH, task.opts, false, false)}
           </button>
         `).join('');
@@ -2379,7 +2773,7 @@
         const singleCardH = Math.max(100, Math.floor((gridH - 8) / 2));
 
         optionsGrid.innerHTML = task.opts.map(num => `
-          <button class="option-card ${solved.split && num === task.missing ? 'correct' : ''}" onclick="handleOptionClick(${num}, this)">
+          <button class="option-card ${solved.split && num === task.missing ? 'correct' : ''}" data-num="${num}" onclick="handleOptionClick(${num}, this)">
             ${renderCharacter(num, singleCardH, task.opts, false, false)}
           </button>
         `).join('');
@@ -2394,7 +2788,7 @@
         const singleCardH = Math.max(100, Math.floor((gridH - 8) / 2));
 
         optionsGrid.innerHTML = task.opts.map(num => `
-          <button class="option-card ${solved.hide && num === task.ans ? 'correct' : ''}" onclick="handleOptionClick(${num}, this)">
+          <button class="option-card ${solved.hide && num === task.ans ? 'correct' : ''}" data-num="${num}" onclick="handleOptionClick(${num}, this)">
             ${renderCharacter(num, singleCardH, task.opts, false, false)}
           </button>
         `).join('');
@@ -2409,17 +2803,63 @@
         const singleCardH = Math.max(120, gridH - 8);
 
         optionsGrid.innerHTML = task.opts.map(num => `
-          <button class="option-card ${solved.taller && num === task.ans ? 'correct' : ''}" onclick="handleOptionClick(${num}, this)">
+          <button class="option-card ${solved.taller && num === task.ans ? 'correct' : ''}" data-num="${num}" onclick="handleOptionClick(${num}, this)">
             ${renderCharacter(num, singleCardH, task.opts, false, false)}
           </button>
         `).join('');
 
         if (shouldSpeakModeExplanation || isModeChange) playVoice('mode_taller');
+      } else if (mode === 'rocket') {
+        optionsGrid.classList.remove('two-col');
+        promptText.textContent = rocketLaunched
+          ? '🚀 Полетіли в космос! Ура!'
+          : `🚀 Зворотний відлік: натисни цифру ${rocketStep}!`;
+        renderStageRocket(rocketLaunched);
+
+        const gridH = optionsGrid.clientHeight || 300;
+        const singleCardH = Math.max(100, Math.floor((gridH - 8) / 2));
+
+        const opts = makeOptions(Math.max(1, rocketStep), 4);
+        optionsGrid.innerHTML = opts.map(num => `
+          <button class="option-card" data-num="${num}" onclick="handleOptionClick(${num}, this)">
+            ${renderCharacter(num, singleCardH, opts, false, false)}
+          </button>
+        `).join('');
+
+        if (shouldSpeakModeExplanation || isModeChange) speakNumber(rocketStep);
       }
     }
 
     window.addEventListener('resize', () => { render(false, false); resizeFireworkCanvas(); });
     window.addEventListener('load', () => {
+      // Відновлюємо збережений прогрес у UI
+      document.getElementById('starCount').textContent = stars;
+      updateGiftBadge();
+      document.querySelectorAll('.range-btn').forEach(btn => {
+        btn.classList.toggle('active', Number(btn.dataset.max) === maxNumber);
+      });
+
+      // Довге натискання (2 сек) на зірочку — скидання прогресу для батьків
+      const starsBadge = document.getElementById('starsBadge');
+      if (starsBadge) {
+        let resetHoldTimer = null;
+        const startHold = () => {
+          resetHoldTimer = setTimeout(() => {
+            resetProgressWithConfirm();
+          }, 2000);
+        };
+        const cancelHold = () => {
+          if (resetHoldTimer) {
+            clearTimeout(resetHoldTimer);
+            resetHoldTimer = null;
+          }
+        };
+        starsBadge.addEventListener('pointerdown', startHold);
+        starsBadge.addEventListener('pointerup', cancelHold);
+        starsBadge.addEventListener('pointerleave', cancelHold);
+        starsBadge.addEventListener('pointercancel', cancelHold);
+      }
+
       if ('serviceWorker' in navigator) {
         navigator.serviceWorker.register('./sw.js').catch(() => {});
       }
