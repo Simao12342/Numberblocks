@@ -11,7 +11,7 @@
   <link rel="manifest" href="manifest.json" />
   <link rel="icon" type="image/png" href="1.png" />
   <link rel="apple-touch-icon" href="1.png" />
-  <title>Numberblocks: Математика 1–10</title>
+  <title>Numberblocks: Математика 1–100</title>
   <style>
     * {
       box-sizing: border-box;
@@ -38,7 +38,7 @@
       height: 100dvh;
       display: flex;
       flex-direction: column;
-      padding: max(8px, env(safe-area-inset-top)) 12px max(10px, env(safe-area-inset-bottom));
+      padding: max(6px, env(safe-area-inset-top)) 10px max(8px, env(safe-area-inset-bottom));
       gap: 6px;
     }
 
@@ -173,39 +173,57 @@
       display: none;
     }
 
-    /* Верхній рядок керування */
+    /* Верхній рядок керування + вибір діапазону */
     .top-bar {
       display: flex;
       align-items: center;
       justify-content: space-between;
       background: rgba(255, 255, 255, 0.96);
       border-radius: 16px;
-      padding: 5px 10px;
+      padding: 5px 8px;
       box-shadow: 0 3px 10px rgba(0, 0, 0, 0.08);
       flex-shrink: 0;
-      gap: 8px;
+      gap: 6px;
     }
 
-    .top-title {
-      font-size: 14px;
-      font-weight: 900;
-      color: #0F172A;
+    .range-switch {
+      display: flex;
+      gap: 4px;
+      align-items: center;
+    }
+
+    .range-btn {
+      border: 2px solid #CBD5E1;
+      background: #F8FAFC;
+      border-radius: 10px;
+      padding: 4px 7px;
+      font-size: 11.5px;
+      font-weight: 800;
+      color: #334155;
+      cursor: pointer;
       white-space: nowrap;
+    }
+
+    .range-btn.active {
+      background: #0284C7;
+      border-color: #0369A1;
+      color: #FFFFFF;
+      box-shadow: 0 2px 0 #075985;
     }
 
     .right-controls {
       display: flex;
       align-items: center;
-      gap: 6px;
+      gap: 5px;
       flex-shrink: 0;
     }
 
     .icon-circle-btn {
-      width: 34px;
-      height: 34px;
+      width: 32px;
+      height: 32px;
       border-radius: 50%;
       border: none;
-      font-size: 15px;
+      font-size: 14px;
       cursor: pointer;
       display: flex;
       align-items: center;
@@ -215,45 +233,45 @@
 
     .home-btn {
       background: #E0F2FE;
-      box-shadow: 0 3px 0 #7DD3FC;
+      box-shadow: 0 2px 0 #7DD3FC;
     }
 
     .sound-btn {
       background: #FACC15;
-      box-shadow: 0 3px 0 #CA8A04;
+      box-shadow: 0 2px 0 #CA8A04;
     }
 
     .stars-badge {
       background: #FEF9C3;
       border: 2px solid #FACC15;
-      border-radius: 12px;
-      padding: 4px 10px;
+      border-radius: 11px;
+      padding: 3px 8px;
       font-weight: 800;
-      font-size: 14px;
+      font-size: 13.5px;
       color: #854D0E;
       display: flex;
       align-items: center;
-      gap: 4px;
+      gap: 3px;
       flex-shrink: 0;
     }
 
-    /* Окремий блок комірок для всіх 5 режимів */
+    /* Окремий блок комірок для всіх 6 режимів (3 + 3) */
     .modes-grid {
       display: grid;
-      grid-template-columns: repeat(6, 1fr);
+      grid-template-columns: repeat(3, 1fr);
       gap: 5px;
       background: rgba(255, 255, 255, 0.96);
       border-radius: 16px;
-      padding: 6px;
+      padding: 5px;
       box-shadow: 0 3px 10px rgba(0, 0, 0, 0.08);
       flex-shrink: 0;
     }
 
     .mode-btn {
       border: none;
-      border-radius: 11px;
-      padding: 7px 6px;
-      font-size: 12.5px;
+      border-radius: 10px;
+      padding: 7px 4px;
+      font-size: 12px;
       font-weight: 800;
       cursor: pointer;
       display: flex;
@@ -266,53 +284,47 @@
       transition: transform 0.12s, background 0.15s;
     }
 
-    .mode-btn:nth-child(1),
-    .mode-btn:nth-child(2),
-    .mode-btn:nth-child(3) {
-      grid-column: span 2;
-    }
-
-    .mode-btn:nth-child(4),
-    .mode-btn:nth-child(5) {
-      grid-column: span 3;
-    }
-
     .mode-btn.active {
       color: #FFFFFF;
     }
 
     .mode-btn[data-mode="add"].active {
       background: #EF4444;
-      box-shadow: 0 3px 0 #B91C1C;
+      box-shadow: 0 2px 0 #B91C1C;
+    }
+
+    .mode-btn[data-mode="sub"].active {
+      background: #EC4899;
+      box-shadow: 0 2px 0 #BE185D;
+    }
+
+    .mode-btn[data-mode="mul"].active {
+      background: #6366F1;
+      box-shadow: 0 2px 0 #4338CA;
     }
 
     .mode-btn[data-mode="split"].active {
       background: #8B5CF6;
-      box-shadow: 0 3px 0 #6D28D9;
+      box-shadow: 0 2px 0 #6D28D9;
     }
 
     .mode-btn[data-mode="hide"].active {
       background: #F59E0B;
-      box-shadow: 0 3px 0 #B45309;
+      box-shadow: 0 2px 0 #B45309;
     }
 
     .mode-btn[data-mode="taller"].active {
       background: #0EA5E9;
-      box-shadow: 0 3px 0 #0369A1;
-    }
-
-    .mode-btn[data-mode="match"].active {
-      background: #10B981;
-      box-shadow: 0 3px 0 #047857;
+      box-shadow: 0 2px 0 #0369A1;
     }
 
     /* Підказка завдання */
     .prompt-banner {
       background: #FFFFFF;
       border-radius: 14px;
-      padding: 6px 12px;
+      padding: 6px 10px;
       text-align: center;
-      font-size: 16px;
+      font-size: 15.5px;
       font-weight: 800;
       color: #1E293B;
       box-shadow: 0 2px 6px rgba(0, 0, 0, 0.06);
@@ -322,10 +334,10 @@
     /* Сцена завдання */
     .stage {
       flex: 0 0 38%;
-      min-height: 150px;
+      min-height: 148px;
       background: rgba(255, 255, 255, 0.97);
       border-radius: 24px;
-      padding: 10px 14px;
+      padding: 10px 12px;
       display: flex;
       flex-direction: column;
       align-items: center;
@@ -335,34 +347,6 @@
       overflow: hidden;
     }
 
-    .split-selector {
-      display: flex;
-      gap: 4px;
-      flex-wrap: wrap;
-      justify-content: center;
-      margin-bottom: 6px;
-      flex-shrink: 0;
-      width: 100%;
-    }
-
-    .num-pill {
-      border: 2px solid #CBD5E1;
-      background: #F8FAFC;
-      border-radius: 10px;
-      padding: 3px 8px;
-      font-size: 12.5px;
-      font-weight: 800;
-      color: #334155;
-      cursor: pointer;
-    }
-
-    .num-pill.active {
-      background: #8B5CF6;
-      border-color: #7C3AED;
-      color: #FFFFFF;
-      box-shadow: 0 2px 0 #5B21B6;
-    }
-
     .equation-row {
       width: 100%;
       flex: 1 1 auto;
@@ -370,7 +354,7 @@
       display: flex;
       align-items: center;
       justify-content: center;
-      gap: clamp(8px, 2.8vw, 22px);
+      gap: clamp(6px, 2.2vw, 18px);
     }
 
     .figure-slot {
@@ -379,16 +363,17 @@
       align-items: center;
       justify-content: center;
       flex-shrink: 0;
+      max-width: 24%;
     }
 
     .op-badge {
-      width: 40px;
-      height: 40px;
-      border-radius: 13px;
+      width: 36px;
+      height: 36px;
+      border-radius: 12px;
       display: flex;
       align-items: center;
       justify-content: center;
-      font-size: 24px;
+      font-size: 22px;
       font-weight: 900;
       color: #FFFFFF;
       flex-shrink: 0;
@@ -399,32 +384,42 @@
       box-shadow: 0 3px 0 #B45309;
     }
 
+    .op-minus {
+      background: #EC4899;
+      box-shadow: 0 3px 0 #BE185D;
+    }
+
+    .op-mul {
+      background: #6366F1;
+      box-shadow: 0 3px 0 #4338CA;
+    }
+
     .op-eq {
       background: #3B82F6;
       box-shadow: 0 3px 0 #1D4ED8;
     }
 
     .vs-badge {
-      padding: 6px 12px;
+      padding: 6px 10px;
       border-radius: 14px;
       background: #FEF3C7;
       border: 2px solid #F59E0B;
-      font-size: 16px;
+      font-size: 14px;
       font-weight: 900;
       color: #92400E;
       flex-shrink: 0;
     }
 
     .mystery-box {
-      width: 62px;
-      height: 76px;
+      width: 58px;
+      height: 72px;
       border: 3px dashed #94A3B8;
       border-radius: 16px;
       background: #F8FAFC;
       display: flex;
       align-items: center;
       justify-content: center;
-      font-size: 32px;
+      font-size: 30px;
       font-weight: 900;
       color: #64748B;
       flex-shrink: 0;
@@ -454,7 +449,7 @@
       display: flex;
       align-items: center;
       justify-content: center;
-      padding: 6px 12px;
+      padding: 6px 10px;
       cursor: pointer;
       box-shadow: 0 4px 0 #CBD5E1;
       transition: transform 0.15s, border-color 0.15s, background 0.15s;
@@ -521,6 +516,7 @@
       align-items: center;
       justify-content: center;
       flex-shrink: 0;
+      max-width: 100%;
     }
 
     .nb-figure.pop {
@@ -533,6 +529,22 @@
       object-fit: contain;
       display: block;
       filter: drop-shadow(0 3px 5px rgba(0, 0, 0, 0.14));
+    }
+
+    /* Запасна картка, якщо PNG для числа ще не завантажено */
+    .nb-fallback {
+      min-width: 54px;
+      padding: 6px 12px;
+      border-radius: 16px;
+      border: 3px solid rgba(15, 23, 42, 0.22);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      font-weight: 900;
+      color: #FFFFFF;
+      text-shadow: 0 2px 3px rgba(0, 0, 0, 0.28);
+      box-shadow: 0 4px 0 rgba(0, 0, 0, 0.16);
     }
 
     @keyframes bounce {
@@ -567,7 +579,7 @@
     <!-- Привітальний екран-запрошення -->
     <section id="welcomeScreen" class="welcome-screen">
       <div class="welcome-header">
-        <div class="welcome-badge">🎲 Весела математика для малюків</div>
+        <div class="welcome-badge">🎲 Весела математика 1–100</div>
         <h1 class="welcome-title">Привіт, Дем'янчик!</h1>
         <p class="welcome-subtitle">Не бажаєш зіграти зі мною в гру з твоїми улюбленими Numberblocks, як ти пропонував?</p>
       </div>
@@ -577,7 +589,7 @@
           <video
             id="welcomeVideo"
             class="welcome-video-frame"
-            src="welcome.mp4?v=20261214_1"
+            src="welcome.mp4?v=20261214_3"
             autoplay
             loop
             muted
@@ -594,7 +606,11 @@
     <!-- Основна гра -->
     <main id="gameContainer" class="game-container">
       <div class="top-bar">
-        <div class="top-title">🎲 Numberblocks</div>
+        <div class="range-switch" title="Діапазон чисел">
+          <button class="range-btn" data-max="10" onclick="setMaxNumber(10)">1–10</button>
+          <button class="range-btn" data-max="20" onclick="setMaxNumber(20)">1–20</button>
+          <button class="range-btn active" data-max="100" onclick="setMaxNumber(100)">1–100</button>
+        </div>
         <div class="right-controls">
           <button class="icon-circle-btn home-btn" onclick="openWelcome()" title="На екран запрошення">🏠</button>
           <button class="icon-circle-btn sound-btn" onclick="repeatSpeech()" title="Повторити озвучення">🔊</button>
@@ -604,10 +620,11 @@
 
       <div class="modes-grid">
         <button class="mode-btn active" data-mode="add" onclick="setMode('add')">➕ Склади</button>
+        <button class="mode-btn" data-mode="sub" onclick="setMode('sub')">➖ Відніми</button>
+        <button class="mode-btn" data-mode="mul" onclick="setMode('mul')">✖️ Помнож</button>
         <button class="mode-btn" data-mode="split" onclick="setMode('split')">🧩 Розклади</button>
-        <button class="mode-btn" data-mode="match" onclick="setMode('match')">👀 Знайди пару</button>
         <button class="mode-btn" data-mode="hide" onclick="setMode('hide')">🙈 Хто сховався?</button>
-        <button class="mode-btn" data-mode="taller" onclick="setMode('taller')">📏 Хто вищий?</button>
+        <button class="mode-btn" data-mode="taller" onclick="setMode('taller')">📏 Хто більший?</button>
       </div>
 
       <div id="promptText" class="prompt-banner">Скільки буде разом?</div>
@@ -624,31 +641,35 @@
   </div>
 
   <script>
-    const CACHE_BUSTER = '20261214_1';
+    const CACHE_BUSTER = '20261214_3';
 
-    const COLORS = {
-      1: '#E52521',
-      2: '#F7941D',
-      3: '#FACC15',
-      4: '#4CB848',
-      5: '#29ABE2',
-      6: '#7E3AF2',
-      7: ['#E52521','#F7941D','#FACC15','#4CB848','#29ABE2','#3B82F6','#8B5CF6'],
-      8: '#EC4899',
-      9: ['#64748B','#94A3B8','#CBD5E1'],
-      10: '#FFFFFF'
-    };
+    const FALLBACK_COLORS = [
+      '#E52521', '#F7941D', '#EAB308', '#4CB848', '#29ABE2',
+      '#7E3AF2', '#EC4899', '#0EA5E9', '#10B981', '#F97316'
+    ];
 
     const AUDIO_FILES = {
       welcome: 'welcome.mp3',
       mode_add: 'mode_add.mp3',
+      mode_sub: 'mode_sub.mp3',
+      mode_mul: 'mode_mul.mp3',
       mode_split: 'mode_split.mp3',
       mode_hide: 'mode_hide.mp3',
       mode_taller: 'mode_taller.mp3',
-      mode_match: 'mode_match.mp3',
       correct: 'correct.mp3',
       wrong: 'wrong.mp3'
     };
+
+    let maxNumber = 100;
+    let isWelcome = true;
+    let welcomeAutoTriggered = false;
+    let mode = 'add';
+    let stars = 0;
+    let lastAudioKey = 'welcome';
+    let currentPlayer = null;
+
+    // Кеш статусу зображень (1.png .. 100.png) без 100 запитів на старті
+    const brokenPhotos = {};
 
     function shuffle(arr) {
       const copy = arr.slice();
@@ -659,128 +680,120 @@
       return copy;
     }
 
+    function randInt(min, max) {
+      return Math.floor(Math.random() * (max - min + 1)) + min;
+    }
+
+    // Розумний підбір варіантів відповідей (поруч із правильною, щоб було цікаво думати)
     function makeOptions(answer, count = 4) {
-      const pool = [];
-      for (let n = 1; n <= 10; n++) {
-        if (n !== answer) pool.push(n);
+      const set = new Set([answer]);
+      const spread = maxNumber <= 10 ? 4 : (maxNumber <= 20 ? 6 : 12);
+
+      let attempts = 0;
+      while (set.size < count && attempts < 100) {
+        attempts++;
+        let candidate;
+        if (attempts < 40) {
+          candidate = answer + randInt(-spread, spread);
+        } else {
+          candidate = randInt(1, maxNumber);
+        }
+        if (candidate >= 1 && candidate <= maxNumber && candidate !== answer) {
+          set.add(candidate);
+        }
       }
-      const distractors = shuffle(pool).slice(0, count - 1);
-      return shuffle([answer, ...distractors]);
+      return shuffle(Array.from(set));
     }
 
-    // 1. Усі можливі варіанти додавання в межах 10 (45 завдань)
-    const ADD_TASKS_BASE = [];
-    for (let a = 1; a <= 9; a++) {
-      for (let b = 1; b <= 10 - a; b++) {
-        ADD_TASKS_BASE.push({ a, b, ans: a + b });
-      }
-    }
+    function generateTask(type) {
+      const M = maxNumber;
 
-    // 2. Усі можливі варіанти розкладання чисел 2–10 (45 завдань)
-    const SPLIT_TASKS_BASE = [];
-    for (let total = 2; total <= 10; total++) {
-      for (let given = 1; given < total; given++) {
-        SPLIT_TASKS_BASE.push({ total, given, missing: total - given });
+      if (type === 'add') {
+        const ans = randInt(2, M);
+        const a = randInt(1, ans - 1);
+        const b = ans - a;
+        return { a, b, ans, opts: makeOptions(ans, 4) };
       }
-    }
 
-    // 3. Багато варіантів «Хто сховався?» (послідовності +1 та парні/непарні — 34 завдання)
-    const HIDE_TASKS_BASE = [];
-    for (let start = 1; start <= 7; start++) {
-      for (let hidePos = 0; hidePos < 4; hidePos++) {
-        const seq = [start, start + 1, start + 2, start + 3];
+      if (type === 'sub') {
+        const a = randInt(2, M);
+        const b = randInt(1, a - 1);
+        const ans = a - b;
+        return { a, b, ans, opts: makeOptions(ans, 4) };
+      }
+
+      if (type === 'mul') {
+        const pairs = [];
+        const maxFactor = Math.min(10, M);
+        for (let a = 1; a <= maxFactor; a++) {
+          for (let b = 1; b <= M; b++) {
+            if (a * b <= M) {
+              if (M >= 20 && a === 1 && b === 1) continue;
+              pairs.push({ a, b, ans: a * b });
+            }
+          }
+        }
+        const pick = pairs[Math.floor(Math.random() * pairs.length)];
+        return { ...pick, opts: makeOptions(pick.ans, 4) };
+      }
+
+      if (type === 'split') {
+        const total = randInt(2, M);
+        const given = randInt(1, total - 1);
+        const missing = total - given;
+        return { total, given, missing, opts: makeOptions(missing, 4) };
+      }
+
+      if (type === 'hide') {
+        const stepChoices = M >= 40 ? [1, 1, 2, 5, 10] : (M >= 20 ? [1, 1, 2, 5] : [1, 1, 2]);
+        const step = stepChoices[Math.floor(Math.random() * stepChoices.length)];
+        const maxStart = Math.max(1, M - step * 3);
+        let start = randInt(1, maxStart);
+        if (step === 10 && M >= 40) {
+          start = randInt(1, Math.floor((M - 30) / 10)) * 10;
+        } else if (step === 5 && M >= 20) {
+          start = randInt(1, Math.floor((M - 15) / 5)) * 5;
+        }
+        const seq = [start, start + step, start + step * 2, start + step * 3];
+        const hidePos = randInt(0, 3);
         const ans = seq[hidePos];
         seq[hidePos] = null;
-        HIDE_TASKS_BASE.push({ seq, ans });
+        return { seq, ans, opts: makeOptions(ans, 4) };
+      }
+
+      // taller
+      const a = randInt(1, M);
+      let b = randInt(1, M);
+      while (b === a) b = randInt(1, M);
+      const ans = Math.max(a, b);
+      return { left: a, right: b, ans, opts: shuffle([a, b]) };
+    }
+
+    const ALL_MODES = ['add', 'sub', 'mul', 'split', 'hide', 'taller'];
+    const histories = {};
+    const pos = {};
+    const solved = {};
+
+    function resetDecks() {
+      for (const m of ALL_MODES) {
+        histories[m] = [generateTask(m)];
+        pos[m] = 0;
+        solved[m] = false;
       }
     }
-    const STEP2_SEQS = [
-      [2, 4, 6, 8],
-      [4, 6, 8, 10],
-      [1, 3, 5, 7],
-      [3, 5, 7, 9]
-    ];
-    for (const base of STEP2_SEQS) {
-      for (let hidePos = 1; hidePos < 3; hidePos++) {
-        const seq = base.slice();
-        const ans = seq[hidePos];
-        seq[hidePos] = null;
-        HIDE_TASKS_BASE.push({ seq, ans });
-      }
-    }
-
-    // 4. Багато варіантів «Хто вищий?» (усі пари різних чисел 1–10 — 45 завдань)
-    const TALLER_TASKS_BASE = [];
-    for (let i = 1; i <= 10; i++) {
-      for (let j = i + 1; j <= 10; j++) {
-        const swap = Math.random() < 0.5;
-        TALLER_TASKS_BASE.push({
-          left: swap ? j : i,
-          right: swap ? i : j,
-          ans: j
-        });
-      }
-    }
-
-    // 5. «Знайди пару» — кілька проходів по всіх цифрах 1–10 (30 завдань із різними варіантами)
-    const MATCH_TASKS_BASE = [];
-    for (let round = 0; round < 3; round++) {
-      for (let target = 1; target <= 10; target++) {
-        MATCH_TASKS_BASE.push({ target });
-      }
-    }
-
-    function buildDeck(baseList, type) {
-      return shuffle(baseList).map(item => {
-        if (type === 'add') {
-          return { ...item, opts: makeOptions(item.ans, 4) };
-        }
-        if (type === 'split') {
-          return { ...item, opts: makeOptions(item.missing, 4) };
-        }
-        if (type === 'hide') {
-          return { seq: item.seq.slice(), ans: item.ans, opts: makeOptions(item.ans, 4) };
-        }
-        if (type === 'taller') {
-          const swapStage = Math.random() < 0.5;
-          const left = swapStage ? item.right : item.left;
-          const right = swapStage ? item.left : item.right;
-          return { left, right, ans: item.ans, opts: shuffle([left, right]) };
-        }
-        return { ...item, opts: makeOptions(item.target, 4) };
-      });
-    }
-
-    let decks = {
-      add: buildDeck(ADD_TASKS_BASE, 'add'),
-      split: buildDeck(SPLIT_TASKS_BASE, 'split'),
-      hide: buildDeck(HIDE_TASKS_BASE, 'hide'),
-      taller: buildDeck(TALLER_TASKS_BASE, 'taller'),
-      match: buildDeck(MATCH_TASKS_BASE, 'match')
-    };
-
-    let indices = { add: 0, split: 0, hide: 0, taller: 0, match: 0 };
-    let solved = { add: false, split: false, hide: false, taller: false, match: false };
-
-    let isWelcome = true;
-    let welcomeAutoTriggered = false;
-    let mode = 'add';
-    let stars = 0;
-    let lastAudioKey = 'welcome';
-    let currentPlayer = null;
-
-    const availablePhotos = {};
-    for (let i = 1; i <= 10; i++) {
-      const testImg = new Image();
-      testImg.onload = () => {
-        availablePhotos[i] = `${i}.png`;
-        if (!isWelcome) render(false, false);
-      };
-      testImg.src = `${i}.png?v=${CACHE_BUSTER}`;
-    }
+    resetDecks();
 
     function getCurrentTask(m = mode) {
-      return decks[m][indices[m]];
+      return histories[m][pos[m]];
+    }
+
+    function setMaxNumber(newMax) {
+      maxNumber = newMax;
+      document.querySelectorAll('.range-btn').forEach(btn => {
+        btn.classList.toggle('active', Number(btn.dataset.max) === maxNumber);
+      });
+      resetDecks();
+      render(false, false);
     }
 
     function playVoice(key) {
@@ -872,57 +885,56 @@
       }
     }
 
-    function renderCharacter(num, containerH, optsList, isStage = true, isPop = false) {
+    function handleImgError(imgEl, num, heightPx) {
+      brokenPhotos[num] = true;
+      const bg = FALLBACK_COLORS[(num - 1) % FALLBACK_COLORS.length];
+      const fontSize = Math.max(22, Math.min(44, Math.round(heightPx * 0.42)));
+      const fallback = document.createElement('div');
+      fallback.className = 'nb-fallback';
+      fallback.style.background = bg;
+      fallback.style.minHeight = `${Math.max(54, Math.min(heightPx, 110))}px`;
+      fallback.style.fontSize = `${fontSize}px`;
+      fallback.textContent = num;
+      imgEl.replaceWith(fallback);
+    }
+
+    function renderCharacter(num, containerH, refNums, isStage = true, isPop = false) {
+      const maxH = isStage ? Math.max(95, containerH - 12) : Math.max(76, containerH - 12);
+      const minH = Math.round(maxH * 0.52);
+
+      const validRefs = (refNums || [num]).filter(v => typeof v === 'number');
+      const maxRef = Math.max(...validRefs, num, 1);
+      const minRef = Math.min(...validRefs, num);
+
       let targetHeight;
-      if (isStage) {
-        const maxH = Math.max(115, containerH - 10);
-        const unitStep = Math.max(10, Math.floor((maxH - 34) / 9));
-        targetHeight = Math.min(maxH, 34 + num * unitStep);
+      if (maxRef === minRef) {
+        targetHeight = Math.round(maxH * 0.85);
       } else {
-        const maxOpt = Math.max(...optsList);
-        const maxCardH = Math.max(80, containerH - 10);
-        const minCardH = Math.round(maxCardH * 0.48);
-        if (maxOpt === 1) {
-          targetHeight = maxCardH;
-        } else {
-          const ratio = (num - 1) / (maxOpt - 1);
-          targetHeight = Math.round(minCardH + ratio * (maxCardH - minCardH));
-        }
+        const ratio = (num - minRef) / (maxRef - minRef);
+        targetHeight = Math.round(minH + ratio * (maxH - minH));
       }
 
-      if (availablePhotos[num]) {
+      if (brokenPhotos[num]) {
+        const bg = FALLBACK_COLORS[(num - 1) % FALLBACK_COLORS.length];
+        const fontSize = Math.max(22, Math.min(44, Math.round(targetHeight * 0.42)));
         return `
           <div class="nb-figure ${isPop ? 'pop' : ''}">
-            <img class="nb-img" src="${availablePhotos[num]}" alt="${num}" style="height: ${targetHeight}px;" />
+            <div class="nb-fallback" style="background: ${bg}; min-height: ${Math.max(54, Math.min(targetHeight, 110))}px; font-size: ${fontSize}px;">
+              ${num}
+            </div>
           </div>
-        `;
-      }
-
-      const blockSize = Math.max(9, Math.floor((targetHeight - 16) / num));
-      const w = blockSize + 8;
-      const totalH = num * blockSize + 16;
-      let blocksSvg = '';
-
-      for (let i = 0; i < num; i++) {
-        const y = totalH - (i + 1) * blockSize;
-        let fill = COLORS[num];
-        if (num === 7) fill = COLORS[7][i % 7];
-        if (num === 9) fill = COLORS[9][Math.floor(i / 3)];
-        const stroke = num === 10 ? '#EF4444' : 'rgba(0,0,0,0.28)';
-
-        blocksSvg += `
-          <rect x="4" y="${y}" width="${blockSize}" height="${blockSize}" rx="3" fill="${fill}" stroke="${stroke}" stroke-width="1.5"/>
-          <circle cx="${4 + blockSize / 2}" cy="${y + blockSize / 2}" r="${blockSize * 0.22}" fill="rgba(0,0,0,0.12)"/>
         `;
       }
 
       return `
         <div class="nb-figure ${isPop ? 'pop' : ''}">
-          <svg width="${w}" height="${totalH}" viewBox="0 0 ${w} ${totalH}">
-            <circle cx="${w / 2}" cy="8" r="7.5" fill="#FFFFFF" stroke="#1E293B" stroke-width="1.5"/>
-            <text x="${w / 2}" y="11" text-anchor="middle" font-size="9" font-weight="900" fill="#0F172A">${num}</text>
-            ${blocksSvg}
-          </svg>
+          <img
+            class="nb-img"
+            src="${num}.png?v=${CACHE_BUSTER}"
+            alt="${num}"
+            style="height: ${targetHeight}px;"
+            onerror="handleImgError(this, ${num}, ${targetHeight})"
+          />
         </div>
       `;
     }
@@ -936,52 +948,36 @@
     }
 
     function prevTask() {
-      const len = decks[mode].length;
-      indices[mode] = (indices[mode] - 1 + len) % len;
-      solved[mode] = false;
-      render(false, false);
+      if (pos[mode] > 0) {
+        pos[mode]--;
+        solved[mode] = false;
+        render(false, false);
+      }
     }
 
     function nextTask() {
-      indices[mode]++;
-      if (indices[mode] >= decks[mode].length) {
-        const baseMap = {
-          add: ADD_TASKS_BASE,
-          split: SPLIT_TASKS_BASE,
-          hide: HIDE_TASKS_BASE,
-          taller: TALLER_TASKS_BASE,
-          match: MATCH_TASKS_BASE
-        };
-        decks[mode] = buildDeck(baseMap[mode], mode);
-        indices[mode] = 0;
+      if (pos[mode] < histories[mode].length - 1) {
+        pos[mode]++;
+      } else {
+        histories[mode].push(generateTask(mode));
+        if (histories[mode].length > 60) {
+          histories[mode].shift();
+        } else {
+          pos[mode]++;
+        }
       }
       solved[mode] = false;
       render(false, false);
-    }
-
-    function selectSplitNumber(n) {
-      const matchingIndices = [];
-      decks.split.forEach((t, idx) => {
-        if (t.total === n) matchingIndices.push(idx);
-      });
-      if (matchingIndices.length > 0) {
-        const others = matchingIndices.filter(idx => idx !== indices.split);
-        const pickPool = others.length > 0 ? others : matchingIndices;
-        indices.split = pickPool[Math.floor(Math.random() * pickPool.length)];
-        decks.split[indices.split].opts = makeOptions(decks.split[indices.split].missing, 4);
-        solved.split = false;
-        render(false, false);
-      }
     }
 
     function handleOptionClick(chosen, btnEl) {
       const task = getCurrentTask();
       let isCorrect = false;
 
-      if (mode === 'add') {
+      if (mode === 'add' || mode === 'sub' || mode === 'mul') {
         isCorrect = chosen === task.ans;
-        if (isCorrect && !solved.add) { solved.add = true; stars++; }
-        if (isCorrect) renderStageAdd(true);
+        if (isCorrect && !solved[mode]) { solved[mode] = true; stars++; }
+        if (isCorrect) renderStageMath(mode, true);
       } else if (mode === 'split') {
         isCorrect = chosen === task.missing;
         if (isCorrect && !solved.split) { solved.split = true; stars++; }
@@ -994,10 +990,6 @@
         isCorrect = chosen === task.ans;
         if (isCorrect && !solved.taller) { solved.taller = true; stars++; }
         if (isCorrect) renderStageTaller(true);
-      } else if (mode === 'match') {
-        isCorrect = chosen === task.target;
-        if (isCorrect && !solved.match) { solved.match = true; stars++; }
-        if (isCorrect) renderStageMatch(true);
       }
 
       document.getElementById('starCount').textContent = stars;
@@ -1015,20 +1007,26 @@
       }
     }
 
-    function renderStageAdd(showAnswer = false) {
-      const task = getCurrentTask('add');
+    function renderStageMath(opMode, showAnswer = false) {
+      const task = getCurrentTask(opMode);
       const stage = document.getElementById('stage');
-      const stageH = stage.clientHeight || 200;
+      const stageH = stage.clientHeight || 190;
+      const refs = [task.a, task.b, task.ans];
+
+      let opClass = 'op-plus';
+      let opSymbol = '+';
+      if (opMode === 'sub') { opClass = 'op-minus'; opSymbol = '−'; }
+      if (opMode === 'mul') { opClass = 'op-mul'; opSymbol = '×'; }
 
       const rightPart = showAnswer
-        ? `<div class="figure-slot">${renderCharacter(task.ans, stageH, task.opts, true, true)}</div>`
+        ? `<div class="figure-slot">${renderCharacter(task.ans, stageH, refs, true, true)}</div>`
         : `<div class="mystery-box">?</div>`;
 
       stage.innerHTML = `
         <div class="equation-row">
-          <div class="figure-slot">${renderCharacter(task.a, stageH, task.opts, true, false)}</div>
-          <div class="op-badge op-plus">+</div>
-          <div class="figure-slot">${renderCharacter(task.b, stageH, task.opts, true, false)}</div>
+          <div class="figure-slot">${renderCharacter(task.a, stageH, refs, true, false)}</div>
+          <div class="op-badge ${opClass}">${opSymbol}</div>
+          <div class="figure-slot">${renderCharacter(task.b, stageH, refs, true, false)}</div>
           <div class="op-badge op-eq">=</div>
           ${rightPart}
         </div>
@@ -1038,44 +1036,37 @@
     function renderStageSplit(showAnswer = false) {
       const task = getCurrentTask('split');
       const stage = document.getElementById('stage');
-
-      const pills = [2,3,4,5,6,7,8,9,10].map(n =>
-        `<button class="num-pill ${n === task.total ? 'active' : ''}" onclick="selectSplitNumber(${n})">${n}</button>`
-      ).join('');
-
-      stage.innerHTML = `
-        <div class="split-selector">${pills}</div>
-        <div id="splitRow" class="equation-row"></div>
-      `;
-
-      const row = document.getElementById('splitRow');
-      const rowH = row.clientHeight || 140;
+      const stageH = stage.clientHeight || 190;
+      const refs = [task.total, task.given, task.missing];
 
       const missingSlot = showAnswer
-        ? `<div class="figure-slot">${renderCharacter(task.missing, rowH, task.opts, true, true)}</div>`
+        ? `<div class="figure-slot">${renderCharacter(task.missing, stageH, refs, true, true)}</div>`
         : `<div class="mystery-box">?</div>`;
 
-      row.innerHTML = `
-        <div class="figure-slot">${renderCharacter(task.total, rowH, task.opts, true, false)}</div>
-        <div class="op-badge op-eq">=</div>
-        <div class="figure-slot">${renderCharacter(task.given, rowH, task.opts, true, false)}</div>
-        <div class="op-badge op-plus">+</div>
-        ${missingSlot}
+      stage.innerHTML = `
+        <div class="equation-row">
+          <div class="figure-slot">${renderCharacter(task.total, stageH, refs, true, false)}</div>
+          <div class="op-badge op-eq">=</div>
+          <div class="figure-slot">${renderCharacter(task.given, stageH, refs, true, false)}</div>
+          <div class="op-badge op-plus">+</div>
+          ${missingSlot}
+        </div>
       `;
     }
 
     function renderStageHide(showAnswer = false) {
       const task = getCurrentTask('hide');
       const stage = document.getElementById('stage');
-      const stageH = stage.clientHeight || 200;
+      const stageH = stage.clientHeight || 190;
+      const refs = task.seq.map(v => v === null ? task.ans : v);
 
       const itemsHtml = task.seq.map(val => {
         if (val === null) {
           return showAnswer
-            ? `<div class="figure-slot">${renderCharacter(task.ans, stageH, task.opts, true, true)}</div>`
+            ? `<div class="figure-slot">${renderCharacter(task.ans, stageH, refs, true, true)}</div>`
             : `<div class="mystery-box">?</div>`;
         }
-        return `<div class="figure-slot">${renderCharacter(val, stageH, task.opts, true, false)}</div>`;
+        return `<div class="figure-slot">${renderCharacter(val, stageH, refs, true, false)}</div>`;
       }).join('');
 
       stage.innerHTML = `<div class="equation-row">${itemsHtml}</div>`;
@@ -1084,25 +1075,14 @@
     function renderStageTaller(showAnswer = false) {
       const task = getCurrentTask('taller');
       const stage = document.getElementById('stage');
-      const stageH = stage.clientHeight || 200;
+      const stageH = stage.clientHeight || 190;
+      const refs = [task.left, task.right];
 
       stage.innerHTML = `
         <div class="equation-row">
-          <div class="figure-slot">${renderCharacter(task.left, stageH, task.opts, true, showAnswer && task.ans === task.left)}</div>
-          <div class="vs-badge">ХТО ВИЩИЙ?</div>
-          <div class="figure-slot">${renderCharacter(task.right, stageH, task.opts, true, showAnswer && task.ans === task.right)}</div>
-        </div>
-      `;
-    }
-
-    function renderStageMatch(showAnswer = false) {
-      const task = getCurrentTask('match');
-      const stage = document.getElementById('stage');
-      const stageH = stage.clientHeight || 200;
-
-      stage.innerHTML = `
-        <div class="equation-row">
-          <div class="figure-slot">${renderCharacter(task.target, stageH, task.opts, true, showAnswer)}</div>
+          <div class="figure-slot">${renderCharacter(task.left, stageH, refs, true, showAnswer && task.ans === task.left)}</div>
+          <div class="vs-badge">ХТО БІЛЬШИЙ?</div>
+          <div class="figure-slot">${renderCharacter(task.right, stageH, refs, true, showAnswer && task.ans === task.right)}</div>
         </div>
       `;
     }
@@ -1117,10 +1097,10 @@
       if (mode === 'add') {
         optionsGrid.classList.remove('two-col');
         promptText.textContent = `${task.a} + ${task.b} = ? Скільки буде разом?`;
-        renderStageAdd(solved.add);
+        renderStageMath('add', solved.add);
 
-        const gridH = optionsGrid.clientHeight || 240;
-        const singleCardH = Math.max(80, Math.floor((gridH - 10) / 2));
+        const gridH = optionsGrid.clientHeight || 230;
+        const singleCardH = Math.max(76, Math.floor((gridH - 10) / 2));
 
         optionsGrid.innerHTML = task.opts.map(num => `
           <button class="option-card ${solved.add && num === task.ans ? 'correct' : ''}" onclick="handleOptionClick(${num}, this)">
@@ -1129,13 +1109,43 @@
         `).join('');
 
         if (shouldSpeakModeExplanation || isModeChange) playVoice('mode_add');
+      } else if (mode === 'sub') {
+        optionsGrid.classList.remove('two-col');
+        promptText.textContent = `${task.a} − ${task.b} = ? Скільки залишиться?`;
+        renderStageMath('sub', solved.sub);
+
+        const gridH = optionsGrid.clientHeight || 230;
+        const singleCardH = Math.max(76, Math.floor((gridH - 10) / 2));
+
+        optionsGrid.innerHTML = task.opts.map(num => `
+          <button class="option-card ${solved.sub && num === task.ans ? 'correct' : ''}" onclick="handleOptionClick(${num}, this)">
+            ${renderCharacter(num, singleCardH, task.opts, false, false)}
+          </button>
+        `).join('');
+
+        if (shouldSpeakModeExplanation || isModeChange) playVoice('mode_sub');
+      } else if (mode === 'mul') {
+        optionsGrid.classList.remove('two-col');
+        promptText.textContent = `${task.a} × ${task.b} = ? Помнож числа!`;
+        renderStageMath('mul', solved.mul);
+
+        const gridH = optionsGrid.clientHeight || 230;
+        const singleCardH = Math.max(76, Math.floor((gridH - 10) / 2));
+
+        optionsGrid.innerHTML = task.opts.map(num => `
+          <button class="option-card ${solved.mul && num === task.ans ? 'correct' : ''}" onclick="handleOptionClick(${num}, this)">
+            ${renderCharacter(num, singleCardH, task.opts, false, false)}
+          </button>
+        `).join('');
+
+        if (shouldSpeakModeExplanation || isModeChange) playVoice('mode_mul');
       } else if (mode === 'split') {
         optionsGrid.classList.remove('two-col');
         promptText.textContent = `Знайди пару: ${task.total} = ${task.given} + ?`;
         renderStageSplit(solved.split);
 
-        const gridH = optionsGrid.clientHeight || 240;
-        const singleCardH = Math.max(80, Math.floor((gridH - 10) / 2));
+        const gridH = optionsGrid.clientHeight || 230;
+        const singleCardH = Math.max(76, Math.floor((gridH - 10) / 2));
 
         optionsGrid.innerHTML = task.opts.map(num => `
           <button class="option-card ${solved.split && num === task.missing ? 'correct' : ''}" onclick="handleOptionClick(${num}, this)">
@@ -1149,8 +1159,8 @@
         promptText.textContent = 'Хто сховався за знаком питання?';
         renderStageHide(solved.hide);
 
-        const gridH = optionsGrid.clientHeight || 240;
-        const singleCardH = Math.max(80, Math.floor((gridH - 10) / 2));
+        const gridH = optionsGrid.clientHeight || 230;
+        const singleCardH = Math.max(76, Math.floor((gridH - 10) / 2));
 
         optionsGrid.innerHTML = task.opts.map(num => `
           <button class="option-card ${solved.hide && num === task.ans ? 'correct' : ''}" onclick="handleOptionClick(${num}, this)">
@@ -1161,11 +1171,11 @@
         if (shouldSpeakModeExplanation || isModeChange) playVoice('mode_hide');
       } else if (mode === 'taller') {
         optionsGrid.classList.add('two-col');
-        promptText.textContent = 'Хто вищий та має більше кубиків?';
+        promptText.textContent = 'Яке число більше?';
         renderStageTaller(solved.taller);
 
-        const gridH = optionsGrid.clientHeight || 220;
-        const singleCardH = Math.max(105, gridH - 10);
+        const gridH = optionsGrid.clientHeight || 210;
+        const singleCardH = Math.max(100, gridH - 10);
 
         optionsGrid.innerHTML = task.opts.map(num => `
           <button class="option-card ${solved.taller && num === task.ans ? 'correct' : ''}" onclick="handleOptionClick(${num}, this)">
@@ -1174,21 +1184,6 @@
         `).join('');
 
         if (shouldSpeakModeExplanation || isModeChange) playVoice('mode_taller');
-      } else if (mode === 'match') {
-        optionsGrid.classList.remove('two-col');
-        promptText.textContent = 'Знайди внизу таку саму цифру';
-        renderStageMatch(solved.match);
-
-        const gridH = optionsGrid.clientHeight || 240;
-        const singleCardH = Math.max(80, Math.floor((gridH - 10) / 2));
-
-        optionsGrid.innerHTML = task.opts.map(num => `
-          <button class="option-card ${solved.match && num === task.target ? 'correct' : ''}" onclick="handleOptionClick(${num}, this)">
-            ${renderCharacter(num, singleCardH, task.opts, false, false)}
-          </button>
-        `).join('');
-
-        if (shouldSpeakModeExplanation || isModeChange) playVoice('mode_match');
       }
     }
 
