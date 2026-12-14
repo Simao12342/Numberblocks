@@ -9,8 +9,8 @@
   <meta name="mobile-web-app-capable" content="yes" />
   <meta name="theme-color" content="#38BDF8" />
   <link rel="manifest" href="manifest.json" />
-  <link rel="icon" type="image/png" href="icon-192.png?v=20261214_18" />
-  <link rel="apple-touch-icon" href="icon-192.png?v=20261214_18" />
+  <link rel="icon" type="image/png" href="icon-192.png?v=20261214_19" />
+  <link rel="apple-touch-icon" href="icon-192.png?v=20261214_19" />
   <title>Numberblocks: Математика 1–100</title>
   <style>
     * {
@@ -1285,6 +1285,112 @@
       color: #64748B;
     }
 
+
+    /* Збільшений перегляд героя з колекції */
+    .hero-zoom-overlay {
+      position: fixed;
+      inset: 0;
+      background: rgba(15, 23, 42, 0.82);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+      z-index: 160;
+    }
+
+    .hero-zoom-overlay.visible {
+      display: flex;
+      animation: fadeInOverlay 0.2s ease forwards;
+    }
+
+    .hero-zoom-card {
+      width: 100%;
+      max-width: 460px;
+      height: 86dvh;
+      max-height: 700px;
+      background: linear-gradient(180deg, #FEF9C3 0%, #FFFFFF 35%, #E0F2FE 100%);
+      border: 4px solid #FACC15;
+      border-radius: 30px;
+      padding: 16px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: space-between;
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.45);
+      position: relative;
+      overflow: hidden;
+      animation: milestonePop 0.35s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    }
+
+    .hero-zoom-badge {
+      background: linear-gradient(135deg, #F59E0B 0%, #EF4444 100%);
+      color: #FFFFFF;
+      font-size: 28px;
+      font-weight: 900;
+      padding: 6px 24px;
+      border-radius: 999px;
+      box-shadow: 0 4px 0 #B91C1C;
+      flex-shrink: 0;
+    }
+
+    .hero-zoom-stage {
+      flex: 1 1 auto;
+      min-height: 0;
+      width: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 12px 6px;
+      cursor: pointer;
+    }
+
+    .hero-zoom-img {
+      max-width: 96%;
+      max-height: 100%;
+      width: auto;
+      height: auto;
+      object-fit: contain;
+      filter: drop-shadow(0 8px 16px rgba(0, 0, 0, 0.18));
+      transition: transform 0.15s;
+    }
+
+    .hero-zoom-actions {
+      width: 100%;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+      flex-shrink: 0;
+    }
+
+    .hero-zoom-speak-btn {
+      border: none;
+      border-radius: 16px;
+      padding: 12px;
+      font-size: 16px;
+      font-weight: 900;
+      color: #854D0E;
+      background: #FACC15;
+      box-shadow: 0 4px 0 #CA8A04;
+      cursor: pointer;
+    }
+
+    .hero-zoom-close-btn {
+      border: none;
+      border-radius: 16px;
+      padding: 12px;
+      font-size: 16px;
+      font-weight: 900;
+      color: #FFFFFF;
+      background: #22C55E;
+      box-shadow: 0 4px 0 #15803D;
+      cursor: pointer;
+    }
+
+    .hero-zoom-speak-btn:active,
+    .hero-zoom-close-btn:active {
+      transform: translateY(2px);
+    }
+
     .stage-clickable {
       cursor: pointer;
     }
@@ -1348,8 +1454,8 @@
           <video
             id="welcomeVideo"
             class="welcome-video-frame"
-            src="welcome.mp4?v=20261214_18"
-            poster="welcome_poster.jpg?v=20261214_18"
+            src="welcome.mp4?v=20261214_19"
+            poster="welcome_poster.jpg?v=20261214_19"
             autoplay
             loop
             muted
@@ -1413,8 +1519,8 @@
           <video
             id="milestoneVideo"
             class="milestone-video"
-            src="welcome.mp4?v=20261214_18"
-            poster="welcome_poster.jpg?v=20261214_18"
+            src="welcome.mp4?v=20261214_19"
+            poster="welcome_poster.jpg?v=20261214_19"
             autoplay
             loop
             muted
@@ -1448,6 +1554,20 @@
       </div>
     </div>
 
+    <!-- Збільшений перегляд героя -->
+    <div id="heroZoomOverlay" class="hero-zoom-overlay" onclick="closeHeroZoom()">
+      <div id="heroZoomCard" class="hero-zoom-card" onclick="event.stopPropagation();">
+        <div id="heroZoomBadge" class="hero-zoom-badge">1</div>
+        <div class="hero-zoom-stage" onclick="bounceZoomedHero()">
+          <img id="heroZoomImg" class="hero-zoom-img" src="" alt="" />
+        </div>
+        <div class="hero-zoom-actions">
+          <button class="hero-zoom-speak-btn" onclick="bounceZoomedHero()">🔊 Озвучити</button>
+          <button class="hero-zoom-close-btn" onclick="closeHeroZoom()">⬅️ Назад</button>
+        </div>
+      </div>
+    </div>
+
     <!-- Повноекранний салют -->
     <div id="fireworkOverlay" class="firework-overlay">
       <canvas id="fireworkCanvas" class="firework-canvas"></canvas>
@@ -1457,9 +1577,9 @@
       </div>
       <div class="firework-ui-bottom">
         <div class="firework-dancers">
-          <img src="1.png?v=20261214_18" alt="1" onerror="this.style.display='none'" />
-          <img src="5.png?v=20261214_18" alt="5" onerror="this.style.display='none'" />
-          <img src="10.png?v=20261214_18" alt="10" onerror="this.style.display='none'" />
+          <img src="1.png?v=20261214_19" alt="1" onerror="this.style.display='none'" />
+          <img src="5.png?v=20261214_19" alt="5" onerror="this.style.display='none'" />
+          <img src="10.png?v=20261214_19" alt="10" onerror="this.style.display='none'" />
         </div>
         <div class="firework-controls">
           <button class="fw-btn fw-btn-volley" onclick="event.stopPropagation(); launchMegaVolley();">🎆 Залп!</button>
@@ -1470,7 +1590,7 @@
   </div>
 
   <script>
-    const CACHE_BUSTER = '20261214_18';
+    const CACHE_BUSTER = '20261214_19';
 
     const FALLBACK_COLORS = [
       '#E52521', '#F7941D', '#EAB308', '#4CB848', '#29ABE2',
@@ -1597,14 +1717,35 @@
       overlay.classList.add('visible');
     }
 
+    let zoomedHeroNum = 1;
+
     function tapCollectionHero(btnEl, num) {
-      btnEl.classList.remove('pop');
-      void btnEl.offsetWidth;
-      btnEl.style.animation = 'bounce 0.45s ease';
-      setTimeout(() => { btnEl.style.animation = ''; }, 460);
+      zoomedHeroNum = num;
+      const overlay = document.getElementById('heroZoomOverlay');
+      const badge = document.getElementById('heroZoomBadge');
+      const img = document.getElementById('heroZoomImg');
+      badge.textContent = `⭐ ${num}`;
+      img.src = `${num}.png?v=${CACHE_BUSTER}`;
+      img.alt = String(num);
+      overlay.classList.add('visible');
+      bounceZoomedHero();
+    }
+
+    function bounceZoomedHero() {
+      const img = document.getElementById('heroZoomImg');
+      if (img) {
+        img.style.animation = 'none';
+        void img.offsetWidth;
+        img.style.animation = 'bounce 0.5s ease';
+      }
       playTone(true);
-      speakNumber(num);
-      spawnConfetti('collectionCard', 14);
+      speakNumber(zoomedHeroNum);
+      spawnConfetti('heroZoomCard', 24);
+    }
+
+    function closeHeroZoom() {
+      const overlay = document.getElementById('heroZoomOverlay');
+      if (overlay) overlay.classList.remove('visible');
     }
 
     function closeCollectionModal() {
