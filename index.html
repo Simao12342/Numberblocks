@@ -40,6 +40,7 @@
       flex-direction: column;
       padding: max(6px, env(safe-area-inset-top)) 10px max(8px, env(safe-area-inset-bottom));
       gap: 6px;
+      position: relative;
     }
 
     /* Привітальний екран-запрошення */
@@ -180,24 +181,25 @@
       justify-content: space-between;
       background: rgba(255, 255, 255, 0.96);
       border-radius: 16px;
-      padding: 5px 8px;
+      padding: 5px 7px;
       box-shadow: 0 3px 10px rgba(0, 0, 0, 0.08);
       flex-shrink: 0;
-      gap: 6px;
+      gap: 5px;
     }
 
     .range-switch {
       display: flex;
-      gap: 4px;
+      gap: 3px;
       align-items: center;
+      flex-wrap: nowrap;
     }
 
     .range-btn {
       border: 2px solid #CBD5E1;
       background: #F8FAFC;
-      border-radius: 10px;
-      padding: 4px 7px;
-      font-size: 11.5px;
+      border-radius: 9px;
+      padding: 4px 6px;
+      font-size: 11px;
       font-weight: 800;
       color: #334155;
       cursor: pointer;
@@ -214,16 +216,16 @@
     .right-controls {
       display: flex;
       align-items: center;
-      gap: 5px;
+      gap: 4px;
       flex-shrink: 0;
     }
 
     .icon-circle-btn {
-      width: 32px;
-      height: 32px;
+      width: 30px;
+      height: 30px;
       border-radius: 50%;
       border: none;
-      font-size: 14px;
+      font-size: 13.5px;
       cursor: pointer;
       display: flex;
       align-items: center;
@@ -245,9 +247,9 @@
       background: #FEF9C3;
       border: 2px solid #FACC15;
       border-radius: 11px;
-      padding: 3px 8px;
+      padding: 3px 7px;
       font-weight: 800;
-      font-size: 13.5px;
+      font-size: 13px;
       color: #854D0E;
       display: flex;
       align-items: center;
@@ -547,6 +549,103 @@
       box-shadow: 0 4px 0 rgba(0, 0, 0, 0.16);
     }
 
+    /* Святкове вікно кожні 10 зірочок */
+    .milestone-overlay {
+      position: fixed;
+      inset: 0;
+      background: rgba(15, 23, 42, 0.52);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+      z-index: 100;
+    }
+
+    .milestone-overlay.visible {
+      display: flex;
+      animation: fadeInOverlay 0.25s ease forwards;
+    }
+
+    .milestone-card {
+      width: 100%;
+      max-width: 390px;
+      background: linear-gradient(180deg, #FEF9C3 0%, #FFFFFF 45%);
+      border: 4px solid #FACC15;
+      border-radius: 28px;
+      padding: 18px 16px 14px;
+      text-align: center;
+      box-shadow: 0 16px 40px rgba(0, 0, 0, 0.28);
+      animation: milestonePop 0.55s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+      position: relative;
+      overflow: hidden;
+      cursor: pointer;
+    }
+
+    .milestone-trophy {
+      font-size: 54px;
+      line-height: 1.05;
+      display: inline-block;
+      animation: trophyWiggle 1s ease-in-out infinite;
+    }
+
+    .milestone-badge {
+      display: inline-block;
+      margin: 6px auto 4px;
+      background: #FEF08A;
+      border: 2px solid #F59E0B;
+      color: #92400E;
+      font-size: 16px;
+      font-weight: 900;
+      padding: 4px 14px;
+      border-radius: 999px;
+    }
+
+    .milestone-title {
+      margin: 4px 0 8px;
+      font-size: 22px;
+      font-weight: 900;
+      color: #0F172A;
+    }
+
+    .milestone-video-wrap {
+      width: 100%;
+      height: 175px;
+      border-radius: 18px;
+      overflow: hidden;
+      border: 3px solid #FDE047;
+      background: #E0F2FE;
+      margin-bottom: 10px;
+    }
+
+    .milestone-video {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    .milestone-hint {
+      font-size: 12.5px;
+      font-weight: 700;
+      color: #64748B;
+    }
+
+    @keyframes fadeInOverlay {
+      from { opacity: 0; }
+      to { opacity: 1; }
+    }
+
+    @keyframes milestonePop {
+      0% { transform: scale(0.6) translateY(30px); opacity: 0; }
+      70% { transform: scale(1.05) translateY(-4px); opacity: 1; }
+      100% { transform: scale(1) translateY(0); opacity: 1; }
+    }
+
+    @keyframes trophyWiggle {
+      0%, 100% { transform: rotate(-6deg) scale(1); }
+      50% { transform: rotate(6deg) scale(1.1); }
+    }
+
     @keyframes bounce {
       0%, 100% { transform: translateY(0) scale(1); }
       40% { transform: translateY(-10px) scale(1.06); }
@@ -589,7 +688,7 @@
           <video
             id="welcomeVideo"
             class="welcome-video-frame"
-            src="welcome.mp4?v=20261214_3"
+            src="welcome.mp4?v=20261214_4"
             autoplay
             loop
             muted
@@ -609,6 +708,7 @@
         <div class="range-switch" title="Діапазон чисел">
           <button class="range-btn" data-max="10" onclick="setMaxNumber(10)">1–10</button>
           <button class="range-btn" data-max="20" onclick="setMaxNumber(20)">1–20</button>
+          <button class="range-btn" data-max="50" onclick="setMaxNumber(50)">1–50</button>
           <button class="range-btn active" data-max="100" onclick="setMaxNumber(100)">1–100</button>
         </div>
         <div class="right-controls">
@@ -638,10 +738,31 @@
         <button class="nav-btn nav-next" onclick="nextTask()">Далі ➡️</button>
       </div>
     </main>
+
+    <!-- Святкове привітання кожні 10 зірочок -->
+    <div id="milestoneOverlay" class="milestone-overlay" onclick="hideMilestone()">
+      <div id="milestoneCard" class="milestone-card" onclick="event.stopPropagation(); hideMilestone();">
+        <div class="milestone-trophy">🏆</div>
+        <div><span id="milestoneBadge" class="milestone-badge">⭐ 10 зірочок!</span></div>
+        <h2 id="milestoneTitle" class="milestone-title">Супер, Дем'янчик!</h2>
+        <div class="milestone-video-wrap">
+          <video
+            id="milestoneVideo"
+            class="milestone-video"
+            src="welcome.mp4?v=20261214_4"
+            autoplay
+            loop
+            muted
+            playsinline
+          ></video>
+        </div>
+        <div class="milestone-hint">Натисни, щоб продовжити гру</div>
+      </div>
+    </div>
   </div>
 
   <script>
-    const CACHE_BUSTER = '20261214_3';
+    const CACHE_BUSTER = '20261214_4';
 
     const FALLBACK_COLORS = [
       '#E52521', '#F7941D', '#EAB308', '#4CB848', '#29ABE2',
@@ -657,7 +778,8 @@
       mode_hide: 'mode_hide.mp3',
       mode_taller: 'mode_taller.mp3',
       correct: 'correct.mp3',
-      wrong: 'wrong.mp3'
+      wrong: 'wrong.mp3',
+      milestone: 'milestone.mp3'
     };
 
     let maxNumber = 100;
@@ -667,6 +789,7 @@
     let stars = 0;
     let lastAudioKey = 'welcome';
     let currentPlayer = null;
+    let milestoneTimer = null;
 
     // Кеш статусу зображень (1.png .. 100.png) без 100 запитів на старті
     const brokenPhotos = {};
@@ -687,7 +810,7 @@
     // Розумний підбір варіантів відповідей (поруч із правильною, щоб було цікаво думати)
     function makeOptions(answer, count = 4) {
       const set = new Set([answer]);
-      const spread = maxNumber <= 10 ? 4 : (maxNumber <= 20 ? 6 : 12);
+      const spread = maxNumber <= 10 ? 4 : (maxNumber <= 20 ? 6 : (maxNumber <= 50 ? 9 : 12));
 
       let attempts = 0;
       while (set.size < count && attempts < 100) {
@@ -822,7 +945,86 @@
       playVoice(lastAudioKey);
     }
 
+    function playFanfare() {
+      try {
+        const ctx = new (window.AudioContext || window.webkitAudioContext)();
+        const notes = [523.25, 659.25, 783.99, 1046.5];
+        notes.forEach((freq, idx) => {
+          const osc = ctx.createOscillator();
+          const gain = ctx.createGain();
+          osc.type = 'triangle';
+          osc.frequency.setValueAtTime(freq, ctx.currentTime + idx * 0.11);
+          gain.gain.setValueAtTime(0.18, ctx.currentTime + idx * 0.11);
+          gain.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime + idx * 0.11 + 0.35);
+          osc.connect(gain);
+          gain.connect(ctx.destination);
+          osc.start(ctx.currentTime + idx * 0.11);
+          osc.stop(ctx.currentTime + idx * 0.11 + 0.35);
+        });
+      } catch (e) {}
+    }
+
+    function spawnConfetti(containerId = 'stage', count = 24) {
+      const container = document.getElementById(containerId);
+      if (!container) return;
+      const palette = ['#EF4444', '#F59E0B', '#FACC15', '#22C55E', '#3B82F6', '#A855F7'];
+      for (let i = 0; i < count; i++) {
+        const el = document.createElement('div');
+        el.className = 'confetti';
+        el.style.left = Math.random() * 92 + '%';
+        el.style.top = '10px';
+        el.style.background = palette[i % palette.length];
+        el.style.animationDuration = (0.7 + Math.random() * 0.7) + 's';
+        container.appendChild(el);
+        setTimeout(() => el.remove(), 1450);
+      }
+    }
+
+    function showMilestone(starCount) {
+      const overlay = document.getElementById('milestoneOverlay');
+      const badge = document.getElementById('milestoneBadge');
+      const title = document.getElementById('milestoneTitle');
+      const vid = document.getElementById('milestoneVideo');
+
+      badge.textContent = `⭐ ${starCount} зірочок!`;
+      if (starCount === 10) {
+        title.textContent = "Перший кубок, Дем'янчик!";
+      } else if (starCount === 20) {
+        title.textContent = "Неймовірно, Дем'янчик!";
+      } else if (starCount === 30) {
+        title.textContent = "Золотий чемпіон!";
+      } else {
+        title.textContent = `Супер-рекорд: ${starCount} зірочок!`;
+      }
+
+      if (milestoneTimer) clearTimeout(milestoneTimer);
+
+      overlay.classList.add('visible');
+      spawnConfetti('milestoneCard', 32);
+      playFanfare();
+      playVoice('milestone');
+
+      try {
+        vid.currentTime = 0;
+        vid.play().catch(() => {});
+      } catch (e) {}
+
+      milestoneTimer = setTimeout(() => {
+        hideMilestone();
+      }, 5000);
+    }
+
+    function hideMilestone() {
+      const overlay = document.getElementById('milestoneOverlay');
+      overlay.classList.remove('visible');
+      if (milestoneTimer) {
+        clearTimeout(milestoneTimer);
+        milestoneTimer = null;
+      }
+    }
+
     function startGame() {
+      hideMilestone();
       if (currentPlayer) {
         try { currentPlayer.pause(); } catch (e) {}
       }
@@ -835,6 +1037,7 @@
     }
 
     function openWelcome() {
+      hideMilestone();
       isWelcome = true;
       welcomeAutoTriggered = false;
       document.getElementById('gameContainer').classList.remove('active');
@@ -868,21 +1071,6 @@
           osc.stop(ctx.currentTime + 0.25);
         }
       } catch (e) {}
-    }
-
-    function spawnConfetti() {
-      const stage = document.getElementById('stage');
-      const palette = ['#EF4444', '#F59E0B', '#FACC15', '#22C55E', '#3B82F6', '#A855F7'];
-      for (let i = 0; i < 24; i++) {
-        const el = document.createElement('div');
-        el.className = 'confetti';
-        el.style.left = Math.random() * 92 + '%';
-        el.style.top = '10px';
-        el.style.background = palette[i % palette.length];
-        el.style.animationDuration = (0.7 + Math.random() * 0.6) + 's';
-        stage.appendChild(el);
-        setTimeout(() => el.remove(), 1300);
-      }
     }
 
     function handleImgError(imgEl, num, heightPx) {
@@ -973,22 +1161,23 @@
     function handleOptionClick(chosen, btnEl) {
       const task = getCurrentTask();
       let isCorrect = false;
+      let earnedNewStar = false;
 
       if (mode === 'add' || mode === 'sub' || mode === 'mul') {
         isCorrect = chosen === task.ans;
-        if (isCorrect && !solved[mode]) { solved[mode] = true; stars++; }
+        if (isCorrect && !solved[mode]) { solved[mode] = true; stars++; earnedNewStar = true; }
         if (isCorrect) renderStageMath(mode, true);
       } else if (mode === 'split') {
         isCorrect = chosen === task.missing;
-        if (isCorrect && !solved.split) { solved.split = true; stars++; }
+        if (isCorrect && !solved.split) { solved.split = true; stars++; earnedNewStar = true; }
         if (isCorrect) renderStageSplit(true);
       } else if (mode === 'hide') {
         isCorrect = chosen === task.ans;
-        if (isCorrect && !solved.hide) { solved.hide = true; stars++; }
+        if (isCorrect && !solved.hide) { solved.hide = true; stars++; earnedNewStar = true; }
         if (isCorrect) renderStageHide(true);
       } else if (mode === 'taller') {
         isCorrect = chosen === task.ans;
-        if (isCorrect && !solved.taller) { solved.taller = true; stars++; }
+        if (isCorrect && !solved.taller) { solved.taller = true; stars++; earnedNewStar = true; }
         if (isCorrect) renderStageTaller(true);
       }
 
@@ -997,8 +1186,12 @@
       if (isCorrect) {
         btnEl.classList.add('correct');
         playTone(true);
-        spawnConfetti();
-        playVoice('correct');
+        spawnConfetti('stage', 24);
+        if (earnedNewStar && stars > 0 && stars % 10 === 0) {
+          showMilestone(stars);
+        } else {
+          playVoice('correct');
+        }
       } else {
         btnEl.classList.add('wrong');
         playTone(false);
