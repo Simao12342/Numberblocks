@@ -9,8 +9,8 @@
   <meta name="mobile-web-app-capable" content="yes" />
   <meta name="theme-color" content="#38BDF8" />
   <link rel="manifest" href="manifest.json" />
-  <link rel="icon" type="image/png" href="icon-192.png?v=20261215_2" />
-  <link rel="apple-touch-icon" href="icon-192.png?v=20261215_2" />
+  <link rel="icon" type="image/png" href="icon-192.png?v=20261215_3" />
+  <link rel="apple-touch-icon" href="icon-192.png?v=20261215_3" />
   <title>Numberblocks: Математика 1–100</title>
   <style>
     * {
@@ -204,7 +204,7 @@
       min-height: 0;
       display: grid;
       grid-template-columns: repeat(2, 1fr);
-      grid-template-rows: repeat(4, 1fr);
+      grid-template-rows: repeat(5, 1fr);
       gap: 10px;
       padding: 2px 0;
     }
@@ -259,18 +259,19 @@
     .tile-hide { background: linear-gradient(135deg, #FBBF24 0%, #D97706 100%); }
     .tile-taller { background: linear-gradient(135deg, #38BDF8 0%, #0284C7 100%); }
     .tile-rocket {
-      grid-column: 1 / -1;
-      flex-direction: row;
-      gap: 14px;
       background: linear-gradient(135deg, #FB923C 0%, #EA580C 55%, #DC2626 100%);
     }
     .tile-rocket .tile-text-col {
       display: flex;
       flex-direction: column;
-      align-items: flex-start;
-      text-align: left;
+      align-items: center;
+      text-align: center;
       gap: 2px;
     }
+    .tile-count { background: linear-gradient(135deg, #2DD4BF 0%, #0D9488 100%); }
+    .tile-build { background: linear-gradient(135deg, #4ADE80 0%, #16A34A 100%); }
+    .tile-evenodd { background: linear-gradient(135deg, #A3E635 0%, #65A30D 100%); }
+    @media (max-width: 380px) { .menu-heading { display: none; } }
 
     .game-container {
       width: 100%;
@@ -1532,6 +1533,79 @@
       0% { transform: translateY(-20px) rotate(0deg); opacity: 1; }
       100% { transform: translateY(260px) rotate(540deg); opacity: 0; }
     }
+
+    /* ===== Кубики ===== */
+    .cube {
+      --c: #EF4444;
+      width: var(--cs, 40px);
+      height: var(--cs, 40px);
+      border-radius: 22%;
+      background: var(--c);
+      box-shadow: inset 0 -5px 0 rgba(0,0,0,0.2), inset 0 4px 0 rgba(255,255,255,0.35), 0 2px 0 rgba(0,0,0,0.22);
+      position: relative;
+      flex-shrink: 0;
+      transition: transform 0.15s;
+    }
+    .cube::before, .cube::after {
+      content: '';
+      position: absolute;
+      top: 30%;
+      width: 24%;
+      height: 30%;
+      border-radius: 50%;
+      background: radial-gradient(circle at 50% 58%, #111 0 38%, #fff 42%);
+    }
+    .cube::before { left: 20%; }
+    .cube::after { right: 20%; }
+    .cube.tiny::before, .cube.tiny::after { display: none; }
+    .cube.counted { outline: 3px solid #FACC15; outline-offset: 1px; transform: scale(1.07); }
+    .cube.pop-in { animation: cubePop 0.35s ease; }
+    .cube.mini { width: 58px; height: 58px; }
+    .cube-grid { display: grid; gap: 4px; justify-content: center; align-content: center; }
+    .cube-row { display: flex; gap: 4px; }
+    .cube-stack { display: flex; flex-direction: column; gap: 4px; align-items: flex-start; }
+    .cube-slot {
+      width: var(--cs, 40px);
+      height: var(--cs, 40px);
+      border-radius: 22%;
+      border: 2px dashed #94A3B8;
+      background: #F8FAFC;
+      flex-shrink: 0;
+    }
+    .build-wrap { width: 100%; height: 100%; display: flex; align-items: center; justify-content: center; gap: 22px; }
+    .build-hero { height: 100%; display: flex; align-items: center; justify-content: center; }
+    .build-hero .nb-figure { height: 100%; }
+    .build-hero .nb-img { height: 100%; width: auto; max-width: 100%; object-fit: contain; }
+    .build-hero.ghost .nb-img { filter: brightness(0); opacity: 0.15; }
+    .build-hero.done .nb-img { animation: cubePop 0.5s ease; }
+    .options-grid.build-mode { grid-template-columns: 1fr; grid-template-rows: 1fr; }
+    .build-add-btn { flex-direction: column; gap: 8px; font-size: clamp(22px, 6vw, 32px); font-weight: 900; color: #0F172A; }
+    .pair-wrap { display: flex; flex-wrap: wrap; gap: 10px; justify-content: center; align-items: center; max-width: 100%; }
+    .pair { display: flex; gap: 4px; padding: 5px 6px; border-radius: 14px; background: #EEF2FF; border: 2px solid #C7D2FE; }
+    .pair-wrap .cube { --cs: inherit; }
+    .pair-wrap.reveal .pair.single { background: #FEE2E2; border: 2px dashed #EF4444; animation: cubePop 0.5s ease; }
+    .pair-wrap.reveal .pair:not(.single) { background: #DCFCE7; border-color: #22C55E; }
+    .oe-note { min-height: 20px; font-size: 14px; font-weight: 800; color: #475569; margin-top: 4px; }
+    .oe-opt { display: flex; flex-direction: column; align-items: center; gap: 4px; }
+    .oe-ico { font-size: clamp(40px, 14vw, 72px); line-height: 1.1; }
+    .oe-txt { font-size: clamp(20px, 6vw, 30px); font-weight: 900; color: #0F172A; }
+    @keyframes cubePop { 0% { transform: scale(0.3); } 70% { transform: scale(1.15); } 100% { transform: scale(1); } }
+
+    .level-toast {
+      position: fixed; top: max(70px, env(safe-area-inset-top)); left: 50%;
+      transform: translate(-50%, -20px); opacity: 0; pointer-events: none;
+      background: #FEF08A; border: 3px solid #FACC15; color: #854D0E;
+      font-weight: 900; font-size: 16px; padding: 10px 18px; border-radius: 999px;
+      box-shadow: 0 6px 16px rgba(0,0,0,0.2); z-index: 160;
+      transition: opacity 0.25s, transform 0.25s; white-space: nowrap;
+    }
+    .level-toast.show { opacity: 1; transform: translate(-50%, 0); }
+
+    .stats-table { width: 100%; border-collapse: collapse; font-size: 14px; margin: 6px 0 10px; }
+    .stats-table th, .stats-table td { padding: 5px 6px; border-bottom: 1px solid #E2E8F0; text-align: left; }
+    .stats-table th { color: #64748B; font-size: 12px; }
+    .stats-line { margin: 6px 0; font-size: 14px; color: #334155; text-align: left; }
+    .stats-list { margin: 4px 0 10px; padding-left: 20px; text-align: left; font-size: 14px; color: #334155; }
   </style>
 </head>
 <body>
@@ -1550,8 +1624,8 @@
           <video
             id="welcomeVideo"
             class="welcome-video-frame"
-            src="welcome.mp4?v=20261215_2"
-            poster="welcome_poster.jpg?v=20261215_2"
+            src="welcome.mp4?v=20261215_3"
+            poster="welcome_poster.jpg?v=20261215_3"
             autoplay
             loop
             muted
@@ -1570,6 +1644,7 @@
       <div class="menu-top-bar">
         <div class="menu-left">
           <button class="icon-circle-btn home-btn" onclick="openWelcome()" title="На екран запрошення">🏠</button>
+          <button class="icon-circle-btn home-btn" onclick="openParentArea()" title="Для дорослих">⚙️</button>
           <h2 class="menu-heading">🎮 Обери гру!</h2>
         </div>
         <div class="right-controls">
@@ -1580,6 +1655,21 @@
       </div>
 
       <div class="games-menu-grid">
+        <button class="game-tile tile-count" onclick="startMode('count')">
+          <span class="tile-ico">🧊</span>
+          <span class="tile-title">Скільки кубиків?</span>
+          <span class="tile-sub">Порахуй їх!</span>
+        </button>
+        <button class="game-tile tile-build" onclick="startMode('build')">
+          <span class="tile-ico">🧱</span>
+          <span class="tile-title">Збери число</span>
+          <span class="tile-sub">Збудуй героя</span>
+        </button>
+        <button class="game-tile tile-evenodd" onclick="startMode('evenodd')">
+          <span class="tile-ico">👫</span>
+          <span class="tile-title">Парне чи непарне?</span>
+          <span class="tile-sub">Є пара?</span>
+        </button>
         <button class="game-tile tile-add" onclick="startMode('add')">
           <span class="tile-ico">➕</span>
           <span class="tile-title">Склади</span>
@@ -1664,8 +1754,8 @@
           <video
             id="milestoneVideo"
             class="milestone-video"
-            src="welcome.mp4?v=20261215_2"
-            poster="welcome_poster.jpg?v=20261215_2"
+            src="welcome.mp4?v=20261215_3"
+            poster="welcome_poster.jpg?v=20261215_3"
             autoplay
             loop
             muted
@@ -1713,6 +1803,31 @@
       </div>
     </div>
 
+    <!-- Рівень вгору/вниз -->
+    <div id="levelToast" class="level-toast"></div>
+
+    <!-- М'яка пауза -->
+    <div id="breakOverlay" class="reward-overlay">
+      <div class="reward-card">
+        <div style="font-size:64px;line-height:1.1;">😴</div>
+        <h2 class="reward-title">Давай відпочинемо!</h2>
+        <p class="reward-sub">Ти вже довго граєш. Попий водички, потанцюй, подивись у віконце 🌤️</p>
+        <button class="reward-back-btn" onclick="continueAfterBreak()">▶️ Пограти ще</button>
+        <button class="reward-close-btn" onclick="endAfterBreak()">🏠 Закінчити гру</button>
+      </div>
+    </div>
+
+    <!-- Для дорослих -->
+    <div id="statsOverlay" class="reward-overlay" onclick="closeStats()">
+      <div class="reward-card" onclick="event.stopPropagation();">
+        <h2 class="reward-title">⚙️ Для дорослих</h2>
+        <div id="statsBody"></div>
+        <button class="reward-back-btn" onclick="resetStatsWithConfirm()">🧹 Очистити статистику</button>
+        <button class="reward-back-btn" onclick="resetProgressFromStats()">⭐ Скинути зірочки й колекцію</button>
+        <button class="reward-close-btn" onclick="closeStats()">✅ Закрити</button>
+      </div>
+    </div>
+
     <!-- Повноекранний салют -->
     <div id="fireworkOverlay" class="firework-overlay">
       <canvas id="fireworkCanvas" class="firework-canvas"></canvas>
@@ -1722,9 +1837,9 @@
       </div>
       <div class="firework-ui-bottom">
         <div class="firework-dancers">
-          <img src="1.png?v=20261215_2" alt="1" onerror="this.style.display='none'" />
-          <img src="5.png?v=20261215_2" alt="5" onerror="this.style.display='none'" />
-          <img src="10.png?v=20261215_2" alt="10" onerror="this.style.display='none'" />
+          <img src="1.png?v=20261215_3" alt="1" onerror="this.style.display='none'" />
+          <img src="5.png?v=20261215_3" alt="5" onerror="this.style.display='none'" />
+          <img src="10.png?v=20261215_3" alt="10" onerror="this.style.display='none'" />
         </div>
         <div class="firework-controls">
           <button class="fw-btn fw-btn-volley" onclick="event.stopPropagation(); launchMegaVolley();">🎆 Залп!</button>
@@ -1735,7 +1850,7 @@
   </div>
 
   <script>
-    const CACHE_BUSTER = '20261215_2';
+    const CACHE_BUSTER = '20261215_3';
 
     const FALLBACK_COLORS = [
       '#E52521', '#F7941D', '#EAB308', '#4CB848', '#29ABE2',
@@ -1755,7 +1870,7 @@
       milestone: 'milestone.mp3'
     };
 
-    let maxNumber = 100;
+    let maxNumber = 10;
     let isWelcome = true;
     let welcomeAutoTriggered = false;
     let mode = 'add';
@@ -1783,7 +1898,8 @@
         localStorage.setItem(STORAGE_KEY, JSON.stringify({
           stars,
           gifts,
-          maxNumber
+          maxNumber,
+          rangeV: 2
         }));
       } catch (e) {}
     }
@@ -1795,18 +1911,27 @@
         const data = JSON.parse(raw);
         if (typeof data.stars === 'number' && data.stars >= 0) stars = data.stars;
         if (typeof data.gifts === 'number' && data.gifts >= 0) gifts = data.gifts;
-        if ([10, 20, 50, 100].includes(data.maxNumber)) maxNumber = data.maxNumber;
+        if (data.rangeV === 2 && [10, 20, 50, 100].includes(data.maxNumber)) maxNumber = data.maxNumber;
       } catch (e) {}
     }
 
+    function parentGate(reason) {
+      const x = randInt(11, 29), y = randInt(11, 29);
+      const answer = prompt(`Для дорослих: скільки буде ${x} + ${y}?` + (reason ? `
+(${reason})` : ''));
+      return answer !== null && Number(String(answer).trim()) === x + y;
+    }
+
+    function doResetProgress() {
+      stars = 0;
+      gifts = 0;
+      saveProgress();
+      updateStarBadges();
+      updateGiftBadge();
+    }
+
     function resetProgressWithConfirm() {
-      if (confirm('Скинути всі зірочки, подарунки та колекцію героїв?')) {
-        stars = 0;
-        gifts = 0;
-        saveProgress();
-        updateStarBadges();
-        updateGiftBadge();
-      }
+      if (parentGate('Це скине всі зірочки, подарунки та колекцію героїв')) doResetProgress();
     }
 
     function speakNumber(num) {
@@ -2029,6 +2154,21 @@
         return { seq, ans, opts: makeOptions(ans, 4) };
       }
 
+      if (type === 'count') {
+        const n = randInt(1, Math.min(M, 20));
+        return { n, ans: n, opts: makeOptions(n, 4), countedSet: [] };
+      }
+
+      if (type === 'build') {
+        const target = randInt(1, Math.min(M, 10));
+        return { target, have: 0, done: false };
+      }
+
+      if (type === 'evenodd') {
+        const n = randInt(2, Math.min(M, 12));
+        return { n, ans: n % 2 === 0 ? 'even' : 'odd', opts: ['even', 'odd'] };
+      }
+
       if (type === 'rocket') {
         const start = Math.min(10, M);
         return { start, opts: makeOptions(start, 4) };
@@ -2042,7 +2182,7 @@
       return { left: a, right: b, ans, opts: shuffle([a, b]) };
     }
 
-    const ALL_MODES = ['add', 'sub', 'mul', 'split', 'hide', 'taller', 'rocket'];
+    const ALL_MODES = ['add', 'sub', 'mul', 'split', 'hide', 'taller', 'rocket', 'count', 'build', 'evenodd'];
     const histories = {};
     const pos = {};
     const solved = {};
@@ -2065,6 +2205,9 @@
       clearAutoNext();
       wrongAttempts = 0;
       maxNumber = newMax;
+      correctStreak = 0;
+      wrongStreak = 0;
+      pendingRange = null;
       saveProgress();
       document.querySelectorAll('.range-btn').forEach(btn => {
         btn.classList.toggle('active', Number(btn.dataset.max) === maxNumber);
@@ -2175,7 +2318,10 @@
       split: '🧩 Розклади',
       hide: '🙈 Хто сховався?',
       taller: '📏 Хто більший?',
-      rocket: '🚀 Запуск ракети'
+      rocket: '🚀 Запуск ракети',
+      count: '🧊 Скільки кубиків?',
+      build: '🧱 Збери число',
+      evenodd: '👫 Парне чи непарне?'
     };
 
     function updateStarBadges() {
@@ -2811,6 +2957,7 @@
       clearAutoNext();
       wrongAttempts = 0;
       mode = newMode;
+      pendingRange = null;
       if (mode === 'rocket') { rocketMax = Math.min(10, maxNumber); rocketStep = rocketMax; rocketLaunched = false; }
       const pill = document.getElementById('activeModePill');
       if (pill) pill.textContent = MODE_LABELS[mode] || mode;
@@ -2831,6 +2978,13 @@
     function nextTask() {
       clearAutoNext();
       wrongAttempts = 0;
+      if (pendingRange && pendingRange !== maxNumber && mode !== 'rocket') {
+        const target = pendingRange;
+        const up = target > maxNumber;
+        setMaxNumber(target);
+        showLevelToast(up, target);
+        return;
+      }
       if (mode === 'rocket') { rocketMax = Math.min(10, maxNumber); rocketStep = rocketMax; rocketLaunched = false; render(false, false); return; }
       if (pos[mode] < histories[mode].length - 1) {
         pos[mode]++;
@@ -2897,25 +3051,40 @@
       }
 
       const task = getCurrentTask();
+      if (solved[mode]) return;
+      const firstTry = wrongAttempts === 0;
       let isCorrect = false;
       let earnedNewStar = false;
 
       if (mode === 'add' || mode === 'sub' || mode === 'mul') {
         isCorrect = chosen === task.ans;
-        if (isCorrect && !solved[mode]) { solved[mode] = true; stars++; earnedNewStar = true; }
+        if (isCorrect && !solved[mode]) { solved[mode] = true; if (!task.starAwarded) { task.starAwarded = true; stars++; earnedNewStar = true; } }
         if (isCorrect) renderStageMath(mode, true);
       } else if (mode === 'split') {
         isCorrect = chosen === task.missing;
-        if (isCorrect && !solved.split) { solved.split = true; stars++; earnedNewStar = true; }
+        if (isCorrect && !solved.split) { solved.split = true; if (!task.starAwarded) { task.starAwarded = true; stars++; earnedNewStar = true; } }
         if (isCorrect) renderStageSplit(true);
       } else if (mode === 'hide') {
         isCorrect = chosen === task.ans;
-        if (isCorrect && !solved.hide) { solved.hide = true; stars++; earnedNewStar = true; }
+        if (isCorrect && !solved.hide) { solved.hide = true; if (!task.starAwarded) { task.starAwarded = true; stars++; earnedNewStar = true; } }
         if (isCorrect) renderStageHide(true);
       } else if (mode === 'taller') {
         isCorrect = chosen === task.ans;
-        if (isCorrect && !solved.taller) { solved.taller = true; stars++; earnedNewStar = true; }
+        if (isCorrect && !solved.taller) { solved.taller = true; if (!task.starAwarded) { task.starAwarded = true; stars++; earnedNewStar = true; } }
         if (isCorrect) renderStageTaller(true);
+      } else if (mode === 'count') {
+        isCorrect = chosen === task.ans;
+        if (isCorrect && !solved.count) { solved.count = true; if (!task.starAwarded) { task.starAwarded = true; stars++; earnedNewStar = true; } }
+        if (isCorrect) renderStageCount(true);
+      } else if (mode === 'evenodd') {
+        isCorrect = chosen === task.ans;
+        if (isCorrect && !solved.evenodd) { solved.evenodd = true; if (!task.starAwarded) { task.starAwarded = true; stars++; earnedNewStar = true; } }
+        if (isCorrect) renderStageEvenOdd(true);
+      }
+
+      if (!isCorrect || !task.statOk) {
+        if (isCorrect) task.statOk = true;
+        onAnswerResult(isCorrect, firstTry, taskLabel(mode, task));
       }
 
       if (earnedNewStar) saveProgress();
@@ -3060,6 +3229,7 @@
       const optionsGrid = document.getElementById('optionsGrid');
       const promptText = document.getElementById('promptText');
       const task = getCurrentTask();
+      optionsGrid.classList.remove('build-mode');
 
       if (mode === 'add') {
         optionsGrid.classList.remove('two-col');
@@ -3151,6 +3321,50 @@
         `).join('');
 
         if (shouldSpeakModeExplanation || isModeChange) playVoice('mode_taller');
+      } else if (mode === 'count') {
+        optionsGrid.classList.remove('two-col');
+        promptText.textContent = 'Скільки кубиків? Торкайся і рахуй!';
+        renderStageCount(solved.count);
+
+        const gridH = optionsGrid.clientHeight || 300;
+        const singleCardH = Math.max(100, Math.floor((gridH - 8) / 2));
+
+        optionsGrid.innerHTML = task.opts.map(num => `
+          <button class="option-card ${solved.count && num === task.ans ? 'correct' : ''}" data-num="${num}" onclick="handleOptionClick(${num}, this)">
+            ${renderCharacter(num, singleCardH, task.opts, false, false)}
+          </button>
+        `).join('');
+
+        if (shouldSpeakModeExplanation || isModeChange) speakText('Торкайся кубиків і рахуй. Скільки їх?');
+      } else if (mode === 'evenodd') {
+        optionsGrid.classList.add('two-col');
+        promptText.textContent = 'Кубики стають у пари. Парне чи непарне?';
+        renderStageEvenOdd(solved.evenodd);
+
+        optionsGrid.innerHTML = `
+          <button class="option-card ${solved.evenodd && task.ans === 'even' ? 'correct' : ''}" data-num="even" onclick="handleOptionClick('even', this)">
+            <div class="oe-opt"><div class="oe-ico">👫</div><div class="oe-txt">Парне</div></div>
+          </button>
+          <button class="option-card ${solved.evenodd && task.ans === 'odd' ? 'correct' : ''}" data-num="odd" onclick="handleOptionClick('odd', this)">
+            <div class="oe-opt"><div class="oe-ico">🧍</div><div class="oe-txt">Непарне</div></div>
+          </button>
+        `;
+
+        if (shouldSpeakModeExplanation || isModeChange) speakText('Кубики стають у пари. Чи є пара в усіх?');
+      } else if (mode === 'build') {
+        optionsGrid.classList.remove('two-col');
+        optionsGrid.classList.add('build-mode');
+        promptText.textContent = `Збери число ${task.target}: натискай на кубик!`;
+        renderStageBuild();
+
+        optionsGrid.innerHTML = `
+          <button class="option-card build-add-btn" onclick="handleBuildTap()">
+            <div class="cube mini" style="--c:${cubeColor(task.target - 1)}; --cs:58px;"></div>
+            <span id="buildBtnText">${task.done ? 'Ура! Далі ➡️' : '+1 кубик'}</span>
+          </button>
+        `;
+
+        if (shouldSpeakModeExplanation || isModeChange) speakText('Збери число! Натискай на кубик, щоб додати його.');
       } else if (mode === 'rocket') {
         optionsGrid.classList.remove('two-col');
         promptText.textContent = rocketLaunched
@@ -3171,6 +3385,316 @@
         if (shouldSpeakModeExplanation || isModeChange) speakNumber(rocketStep);
       }
     }
+
+
+    // ===== Нові режими з кубиками =====
+    const CUBE_COLORS = ['#EF4444', '#F97316', '#FACC15', '#22C55E', '#38BDF8', '#6366F1', '#A855F7', '#EC4899', '#14B8A6', '#94A3B8'];
+    function cubeColor(i) { return CUBE_COLORS[((i % CUBE_COLORS.length) + CUBE_COLORS.length) % CUBE_COLORS.length]; }
+
+    function speakText(text) {
+      try {
+        if (!('speechSynthesis' in window)) return;
+        window.speechSynthesis.cancel();
+        const utter = new SpeechSynthesisUtterance(text);
+        utter.lang = 'uk-UA';
+        utter.rate = 0.95;
+        utter.pitch = 1.1;
+        window.speechSynthesis.speak(utter);
+      } catch (e) {}
+    }
+
+    function cubeSize(stage, rows, cols, extraW = 0, extraH = 0) {
+      const gap = 4;
+      const w = (stage.clientWidth || 300) - 28 - extraW;
+      const h = (stage.clientHeight || 150) - 22 - extraH;
+      const s = Math.floor(Math.min((h - gap * (rows - 1)) / rows, (w - gap * (cols - 1)) / cols));
+      return Math.max(16, Math.min(56, s));
+    }
+
+    function renderStageCount(showAnswer = false) {
+      const task = getCurrentTask('count');
+      const stage = document.getElementById('stage');
+      const n = task.n;
+      const cols = n <= 5 ? n : 5;
+      const rows = Math.ceil(n / cols);
+      const cs = cubeSize(stage, rows, cols);
+      const color = cubeColor(n - 1);
+      const counted = new Set(task.countedSet || []);
+      let html = '';
+      for (let i = 0; i < n; i++) {
+        const cls = 'cube' + (cs < 24 ? ' tiny' : '') + ((showAnswer || counted.has(i)) ? ' counted' : '');
+        html += `<div class="${cls}" style="--c:${color}" onclick="onCubeCount(this, ${i})"></div>`;
+      }
+      stage.innerHTML = `<div class="cube-grid" style="--cs:${cs}px; grid-template-columns: repeat(${cols}, ${cs}px);">${html}</div>`;
+    }
+
+    function onCubeCount(el, i) {
+      const task = getCurrentTask('count');
+      if (!task || el.classList.contains('counted')) return;
+      task.countedSet = task.countedSet || [];
+      task.countedSet.push(i);
+      el.classList.add('counted');
+      speakNumber(task.countedSet.length);
+    }
+
+    function renderStageEvenOdd(showAnswer = false) {
+      const task = getCurrentTask('evenodd');
+      const stage = document.getElementById('stage');
+      const n = task.n;
+      const pairs = Math.ceil(n / 2);
+      const perRow = Math.min(pairs, 3);
+      const rows = Math.ceil(pairs / perRow);
+      const w = (stage.clientWidth || 300) - 28;
+      const h = (stage.clientHeight || 150) - 22 - 22;
+      let cs = Math.floor(Math.min((h - 10 * (rows - 1) - rows * 14) / rows, (w - 10 * (perRow - 1) - perRow * 18) / (perRow * 2)));
+      cs = Math.max(16, Math.min(52, cs));
+      const color = cubeColor(n - 1);
+      const tinyCls = cs < 24 ? ' tiny' : '';
+      let html = '';
+      for (let p = 0; p < pairs; p++) {
+        const single = (p * 2 + 1 >= n);
+        html += `<div class="pair ${single ? 'single' : ''}">` +
+          `<div class="cube${tinyCls}" style="--c:${color}"></div>` +
+          (single ? '' : `<div class="cube${tinyCls}" style="--c:${color}"></div>`) +
+          `</div>`;
+      }
+      const note = showAnswer ? (task.ans === 'odd' ? '☝️ Один без пари!' : '👍 Усім є пара!') : '';
+      stage.innerHTML = `<div class="pair-wrap ${showAnswer ? 'reveal' : ''}" style="--cs:${cs}px">${html}</div><div class="oe-note">${note}</div>`;
+    }
+
+    function renderStageBuild() {
+      const task = getCurrentTask('build');
+      const stage = document.getElementById('stage');
+      const t = task.target;
+      const cols = Math.min(5, t);
+      const rowsN = Math.ceil(t / 5);
+      const cs = cubeSize(stage, rowsN, cols, 96, 0);
+      const color = cubeColor(t - 1);
+      const tinyCls = cs < 24 ? ' tiny' : '';
+      const rows = [];
+      for (let r = 0; r < rowsN; r++) {
+        let rowHtml = '';
+        for (let c = 0; c < 5 && r * 5 + c < t; c++) {
+          const idx = r * 5 + c;
+          if (idx < task.have) {
+            const isLast = task.justAdded && idx === task.have - 1;
+            rowHtml += `<div class="cube${tinyCls}${isLast ? ' pop-in' : ''}" style="--c:${color}"></div>`;
+          } else {
+            rowHtml += `<div class="cube-slot"></div>`;
+          }
+        }
+        rows.push(`<div class="cube-row">${rowHtml}</div>`);
+      }
+      rows.reverse();
+      const heroH = stage.clientHeight || 150;
+      stage.innerHTML = `
+        <div class="build-wrap" style="--cs:${cs}px">
+          <div class="build-hero ${task.done ? 'done' : 'ghost'}">${renderCharacter(t, heroH, [t], false, task.done)}</div>
+          <div class="cube-stack">${rows.join('')}</div>
+        </div>
+      `;
+    }
+
+    function handleBuildTap() {
+      if (mode !== 'build') return;
+      const task = getCurrentTask('build');
+      if (task.done) { nextTask(); return; }
+      task.have++;
+      task.justAdded = true;
+      speakNumber(task.have);
+      renderStageBuild();
+      if (task.have >= task.target) {
+        task.done = true;
+        solved.build = true;
+        let earned = false;
+        if (!task.starAwarded) { task.starAwarded = true; stars++; earned = true; }
+        if (earned) saveProgress();
+        updateStarBadges();
+        renderStageBuild();
+        const btnText = document.getElementById('buildBtnText');
+        if (btnText) btnText.textContent = 'Ура! Далі ➡️';
+        wrongAttempts = 0;
+        spawnConfetti('stage', 28);
+        playFanfare();
+        onAnswerResult(true, true, taskLabel('build', task));
+        clearAutoNext();
+        if (earned && stars > 0 && stars % 10 === 0) {
+          showMilestone(stars);
+        } else {
+          playVoice('correct');
+        }
+        autoNextTimer = setTimeout(() => { nextTask(); }, 2200);
+      }
+    }
+
+    // ===== Автоскладність =====
+    const RANGES = [10, 20, 50, 100];
+    let correctStreak = 0;
+    let wrongStreak = 0;
+    let pendingRange = null;
+
+    function onAnswerResult(isCorrect, firstTry, label) {
+      recordStat(mode, isCorrect, label);
+      if (isCorrect) {
+        wrongStreak = 0;
+        correctStreak = firstTry ? correctStreak + 1 : 0;
+      } else {
+        correctStreak = 0;
+        wrongStreak++;
+      }
+      const idx = RANGES.indexOf(maxNumber);
+      pendingRange = null;
+      if (correctStreak >= 3 && idx >= 0 && idx < RANGES.length - 1) pendingRange = RANGES[idx + 1];
+      else if (wrongStreak >= 2 && idx > 0) pendingRange = RANGES[idx - 1];
+    }
+
+    function showLevelToast(up, max) {
+      const el = document.getElementById('levelToast');
+      if (!el) return;
+      el.textContent = up ? `⬆️ Ускладнюємо! Числа до ${max}` : `⬇️ Трошки легше: числа до ${max}`;
+      el.classList.add('show');
+      setTimeout(() => el.classList.remove('show'), 2600);
+      speakText(up ? 'Молодець! Ускладнюємо!' : 'Спробуємо трошки легше!');
+    }
+
+    // ===== Статистика для дорослих =====
+    const STATS_KEY = 'nb_stats_v1';
+    const stats = { modes: {}, misses: {}, totalSec: 0, days: {} };
+
+    function loadStats() {
+      try {
+        const raw = localStorage.getItem(STATS_KEY);
+        if (!raw) return;
+        const d = JSON.parse(raw);
+        if (d && typeof d === 'object') {
+          stats.modes = d.modes || {};
+          stats.misses = d.misses || {};
+          stats.totalSec = d.totalSec || 0;
+          stats.days = d.days || {};
+        }
+      } catch (e) {}
+    }
+
+    function saveStats() {
+      try { localStorage.setItem(STATS_KEY, JSON.stringify(stats)); } catch (e) {}
+    }
+
+    function todayKey() {
+      const d = new Date();
+      return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
+    }
+
+    function taskLabel(m, t) {
+      switch (m) {
+        case 'add': return `${t.a} + ${t.b}`;
+        case 'sub': return `${t.a} − ${t.b}`;
+        case 'mul': return `${t.a} × ${t.b}`;
+        case 'split': return `${t.total} = ${t.given} + ?`;
+        case 'hide': return t.seq.map(v => v === null ? '?' : v).join(', ');
+        case 'taller': return `більше: ${t.left} чи ${t.right}`;
+        case 'count': return `порахувати ${t.n} кубиків`;
+        case 'evenodd': return `${t.n}: парне/непарне`;
+        case 'build': return `зібрати ${t.target}`;
+        default: return m;
+      }
+    }
+
+    function recordStat(m, ok, label) {
+      const st = stats.modes[m] || (stats.modes[m] = { ok: 0, bad: 0 });
+      if (ok) {
+        st.ok++;
+      } else {
+        st.bad++;
+        stats.misses[label] = (stats.misses[label] || 0) + 1;
+        const keys = Object.keys(stats.misses);
+        if (keys.length > 60) {
+          const top = Object.entries(stats.misses).sort((a, b) => b[1] - a[1]).slice(0, 40);
+          stats.misses = Object.fromEntries(top);
+        }
+      }
+      saveStats();
+    }
+
+    function openParentArea() {
+      if (!parentGate('Розділ для дорослих')) return;
+      openStats();
+    }
+
+    function openStats() {
+      const today = Math.round((stats.days[todayKey()] || 0) / 60);
+      const total = Math.round((stats.totalSec || 0) / 60);
+      const rows = ALL_MODES
+        .filter(m => stats.modes[m] && (stats.modes[m].ok + stats.modes[m].bad) > 0)
+        .map(m => {
+          const st = stats.modes[m];
+          const tot = st.ok + st.bad;
+          return `<tr><td>${MODE_LABELS[m]}</td><td>${tot}</td><td>${Math.round(100 * st.ok / tot)}%</td></tr>`;
+        }).join('');
+      const misses = Object.entries(stats.misses)
+        .sort((a, b) => b[1] - a[1]).slice(0, 6)
+        .map(([k, v]) => `<li><b>${k}</b> — ${v} р.</li>`).join('');
+      document.getElementById('statsBody').innerHTML = `
+        <p class="stats-line">⏱️ Сьогодні: <b>${today} хв</b> · Усього: <b>${total} хв</b></p>
+        ${rows ? `<table class="stats-table"><tr><th>Гра</th><th>Відповідей</th><th>Точність</th></tr>${rows}</table>` : '<p class="stats-line">Поки що немає даних — пограйте!</p>'}
+        ${misses ? `<p class="stats-line"><b>Найчастіше помиляється:</b></p><ul class="stats-list">${misses}</ul>` : ''}
+        <p class="stats-line">Поточні числа: <b>1–${maxNumber}</b> (змінюються автоматично)</p>
+      `;
+      document.getElementById('statsOverlay').classList.add('visible');
+    }
+
+    function closeStats() {
+      document.getElementById('statsOverlay').classList.remove('visible');
+    }
+
+    function resetStatsWithConfirm() {
+      if (confirm('Очистити всю статистику?')) {
+        stats.modes = {}; stats.misses = {}; stats.totalSec = 0; stats.days = {};
+        saveStats();
+        openStats();
+      }
+    }
+
+    function resetProgressFromStats() {
+      if (confirm('Скинути зірочки, подарунки та колекцію героїв?')) {
+        doResetProgress();
+        openStats();
+      }
+    }
+
+    // ===== М'яка пауза =====
+    const BREAK_AFTER_SEC = 15 * 60;
+    let playSeconds = 0;
+    let breakShown = false;
+
+    function showBreak() {
+      breakShown = true;
+      clearAutoNext();
+      document.getElementById('breakOverlay').classList.add('visible');
+      speakText('Ти молодець! Давай трошки відпочинемо!');
+    }
+
+    function continueAfterBreak() {
+      breakShown = false;
+      playSeconds = 0;
+      document.getElementById('breakOverlay').classList.remove('visible');
+    }
+
+    function endAfterBreak() {
+      continueAfterBreak();
+      openWelcome();
+    }
+
+    setInterval(() => {
+      if (document.hidden || isWelcome || isMenu || breakShown) return;
+      playSeconds++;
+      stats.totalSec++;
+      const k = todayKey();
+      stats.days[k] = (stats.days[k] || 0) + 1;
+      if (playSeconds % 10 === 0) saveStats();
+      if (playSeconds >= BREAK_AFTER_SEC) showBreak();
+    }, 1000);
+
+    loadStats();
 
     window.addEventListener('resize', () => { render(false, false); resizeFireworkCanvas(); });
     window.addEventListener('load', () => {
