@@ -9,8 +9,8 @@
   <meta name="mobile-web-app-capable" content="yes" />
   <meta name="theme-color" content="#38BDF8" />
   <link rel="manifest" href="manifest.json" />
-  <link rel="icon" type="image/png" href="icon-192.png?v=20261215_1" />
-  <link rel="apple-touch-icon" href="icon-192.png?v=20261215_1" />
+  <link rel="icon" type="image/png" href="icon-192.png?v=20261215_2" />
+  <link rel="apple-touch-icon" href="icon-192.png?v=20261215_2" />
   <title>Numberblocks: Математика 1–100</title>
   <style>
     * {
@@ -159,12 +159,125 @@
       transform: translateY(3px);
     }
 
+    /* Екран вибору ігор */
+    .menu-screen {
+      width: 100%;
+      height: 100%;
+      display: none;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .menu-screen.active {
+      display: flex;
+    }
+
+    .menu-top-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      background: rgba(255, 255, 255, 0.96);
+      border-radius: 18px;
+      padding: 7px 10px;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+      flex-shrink: 0;
+      gap: 8px;
+    }
+
+    .menu-left {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      min-width: 0;
+    }
+
+    .menu-heading {
+      margin: 0;
+      font-size: clamp(16px, 4.4vw, 21px);
+      font-weight: 900;
+      color: #0F172A;
+      white-space: nowrap;
+    }
+
+    .games-menu-grid {
+      flex: 1 1 auto;
+      min-height: 0;
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      grid-template-rows: repeat(4, 1fr);
+      gap: 10px;
+      padding: 2px 0;
+    }
+
+    .game-tile {
+      border: none;
+      border-radius: 22px;
+      padding: 10px 8px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 4px;
+      cursor: pointer;
+      color: #FFFFFF;
+      text-align: center;
+      box-shadow: 0 5px 0 rgba(0, 0, 0, 0.2);
+      transition: transform 0.12s, box-shadow 0.12s;
+      min-height: 0;
+      overflow: hidden;
+    }
+
+    .game-tile:active {
+      transform: translateY(3px);
+      box-shadow: 0 2px 0 rgba(0, 0, 0, 0.2);
+    }
+
+    .game-tile .tile-ico {
+      font-size: clamp(28px, 7.5vw, 40px);
+      line-height: 1.05;
+      filter: drop-shadow(0 2px 4px rgba(0, 0, 0, 0.18));
+    }
+
+    .game-tile .tile-title {
+      font-size: clamp(15px, 4.2vw, 19px);
+      font-weight: 900;
+      line-height: 1.15;
+      text-shadow: 0 1px 3px rgba(0, 0, 0, 0.18);
+    }
+
+    .game-tile .tile-sub {
+      font-size: clamp(11px, 3vw, 13px);
+      font-weight: 700;
+      opacity: 0.92;
+      line-height: 1.1;
+    }
+
+    .tile-add { background: linear-gradient(135deg, #F87171 0%, #DC2626 100%); }
+    .tile-sub { background: linear-gradient(135deg, #F472B6 0%, #DB2777 100%); }
+    .tile-mul { background: linear-gradient(135deg, #818CF8 0%, #4F46E5 100%); }
+    .tile-split { background: linear-gradient(135deg, #A78BFA 0%, #7C3AED 100%); }
+    .tile-hide { background: linear-gradient(135deg, #FBBF24 0%, #D97706 100%); }
+    .tile-taller { background: linear-gradient(135deg, #38BDF8 0%, #0284C7 100%); }
+    .tile-rocket {
+      grid-column: 1 / -1;
+      flex-direction: row;
+      gap: 14px;
+      background: linear-gradient(135deg, #FB923C 0%, #EA580C 55%, #DC2626 100%);
+    }
+    .tile-rocket .tile-text-col {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+      text-align: left;
+      gap: 2px;
+    }
+
     .game-container {
       width: 100%;
       height: 100%;
       display: none;
       flex-direction: column;
-      gap: 6px;
+      gap: 7px;
     }
 
     .game-container.active {
@@ -175,37 +288,83 @@
       display: none;
     }
 
-    /* Верхній рядок керування + вибір діапазону */
-    .top-bar {
+    /* Шапка всередині гри: навігація, нагороди та складності */
+    .game-header {
+      background: rgba(255, 255, 255, 0.96);
+      border-radius: 18px;
+      padding: 6px 8px;
+      box-shadow: 0 3px 10px rgba(0, 0, 0, 0.08);
+      flex-shrink: 0;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .header-row-top {
       display: flex;
       align-items: center;
       justify-content: space-between;
-      flex-wrap: wrap;
-      background: rgba(255, 255, 255, 0.96);
-      border-radius: 16px;
-      padding: 5px 6px;
-      box-shadow: 0 3px 10px rgba(0, 0, 0, 0.08);
-      flex-shrink: 0;
+      gap: 6px;
+    }
+
+    .header-left-group {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      min-width: 0;
+    }
+
+    .back-menu-btn {
+      border: none;
+      border-radius: 11px;
+      padding: 5px 10px;
+      background: #E0F2FE;
+      color: #0369A1;
+      font-size: 13px;
+      font-weight: 900;
+      cursor: pointer;
+      box-shadow: 0 2px 0 #7DD3FC;
+      white-space: nowrap;
+      display: flex;
+      align-items: center;
       gap: 4px;
     }
 
+    .back-menu-btn:active {
+      transform: translateY(1px);
+    }
+
+    .active-mode-pill {
+      font-size: 12.5px;
+      font-weight: 900;
+      color: #334155;
+      background: #F1F5F9;
+      padding: 4px 9px;
+      border-radius: 10px;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
     .range-switch {
-      display: flex;
-      gap: 2px;
-      align-items: center;
-      flex-wrap: nowrap;
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 5px;
+      width: 100%;
     }
 
     .range-btn {
       border: 2px solid #CBD5E1;
       background: #F8FAFC;
-      border-radius: 8px;
-      padding: 3px 5px;
-      font-size: 10.5px;
+      border-radius: 10px;
+      padding: 5px 4px;
+      font-size: 12.5px;
       font-weight: 800;
       color: #334155;
       cursor: pointer;
       white-space: nowrap;
+      text-align: center;
+      transition: background 0.15s, color 0.15s;
     }
 
     .range-btn.active {
@@ -218,17 +377,16 @@
     .right-controls {
       display: flex;
       align-items: center;
-      gap: 3px;
+      gap: 5px;
       flex-shrink: 0;
-      margin-left: auto;
     }
 
     .icon-circle-btn {
-      width: 27px;
-      height: 27px;
+      width: 30px;
+      height: 30px;
       border-radius: 50%;
       border: none;
-      font-size: 13px;
+      font-size: 15px;
       cursor: pointer;
       display: flex;
       align-items: center;
@@ -249,100 +407,38 @@
     .stars-badge {
       background: #FEF9C3;
       border: 2px solid #FACC15;
-      border-radius: 10px;
-      padding: 2px 6px;
+      border-radius: 11px;
+      padding: 3px 8px;
       font-weight: 800;
-      font-size: 12px;
+      font-size: 13px;
       color: #854D0E;
       display: flex;
       align-items: center;
-      gap: 2px;
+      gap: 3px;
       flex-shrink: 0;
-    }
-
-    /* Окремий блок комірок для всіх 6 режимів (3 + 3) */
-    .modes-grid {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 5px;
-      background: rgba(255, 255, 255, 0.96);
-      border-radius: 16px;
-      padding: 5px;
-      box-shadow: 0 3px 10px rgba(0, 0, 0, 0.08);
-      flex-shrink: 0;
-    }
-
-    .mode-btn {
-      border: none;
-      border-radius: 10px;
-      padding: 7px 4px;
-      font-size: 12px;
-      font-weight: 800;
-      cursor: pointer;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      gap: 4px;
-      background: #F1F5F9;
-      color: #334155;
-      white-space: nowrap;
-      transition: transform 0.12s, background 0.15s;
-    }
-
-    .mode-btn.active {
-      color: #FFFFFF;
-    }
-
-    .mode-btn[data-mode="add"].active {
-      background: #EF4444;
-      box-shadow: 0 2px 0 #B91C1C;
-    }
-
-    .mode-btn[data-mode="sub"].active {
-      background: #EC4899;
-      box-shadow: 0 2px 0 #BE185D;
-    }
-
-    .mode-btn[data-mode="mul"].active {
-      background: #6366F1;
-      box-shadow: 0 2px 0 #4338CA;
-    }
-
-    .mode-btn[data-mode="split"].active {
-      background: #8B5CF6;
-      box-shadow: 0 2px 0 #6D28D9;
-    }
-
-    .mode-btn[data-mode="hide"].active {
-      background: #F59E0B;
-      box-shadow: 0 2px 0 #B45309;
-    }
-
-    .mode-btn[data-mode="taller"].active {
-      background: #0EA5E9;
-      box-shadow: 0 2px 0 #0369A1;
     }
 
     /* Підказка завдання */
     .prompt-banner {
       background: #FFFFFF;
-      border-radius: 14px;
-      padding: 5px 10px;
+      border-radius: 15px;
+      padding: 7px 12px;
       text-align: center;
-      font-size: 15px;
+      font-size: clamp(14.5px, 3.8vw, 17px);
       font-weight: 800;
       color: #1E293B;
       box-shadow: 0 2px 6px rgba(0, 0, 0, 0.06);
       flex-shrink: 0;
     }
 
-    /* Компактніша сцена завдання, щоб віддати більше висоти відповідям */
+    /* Збалансована сцена завдання */
     .stage {
-      flex: 0 0 26%;
-      min-height: 118px;
+      flex: 0 0 32%;
+      min-height: 132px;
+      max-height: 240px;
       background: rgba(255, 255, 255, 0.97);
       border-radius: 22px;
-      padding: 8px 10px;
+      padding: 10px 12px;
       display: flex;
       flex-direction: column;
       align-items: center;
@@ -359,7 +455,7 @@
       display: flex;
       align-items: center;
       justify-content: center;
-      gap: clamp(6px, 2.2vw, 18px);
+      gap: clamp(6px, 2.4vw, 18px);
     }
 
     .figure-slot {
@@ -384,13 +480,13 @@
     }
 
     .op-badge {
-      width: 34px;
-      height: 34px;
-      border-radius: 11px;
+      width: 36px;
+      height: 36px;
+      border-radius: 12px;
       display: flex;
       align-items: center;
       justify-content: center;
-      font-size: 21px;
+      font-size: 22px;
       font-weight: 900;
       color: #FFFFFF;
       flex-shrink: 0;
@@ -417,7 +513,7 @@
     }
 
     .vs-badge {
-      padding: 6px 10px;
+      padding: 7px 11px;
       border-radius: 14px;
       background: #FEF3C7;
       border: 2px solid #F59E0B;
@@ -428,28 +524,28 @@
     }
 
     .mystery-box {
-      width: 54px;
-      height: 68px;
+      width: 58px;
+      height: 76px;
       border: 3px dashed #94A3B8;
-      border-radius: 15px;
+      border-radius: 16px;
       background: #F8FAFC;
       display: flex;
       align-items: center;
       justify-content: center;
-      font-size: 28px;
+      font-size: 30px;
       font-weight: 900;
       color: #64748B;
       flex-shrink: 0;
     }
 
-    /* Вищі картки вибору відповіді (2x2) з максимальним масштабуванням */
+    /* Просторі картки вибору відповіді (2x2) */
     .options-grid {
       flex: 1 1 auto;
       min-height: 0;
       display: grid;
       grid-template-columns: repeat(2, 1fr);
       grid-template-rows: repeat(2, 1fr);
-      gap: 8px;
+      gap: 10px;
     }
 
     .options-grid.two-col {
@@ -462,11 +558,11 @@
       min-height: 0;
       background: #FFFFFF;
       border: 3px solid #E2E8F0;
-      border-radius: 20px;
+      border-radius: 22px;
       display: flex;
       align-items: center;
       justify-content: center;
-      padding: 4px 6px;
+      padding: 6px 8px;
       cursor: pointer;
       box-shadow: 0 4px 0 #CBD5E1;
       transition: transform 0.15s, border-color 0.15s, background 0.15s;
@@ -490,7 +586,7 @@
       animation: shake 0.35s ease;
     }
 
-    /* Максимальне заповнення комірки відповіді фігуркою */
+    /* Максимальне раціональне заповнення комірки відповіді фігуркою */
     .option-card .nb-figure {
       width: 100%;
       height: 100%;
@@ -1446,7 +1542,7 @@
       <div class="welcome-header">
         <div class="welcome-badge">🎲 Весела математика 1–100</div>
         <h1 class="welcome-title">Привіт, Дем'янчик!</h1>
-        <p class="welcome-subtitle">Не бажаєш зіграти зі мною в гру з твоїми улюбленими Numberblocks, як ти пропонував?</p>
+        <p class="welcome-subtitle">Не бажаєш зіграти зі мною в гру з твоїми улюбленими Numberblocks?</p>
       </div>
 
       <div class="welcome-scene-box">
@@ -1454,8 +1550,8 @@
           <video
             id="welcomeVideo"
             class="welcome-video-frame"
-            src="welcome.mp4?v=20261215_1"
-            poster="welcome_poster.jpg?v=20261215_1"
+            src="welcome.mp4?v=20261215_2"
+            poster="welcome_poster.jpg?v=20261215_2"
             autoplay
             loop
             muted
@@ -1465,35 +1561,85 @@
       </div>
 
       <div class="welcome-actions">
-        <button class="play-btn" onclick="startGame()">▶️ Грати!</button>
+        <button class="play-btn" onclick="openMenu()">▶️ Грати!</button>
+      </div>
+    </section>
+
+    <!-- Екран вибору ігор -->
+    <section id="menuScreen" class="menu-screen">
+      <div class="menu-top-bar">
+        <div class="menu-left">
+          <button class="icon-circle-btn home-btn" onclick="openWelcome()" title="На екран запрошення">🏠</button>
+          <h2 class="menu-heading">🎮 Обери гру!</h2>
+        </div>
+        <div class="right-controls">
+          <button class="icon-circle-btn trophy-btn" onclick="openCollectionModal()" title="Колекція героїв">🏆</button>
+          <button id="menuGiftBtn" class="gift-badge" onclick="openRewardModal()" title="Скриня подарунків">🎁 <span id="menuGiftCount">0</span></button>
+          <div id="menuStarsBadge" class="stars-badge" title="Затисни на 2 сек, щоб скинути прогрес">⭐ <span id="menuStarCount">0</span></div>
+        </div>
+      </div>
+
+      <div class="games-menu-grid">
+        <button class="game-tile tile-add" onclick="startMode('add')">
+          <span class="tile-ico">➕</span>
+          <span class="tile-title">Склади</span>
+          <span class="tile-sub">Додавання чисел</span>
+        </button>
+        <button class="game-tile tile-sub" onclick="startMode('sub')">
+          <span class="tile-ico">➖</span>
+          <span class="tile-title">Відніми</span>
+          <span class="tile-sub">Віднімання чисел</span>
+        </button>
+        <button class="game-tile tile-mul" onclick="startMode('mul')">
+          <span class="tile-ico">✖️</span>
+          <span class="tile-title">Помнож</span>
+          <span class="tile-sub">Таблиця множення</span>
+        </button>
+        <button class="game-tile tile-split" onclick="startMode('split')">
+          <span class="tile-ico">🧩</span>
+          <span class="tile-title">Розклади</span>
+          <span class="tile-sub">Знайди пару</span>
+        </button>
+        <button class="game-tile tile-hide" onclick="startMode('hide')">
+          <span class="tile-ico">🙈</span>
+          <span class="tile-title">Хто сховався?</span>
+          <span class="tile-sub">Пропущене число</span>
+        </button>
+        <button class="game-tile tile-taller" onclick="startMode('taller')">
+          <span class="tile-ico">📏</span>
+          <span class="tile-title">Хто більший?</span>
+          <span class="tile-sub">Порівняй числа</span>
+        </button>
+        <button class="game-tile tile-rocket" onclick="startMode('rocket')">
+          <span class="tile-ico">🚀</span>
+          <div class="tile-text-col">
+            <span class="tile-title">Запуск ракети</span>
+            <span class="tile-sub">Зворотний відлік 10… 1!</span>
+          </div>
+        </button>
       </div>
     </section>
 
     <!-- Основна гра -->
     <main id="gameContainer" class="game-container">
-      <div class="top-bar">
+      <div class="game-header">
+        <div class="header-row-top">
+          <div class="header-left-group">
+            <button class="back-menu-btn" onclick="openMenu()" title="До вибору ігор">⬅️ Ігри</button>
+            <span id="activeModePill" class="active-mode-pill">➕ Склади</span>
+          </div>
+          <div class="right-controls">
+            <button class="icon-circle-btn trophy-btn" onclick="openCollectionModal()" title="Колекція героїв">🏆</button>
+            <button id="giftBtn" class="gift-badge" onclick="openRewardModal()" title="Скриня подарунків">🎁 <span id="giftCount">0</span></button>
+            <div id="starsBadge" class="stars-badge" title="Затисни на 2 сек, щоб скинути прогрес">⭐ <span id="starCount">0</span></div>
+          </div>
+        </div>
         <div class="range-switch" title="Діапазон чисел">
           <button class="range-btn" data-max="10" onclick="setMaxNumber(10)">1–10</button>
           <button class="range-btn" data-max="20" onclick="setMaxNumber(20)">1–20</button>
           <button class="range-btn" data-max="50" onclick="setMaxNumber(50)">1–50</button>
           <button class="range-btn active" data-max="100" onclick="setMaxNumber(100)">1–100</button>
         </div>
-        <div class="right-controls">
-          <button class="icon-circle-btn home-btn" onclick="openWelcome()" title="На екран запрошення">🏠</button>
-          <button class="icon-circle-btn trophy-btn" onclick="openCollectionModal()" title="Колекція героїв">🏆</button>
-          <button id="giftBtn" class="gift-badge" onclick="openRewardModal()" title="Скриня подарунків">🎁 <span id="giftCount">0</span></button>
-          <div id="starsBadge" class="stars-badge" title="Затисни на 2 сек, щоб скинути прогрес">⭐ <span id="starCount">0</span></div>
-        </div>
-      </div>
-
-      <div class="modes-grid">
-        <button class="mode-btn active" data-mode="add" onclick="setMode('add')">➕ Склади</button>
-        <button class="mode-btn" data-mode="sub" onclick="setMode('sub')">➖ Відніми</button>
-        <button class="mode-btn" data-mode="mul" onclick="setMode('mul')">✖️ Помнож</button>
-        <button class="mode-btn" data-mode="split" onclick="setMode('split')">🧩 Розклади</button>
-        <button class="mode-btn" data-mode="hide" onclick="setMode('hide')">🙈 Хто сховався?</button>
-        <button class="mode-btn" data-mode="taller" onclick="setMode('taller')">📏 Хто більший?</button>
-        <button class="mode-btn" data-mode="rocket" onclick="setMode('rocket')">🚀 Запуск ракети (зворотний відлік)</button>
       </div>
 
       <div id="promptText" class="prompt-banner">Скільки буде разом?</div>
@@ -1518,8 +1664,8 @@
           <video
             id="milestoneVideo"
             class="milestone-video"
-            src="welcome.mp4?v=20261215_1"
-            poster="welcome_poster.jpg?v=20261215_1"
+            src="welcome.mp4?v=20261215_2"
+            poster="welcome_poster.jpg?v=20261215_2"
             autoplay
             loop
             muted
@@ -1576,9 +1722,9 @@
       </div>
       <div class="firework-ui-bottom">
         <div class="firework-dancers">
-          <img src="1.png?v=20261215_1" alt="1" onerror="this.style.display='none'" />
-          <img src="5.png?v=20261215_1" alt="5" onerror="this.style.display='none'" />
-          <img src="10.png?v=20261215_1" alt="10" onerror="this.style.display='none'" />
+          <img src="1.png?v=20261215_2" alt="1" onerror="this.style.display='none'" />
+          <img src="5.png?v=20261215_2" alt="5" onerror="this.style.display='none'" />
+          <img src="10.png?v=20261215_2" alt="10" onerror="this.style.display='none'" />
         </div>
         <div class="firework-controls">
           <button class="fw-btn fw-btn-volley" onclick="event.stopPropagation(); launchMegaVolley();">🎆 Залп!</button>
@@ -1589,7 +1735,7 @@
   </div>
 
   <script>
-    const CACHE_BUSTER = '20261215_1';
+    const CACHE_BUSTER = '20261215_2';
 
     const FALLBACK_COLORS = [
       '#E52521', '#F7941D', '#EAB308', '#4CB848', '#29ABE2',
@@ -1658,7 +1804,7 @@
         stars = 0;
         gifts = 0;
         saveProgress();
-        document.getElementById('starCount').textContent = stars;
+        updateStarBadges();
         updateGiftBadge();
       }
     }
@@ -2022,12 +2168,34 @@
       saveProgress();
     }
 
+    const MODE_LABELS = {
+      add: '➕ Склади',
+      sub: '➖ Відніми',
+      mul: '✖️ Помнож',
+      split: '🧩 Розклади',
+      hide: '🙈 Хто сховався?',
+      taller: '📏 Хто більший?',
+      rocket: '🚀 Запуск ракети'
+    };
+
+    function updateStarBadges() {
+      const s1 = document.getElementById('starCount');
+      const s2 = document.getElementById('menuStarCount');
+      if (s1) s1.textContent = stars;
+      if (s2) s2.textContent = stars;
+    }
+
     function updateGiftBadge() {
-      const btn = document.getElementById('giftBtn');
-      const cnt = document.getElementById('giftCount');
-      if (!btn || !cnt) return;
-      cnt.textContent = gifts;
-      btn.classList.toggle('has-gifts', gifts > 0);
+      [
+        ['giftBtn', 'giftCount'],
+        ['menuGiftBtn', 'menuGiftCount']
+      ].forEach(([btnId, cntId]) => {
+        const btn = document.getElementById(btnId);
+        const cnt = document.getElementById(cntId);
+        if (!btn || !cnt) return;
+        cnt.textContent = gifts;
+        btn.classList.toggle('has-gifts', gifts > 0);
+      });
     }
 
     function stopRewardMedia() {
@@ -2521,25 +2689,49 @@
       }
     }
 
-    function startGame() {
+    let isMenu = false;
+
+    function openMenu() {
+      clearAutoNext();
       hideMilestone();
       if (currentPlayer) {
         try { currentPlayer.pause(); } catch (e) {}
       }
       isWelcome = false;
+      isMenu = true;
       document.getElementById('welcomeScreen').classList.add('hidden');
+      document.getElementById('gameContainer').classList.remove('active');
+      document.getElementById('menuScreen').classList.add('active');
+      playTone(true);
+    }
+
+    function startMode(selectedMode) {
+      clearAutoNext();
+      hideMilestone();
+      if (currentPlayer) {
+        try { currentPlayer.pause(); } catch (e) {}
+      }
+      isWelcome = false;
+      isMenu = false;
+      document.getElementById('welcomeScreen').classList.add('hidden');
+      document.getElementById('menuScreen').classList.remove('active');
       document.getElementById('gameContainer').classList.add('active');
       playTone(true);
-      render(true, true);
+      setMode(selectedMode);
       requestAnimationFrame(() => render(false, false));
+    }
+
+    function startGame() {
+      openMenu();
     }
 
     function openWelcome() {
       clearAutoNext();
       hideMilestone();
       isWelcome = true;
-      welcomeAutoTriggered = false;
+      isMenu = false;
       document.getElementById('gameContainer').classList.remove('active');
+      document.getElementById('menuScreen').classList.remove('active');
       document.getElementById('welcomeScreen').classList.remove('hidden');
       playVoice('welcome');
     }
@@ -2620,9 +2812,8 @@
       wrongAttempts = 0;
       mode = newMode;
       if (mode === 'rocket') { rocketMax = Math.min(10, maxNumber); rocketStep = rocketMax; rocketLaunched = false; }
-      document.querySelectorAll('.mode-btn').forEach(btn => {
-        btn.classList.toggle('active', btn.dataset.mode === mode);
-      });
+      const pill = document.getElementById('activeModePill');
+      if (pill) pill.textContent = MODE_LABELS[mode] || mode;
       render(true, true);
     }
 
@@ -2675,7 +2866,7 @@
             rocketLaunched = true;
             stars++;
             saveProgress();
-            document.getElementById('starCount').textContent = stars;
+            updateStarBadges();
             renderStageRocket(true);
             spawnConfetti('stage', 32);
             playFanfare();
@@ -2728,7 +2919,7 @@
       }
 
       if (earnedNewStar) saveProgress();
-      document.getElementById('starCount').textContent = stars;
+      updateStarBadges();
 
       if (isCorrect) {
         wrongAttempts = 0;
@@ -2864,7 +3055,7 @@
     }
 
     function render(shouldSpeakModeExplanation = false, isModeChange = false) {
-      if (isWelcome) return;
+      if (isWelcome || isMenu) return;
 
       const optionsGrid = document.getElementById('optionsGrid');
       const promptText = document.getElementById('promptText');
@@ -2984,15 +3175,16 @@
     window.addEventListener('resize', () => { render(false, false); resizeFireworkCanvas(); });
     window.addEventListener('load', () => {
       // Відновлюємо збережений прогрес у UI
-      document.getElementById('starCount').textContent = stars;
+      updateStarBadges();
       updateGiftBadge();
       document.querySelectorAll('.range-btn').forEach(btn => {
         btn.classList.toggle('active', Number(btn.dataset.max) === maxNumber);
       });
 
       // Довге натискання (2 сек) на зірочку — скидання прогресу для батьків
-      const starsBadge = document.getElementById('starsBadge');
-      if (starsBadge) {
+      ['starsBadge', 'menuStarsBadge'].forEach(id => {
+        const badgeEl = document.getElementById(id);
+        if (!badgeEl) return;
         let resetHoldTimer = null;
         const startHold = () => {
           resetHoldTimer = setTimeout(() => {
@@ -3005,11 +3197,11 @@
             resetHoldTimer = null;
           }
         };
-        starsBadge.addEventListener('pointerdown', startHold);
-        starsBadge.addEventListener('pointerup', cancelHold);
-        starsBadge.addEventListener('pointerleave', cancelHold);
-        starsBadge.addEventListener('pointercancel', cancelHold);
-      }
+        badgeEl.addEventListener('pointerdown', startHold);
+        badgeEl.addEventListener('pointerup', cancelHold);
+        badgeEl.addEventListener('pointerleave', cancelHold);
+        badgeEl.addEventListener('pointercancel', cancelHold);
+      });
 
       if ('serviceWorker' in navigator) {
         navigator.serviceWorker.register('./sw.js').catch(() => {});
